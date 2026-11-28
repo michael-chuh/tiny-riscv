@@ -13,7 +13,7 @@ graph LR
 
 ## 当前测试
 
-全部为定向指令流 / 单元测试，`sbt test` 共 135 项。
+全部为定向指令流 / 单元测试，`sbt test` 共 162 项。
 
 ### 指令与流水线（`src/test/scala/rv32c/sim/RiscvCoreTest.scala`）
 
@@ -86,6 +86,16 @@ S 模式用例：
 | Sstc stimecmp raises a supervisor timer interrupt | RV64 `menvcfg.STCE`、`stimecmp = time + 64`、`mie.STIE` + `mideleg[7]`、`MRET` 进入 S | scause==`0x8000000000000005`、`debugMode`==S、S 循环已执行 |
 | Sstc works on an RV32 hart via menvcfgh and stimecmph | RV32 高半字 `menvcfgh(0x31A)`/`stimecmph(0x15D)` 与 64 位比较 | scause==`0x80000005`、`debugMode`==S |
 
+### 访存对齐与分页（`MisalignedAccessTest.scala` / `Sv39MmuTest.scala` / `Sv39Test.scala`）
+
+| 用例组 | 覆盖点 | 关键断言 |
+|--------|--------|----------|
+| `MisalignedAccessTest`（9 项） | RV32/RV64 非对齐 `lw/sw/lh/sh/ld` 站立陷阱；对齐访问不受影响（含 RV64 落在 64 位总线字高半部的 `lw`@4 与 `ld`@0） | `mcause` 4/6、`mtval` 为故障地址、出错的 store 不改动内存 |
+| `Sv39MmuTest`（7 项） | MMU 隔离测试：无效根项时取指/数据侧必须报页错误而不是悬空；Svade 缺 D 位的写报页错误；1 GiB 与 2 MiB 超级页的 PA 拼接；走表地址 = `satp.PPN` + VPN 槽位；flush 撤掉后可重试 | `iFault`/`dFault` 在有限周期内拉高；`iPaddr`/`dPaddr` 等于恒等映射地址 |
+| `Sv39Test`（6 项） | RV64 M/S 全流程：`mret` 进 S（ecall cause 9）、恒等映射下的翻译访存、未映射页的 load/store/fetch 分别报 13/15/12、页错误经 `medeleg` 委派 | `mcause` 具体值、`medeleg` 接受 bit 12/13/15 |
+
+> 注：仿真数据 RAM 上电为未定义值，测试中用到的页表项必须显式写入（`Sv39Test` 同时写 `root[0]` 与 `root[1]`），否则走表器会拿到 X 值持续下潜。
+
 ### 配置模型单元测试
 
 `IsaConfigSpec`（misa 推导、特权栈结构规则、F/D 结构规则、Zba/Zbb/Zbs/Zbc/Zbkb/Zbkc/Zbkx/Zknh/Zksh/Zksed/Zknd/Zkne/Zicond/Zcb/Zifencei/Zicntr/Sstc 结构规则、S 模式预置与 S 级 CSR 可见性、命名与 `reserved` 为空）与 `CsrMapSpec`（CSR 地址唯一性、只读集、FP CSR 可见性、S 模式 CSR 门控、Zicntr 计数器与 RV32 高半字可见性、Sstc CSR 可见性、异常码）共 74 项。
@@ -98,13 +108,25 @@ sbt test
 
 单类运行：`sbt "testOnly rv32c.sim.RiscvCoreTest"`。SpinalSim 默认使用 iverilog 后端（`SimConfig.withIVerilog`），结果输出到 `simWork/`。
 
+## riscv-tests 加载框架
+
+除定向测试外，仓库提供了一个独立的 ELF 加载与运行框架，用于跑官方 `riscv-tests` 的 `-p-` 镜像：
+
+```bash
+./scripts/run-riscv-tests.sh --selftest     # 无工具链自检
+XLEN=64 ./scripts/fetch-riscv-tests.sh      # 需要 RISC-V 工具链
+XLEN=64 ./scripts/run-riscv-tests.sh
+```
+
+框架包含 ELF32/ELF64 解析、共享指令/数据 RAM、`tohost` 写监视与失败现场打印。详细说明、内存窗口限制和已知会失败的用例见 [riscv-tests.md](riscv-tests.md)。
+
 ## 待补强方向
 
 1. **指令集全覆盖测试**：为 RV32I / RV64I 每条指令生成独立的定向测试
-2. **RISC-V 官方合规测试**：对接 `riscv-tests`（ISA 测试套件），加载预编译的测试镜像
-3. **随机化测试**：随机指令流 + 参考模型（如 Spike ISA 模拟器）对拍
-4. **波形分析**：打开 SpinalSim 波形，人工检查冒险停顿拍数与旁路行为
-5. **覆盖率**：指令/分支/冒险路径的功能覆盖率统计
+2. **随机化测试**：随机指令流 + 参考模型（如 Spike ISA 模拟器）对拍
+3. **波形分析**：打开 SpinalSim 波形，人工检查冒险停顿拍数与旁路行为
+4. **覆盖率**：指令/分支/冒险路径的功能覆盖率统计
+5. **签名比对**：接 `riscv-arch-test`，用 `RISCOF` 做逐指令签名校验
 
 ## 测试平台说明
 

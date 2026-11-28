@@ -27,7 +27,7 @@ rv32c 是一个用 **SpinalHDL** 编写的高效、参数化 RISC-V 处理器，
 - Zicntr 用户计数器扩展：`cycle/time/instret`（RV32 另有 `cycleh/timeh/instreth` 高半字）与 `mcounteren/scounteren` 使能门控；`mcycle/minstret` 为机器模式可写别名，`mcountinhibit` 的 CY/TM/IR 位可分别冻结 `cycle/time/instret`，退休指令计数在 WB 提交点累加
 - Sstc 监督者定时器比较扩展：`stimecmp`（RV32 另有 `stimecmph`）与 `menvcfg`（RV32 另有 `menvcfgh`），`menvcfg.STCE` 置位后 `time >= stimecmp` 直接拉高 STIP 并通过 `mideleg.STIP` 委派为 S 模式定时器中断（cause 5）
 - Sv39 分页（RV64 only）：16 项直接映射 TLB（按 `vaddr[15:12]` 索引），三级页表 walk 驱动数据总线，流水线冻结；`SFENCE.VMA` 或 `satp` 写刷掉 TLB；指令/数据页错误（cause 12/13/15）；Svade A/D 规则；U/SUM 权限检查；RV32 配置保持 BARE 直通
-- S 模式（M/S/U 特权栈）：S 级 CSR（`sstatus/sie/stvec/sscratch/sepc/scause/stval/sip/satp`）、`medeleg/mideleg` 异常与中断委托、`SRET` 返回，以及 S 模式的 CSR 权限检查与定时器中断路由；`satp` 为 WARL，当前仅支持 BARE（SV39 待补）
+- S 模式（M/S/U 特权栈）：S 级 CSR（`sstatus/sie/stvec/sscratch/sepc/scause/stval/sip/satp`）、`medeleg/mideleg` 异常与中断委托、`SRET` 返回，以及 S 模式的 CSR 权限检查与定时器中断路由；`satp` 为 WARL，支持 BARE 与 Sv39（RV64）
 - 数据冒险全旁路（EX/MEM → EX、MEM/WB → EX）
 - load-use 冒险：硬件停顿 1 拍
 - 分支在 EX 阶段判定，跳过 2 条错误取指指令
@@ -40,7 +40,11 @@ rv32c 是一个用 **SpinalHDL** 编写的高效、参数化 RISC-V 处理器，
 
 - RV32I 定向测试通过：数据冒险旁路、load-use 停顿、分支跳过、访存读写均验证正确
 - RV32M 定向测试通过：乘法（高位/有符号×无符号/无符号）、有符号与无符号除法/余数、负数运算、除零、MIN/-1 溢出回绕、除法结果旁路均验证正确
-- RV64I / RV64M / RV32C / RV64C / RV32A / RV64A / RV32F / RV64D / Zbb / Zbs / Zba / Zbc / Zbkb / Zbkc / Zbkx / Zknh / Zksh / Zksed / Zknd / Zkne / Zicond / Zcb / Zifencei / Zicntr / Sstc / Sv39 (RV64) / S 模式（M/S/U）定向测试通过，`sbt test` 共 135 项
+- 官方 riscv-tests 加载框架：ELF32/ELF64 解析 + `tohost` 判定 + 批量 runner，`./scripts/run-riscv-tests.sh --selftest` 可在无 RISC-V 工具链环境自检
+- 访存对齐策略：整数与 FP 的 load/store 以及 LR/SC/AMO 一律要求按访问宽度自然对齐，非对齐访问在 EX 段站立陷阱（load 为 cause 4，store/AMO 为 cause 6，`mtval` 记录故障地址）且无总线副作用；本核不实现原生非对齐通路
+- Sv39 数据页错误按读/写分别报 cause 13/15（此前一律报 15），超级页（2 MiB / 1 GiB）的物理页号按规范取 `VA` 的 VPN 位段；同步异常 12/13/15 均可经 `medeleg` 委派给 S 模式
+- RV64I / RV64M / RV32C / RV64C / RV32A / RV64A / RV32F / RV64D / Zbb / Zbs / Zba / Zbc / Zbkb / Zbkc / Zbkx / Zknh / Zksh / Zksed / Zknd / Zkne / Zicond / Zcb / Zifencei / Zicntr / Sstc / Sv39 (RV64) / S 模式（M/S/U）定向测试通过，`sbt test` 共 162 项（原有 135 项 + 非对齐 9 项 + MMU/Sv39 13 项 + 测试框架 5 项）
+- 官方 riscv-tests 实测：`rv64ui` 全套 54 个镜像 **53 通过 / 1 已知失败**（`ma_data` 要求原生非对齐访问，本核按 cause 4/6 站立陷阱）
 - 已生成可综合的 `rtl/RiscvCore.v`（RV32IM）、`rtl/RiscvCoreC.v`（RV32IMC）、`rtl/RiscvCore64C.v`（RV64IMC）、`rtl/RiscvCoreA.v`（RV32IMA）、`rtl/RiscvCore64A.v`（RV64IMA）、`rtl/RiscvCoreF.v`（RV32F）、`rtl/RiscvCore64F.v`（RV64F）与 `rtl/RiscvCore64D.v`（RV64D）、`rtl/RiscvCoreB.v`（RV32IM+Zbb）、`rtl/RiscvCore64B.v`（RV64IM+Zbb）、`rtl/RiscvCoreBS.v`（RV32IM+Zbs）、`rtl/RiscvCore64BS.v`（RV64IM+Zbs）、`rtl/RiscvCoreBA.v`（RV32IM+Zba）、`rtl/RiscvCore64BA.v`（RV64IM+Zba）、`rtl/RiscvCoreBC.v`（RV32IM+Zbc）、`rtl/RiscvCore64BC.v`（RV64IM+Zbc）、`rtl/RiscvCoreBKB.v`/`rtl/RiscvCore64BKB.v`（RV32/RV64IM+Zbkb）、`rtl/RiscvCoreBKC.v`/`rtl/RiscvCore64BKC.v`（RV32/RV64IM+Zbkc）、`rtl/RiscvCoreBKX.v`/`rtl/RiscvCore64BKX.v`（RV32/RV64IM+Zbkx）与 `rtl/RiscvCoreBK.v`/`rtl/RiscvCore64BK.v`（RV32/RV64IM+Zbkb+Zbkc+Zbkx）以及 `rtl/RiscvCoreKNH.v`/`rtl/RiscvCore64KNH.v`（RV32/RV64IM+Zknh）、`rtl/RiscvCoreKSH.v`/`rtl/RiscvCore64KSH.v`（RV32/RV64IM+Zksh）、`rtl/RiscvCoreKSED.v`/`rtl/RiscvCore64KSED.v`（RV32/RV64IM+Zksed）与 `rtl/RiscvCoreKS.v`/`rtl/RiscvCore64KS.v`（RV32/RV64IM+Zksh+Zksed）、`rtl/RiscvCoreKNE.v`/`rtl/RiscvCore64KNE.v`（RV32/RV64IM+Zkne）、`rtl/RiscvCoreKND.v`/`rtl/RiscvCore64KND.v`（RV32/RV64IM+Zknd）、`rtl/RiscvCoreKN.v`/`rtl/RiscvCore64KN.v`（RV32/RV64IM+Zknd+Zkne）、`rtl/RiscvCoreZICOND.v`/`rtl/RiscvCore64ZICOND.v`（RV32/RV64IM+Zicond）、`rtl/RiscvCoreZCB.v`/`rtl/RiscvCore64ZCB.v`（RV32IMC+Zbb+Zcb / RV64IMC+Zba+Zbb+Zcb）与 `rtl/RiscvCoreZIFENCEI.v`/`rtl/RiscvCore64ZIFENCEI.v`（RV32/RV64IM+Zifencei）与 `rtl/RiscvCoreZICNTR.v`/`rtl/RiscvCore64ZICNTR.v`（RV32/RV64IM+Zicntr）与 `rtl/RiscvCoreZICNTRSU.v`/`rtl/RiscvCore64ZICNTRSU.v`（RV32/RV64IM+Zicntr+Sstc+S 模式）与 `rtl/RiscvCoreS.v`/`rtl/RiscvCore64S.v`（RV32/RV64IM，M/S/U 特权栈，含 S 级 CSR、异常/中断委托与 SRET），异步复位、标准 Verilog
 
 ## 快速开始
@@ -81,6 +85,7 @@ rtl/                        # 生成的 Verilog（可选）
 | [指令集支持](docs/isa-support.md) | RV32I 指令覆盖矩阵与实现状态 |
 | [开发指南](docs/development.md) | 如何新增指令、跑测试、生成 RTL、代码规范 |
 | [验证策略](docs/verification.md) | 仿真验证方法与测试用例说明 |
+| [riscv-tests 加载框架](docs/riscv-tests.md) | ELF 加载、运行方式、内存窗口与已知失败用例 |
 
 ## 路线图
 
@@ -102,6 +107,7 @@ rtl/                        # 生成的 Verilog（可选）
 - [x] Zicntr 用户计数器扩展（`RvExtension.Zicntr` 配置，RV32/RV64 位宽均支持）
 - [x] Sstc 监督者定时器比较扩展（`RvExtension.Sstc` 配置，依赖 Zicntr 与 S 模式，RV32/RV64 位宽均支持）
 - [x] S 模式（M/S/U 特权栈、S 级 CSR、异常与中断委托、SRET；`satp` 仅 BARE）
+- [x] 官方 riscv-tests 加载框架与 CI（ELF32/ELF64 解析 + `tohost` 判定 + 已知失败基线）
 - [ ] 分支预测器（BHT/gshare 插件化）
 - [ ] I/D 缓存、AXI4 总线桥
 - [ ] 多核（`numCores` 参数 + 互联总线）

@@ -55,6 +55,7 @@ graph LR
 - 根据指令访问数据总线（读写、字节/半字/字、符号扩展）
 - 写数据与写掩码（byte strobe）在核心内生成，从地址低 2 位计算字节偏移
 - 读回数据按访问宽度截取并做符号/零扩展
+- **整数访存对齐**：load/store 地址必须按访问宽度自然对齐（字节访问除外）。非对齐访问在 EX 段判定并站立陷阱——load 为 cause 4、store 为 cause 6，`mtval` 记录故障地址，且不产生任何总线副作用。本核不实现原生非对齐通路（不做跨总线字的拆分与合并），FP 与 A 扩展沿用同一策略
 - **AMO 原子读-改-写（`isa.hasAtomic`）**：以两态状态机在 MEM 级完成「读回旧值 → 组合运算 → 写回」，期间拉高 `amoStall` 冻结整条流水线；旧值经 MEM/WB 旁路回写 rd，写回值由组合器按 `wNew/dNew` 生成；SC 仅当预约有效且地址匹配时驱动总线写，rd 写 0/1 表示成功/失败
 
 ### WB（写回）
@@ -151,7 +152,7 @@ FP 结果仅经 WB 一条路径写回，因此无需 EX/MEM 级 FP 旁路，逻�
 - `mip.MTIP` 直接由顶层输入 `timerInterrupt` 电平组合反映，不经写口
 - 写口（WB 同步提交）：CSR 普通写 `csrWe/csrWrData/csrAddr`、trap 提交写口（`trapEna/trapToS/cause/epc/tval`）、`mretEna`/`sretEna` 状态写口——同一拍至多一条指令写 CSR，单写端口语义与寄存器堆一致
 - 读口：WB 读口（返回写前旧值，作为 `csrr*` 的 rd 源）、EX 控制读口（`mtvec/mepc/mstatus` 域、`curMode`，供 trap 重定向与非法复核）
-- `mstatus` 可写域：`MIE(3)/MPIE(7)/MPP(12:11)/SIE(1)/SPIE(5)/SPP(8)/FS(14:13)/SUM(18)/MXR(19)`；`mie` 可写域：`MTIE(7)/STIE(5)/SSIE(1)/SEIE(9)`；`medeleg` 仅接受已实现的同步异常位，`mideleg` 仅接受定时器中断位（bit7）
+- `mstatus` 可写域：`MIE(3)/MPIE(7)/MPP(12:11)/SIE(1)/SPIE(5)/SPP(8)/FS(14:13)/SUM(18)/MXR(19)`；`mie` 可写域：`MTIE(7)/STIE(5)/SSIE(1)/SEIE(9)`；`medeleg` 接受本核可产生的同步异常位（0/2/3/4/6/8/9 与页错误 12/13/15），`mideleg` 仅接受定时器中断位（bit7）
 - **浮点 CSR（`isa.hasFpu`）**：`fflags(0x001)`、`frm(0x002)`、`fcsr(0x003)` 由 `CsrMap.implementedFor` 在 F 使能时纳入；提交 FP 指令时 `fpFlagsWe/fpFlags` 累积异常标志到 `fflags`（与 WB 写口同拍 OR 合并），`fpDirty` 把 `mstatus.FS` 置 Dirty；`fcsr` 高 5 位即 `frm`、低 5 位即 `fflags`
 
 ### 同步异常（EX 级判定并提交）
@@ -198,6 +199,7 @@ FP 结果仅经 WB 一条路径写回，因此无需 EX/MEM 级 FP 旁路，逻�
 | RV32M 乘法 | ALU 内组合乘法 | 单周期出结果，零流水线代价 |
 | RV32M 除法 | EX 段恢复除法器 + 整条流水线冻结 | 面积/时序友好；`IsaConfig` 不含 `MulDiv` 时不实例化 |
 | RV32A / RV64A 原子 | MEM 段「读→改→写」状态机 + 流水线冻结；LR/SC 预约集 | 单核下无需总线锁即可保证原子性；`IsaConfig` 不含 `Atomic` 时整体剪除 |
+| 整数访存非对齐 | EX 段站立陷阱（cause 4/6），不做跨字拆分与合并 | 语义确定且可验证；代价是 `riscv-tests` 的 `ma_data` 记为已知失败（该用例要求原生非对齐支持） |
 | RV32F / RV64F / RV64D 浮点 | EX 段参数化组合 FPU + 单冻结周期；独立浮点寄存器堆；FP 结果仅 WB 转发；D 核实例化 binary32 + binary64 两个单元并按 fmt 路由 | 复用统一 `freezeAll` 与停滞框架；`expw/sigw` 参数化 + `roundPackTo` 支持格式转换；双单元避免双重舍入；F 关闭时 FPU/FP 寄存器堆整体剪除 |
 | Zba / Zbb / Zbs / Zbc / Zbkb / Zbkc / Zbkx 位操作 | EX 段组合 ALU 结果选择，复用现有结果通路与转发网络 | 无新增流水线状态或停顿；未使能的 `Zb*` 分支在 elaboration 期被剪除 |
 | Zknh SHA-2 哈希位操作 | EX 段组合 ALU 结果选择（定宽 `ROR`/`SHR`），复用现有结果通路与转发网络 | 无新增流水线状态或停顿；未使能时编码保持 cause 2 |
@@ -212,7 +214,7 @@ FP 结果仅经 WB 一条路径写回，因此无需 EX/MEM 级 FP 旁路，逻�
 
 ## 未来演进（对应参数化预留）
 
-- **RV64**：RV64I、RV64M（`*W` 后缀，复用按 `xlen` 参数化的 ALU/除法器）、RV64C 压缩编码、RV64A 原子（`.W`/`.D`）、RV64F/RV64D 浮点（参数化 FPU）与 RV64 Zba/Zbb/Zbs/Zbc/Zbkb/Zbkc/Zbkx 位操作及 Zknh SHA-2、Zksh SM3、Zksed SM4、Zknd/Zkne AES 密码位操作、Zicond 条件运算、Zcb 附加压缩指令、Zifencei 指令流同步（W 形式按 `xlen` 展开）、Zicntr 用户计数器、Sstc 监督者定时器比较与 S 模式（M/S/U 特权栈、S 级 CSR、异常/中断委托、SRET）已实现；SV39 MMU 待补
+- **RV64**：RV64I、RV64M（`*W` 后缀，复用按 `xlen` 参数化的 ALU/除法器）、RV64C 压缩编码、RV64A 原子（`.W`/`.D`）、RV64F/RV64D 浮点（参数化 FPU）与 RV64 Zba/Zbb/Zbs/Zbc/Zbkb/Zbkc/Zbkx 位操作及 Zknh SHA-2、Zksh SM3、Zksed SM4、Zknd/Zkne AES 密码位操作、Zicond 条件运算、Zcb 附加压缩指令、Zifencei 指令流同步（W 形式按 `xlen` 展开）、Zicntr 用户计数器、Sstc 监督者定时器比较与 S 模式（M/S/U 特权栈、S 级 CSR、异常/中断委托、SRET）已实现；Sv39 MMU（RV64）已实现并带定向/隔离测试，Sv48 仍为 roadmap
 - **分支预测**：`BranchPredictorConfig` 已预留，可插入 BHT/gshare
 - **缓存**：`withICache/withDCache` 配置项已定义，后续在总线接口后挂接
 - **多核**：`numCores` 参数化，互联核外组合
