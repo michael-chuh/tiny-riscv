@@ -1,6 +1,6 @@
-// Generator : SpinalHDL v1.14.2    git head : 78f29dc66110fc099a777992b6daa2f803ab445e
+// Generator : SpinalHDL v1.15.1    git head : 29acb00d94a438b959655fc7db981ac734c2d27c
 // Component : RiscvCore64BS
-// Git hash  : f2ec848148827b5104634d869ff719330521e7cb
+// Git hash  : 0dd38eaa402e1744ec0ef0b818c7b269142a20b4
 
 `timescale 1ns/1ps
 
@@ -490,11 +490,11 @@ module RiscvCore64BS (
   wire       [0:0]    fpRs3Data;
   wire       [63:0]   wbWriteData;
   reg        [63:0]   forwardRs1;
-  wire                when_RiscvCore_l447;
-  wire                when_RiscvCore_l449;
+  wire                when_RiscvCore_l455;
+  wire                when_RiscvCore_l457;
   reg        [63:0]   forwardRs2;
-  wire                when_RiscvCore_l462;
-  wire                when_RiscvCore_l464;
+  wire                when_RiscvCore_l470;
+  wire                when_RiscvCore_l472;
   wire       [0:0]    fpFwdRs1;
   wire       [0:0]    fpFwdRs2;
   wire       [0:0]    fpFwdRs3;
@@ -519,8 +519,8 @@ module RiscvCore64BS (
   wire                mtvecModeBad;
   wire                stvecModeBad;
   reg        [1:0]    counterIdx;
-  wire                when_RiscvCore_l610;
-  wire                when_RiscvCore_l613;
+  wire                when_RiscvCore_l618;
+  wire                when_RiscvCore_l621;
   wire                counterCsr;
   wire                mCounterDenied;
   wire                sCounterDenied;
@@ -534,17 +534,17 @@ module RiscvCore64BS (
   wire       [1:0]    sppTarget;
   wire                sppSupported;
   wire                sretLegal;
-  wire                when_RiscvCore_l654;
-  wire                when_RiscvCore_l658;
   wire                when_RiscvCore_l662;
   wire                when_RiscvCore_l666;
-  wire                when_RiscvCore_l675;
-  wire                when_RiscvCore_l681;
-  wire                when_RiscvCore_l684;
-  wire                when_RiscvCore_l693;
-  wire                when_RiscvCore_l698;
-  wire                when_RiscvCore_l703;
+  wire                when_RiscvCore_l670;
+  wire                when_RiscvCore_l674;
+  wire                when_RiscvCore_l683;
+  wire                when_RiscvCore_l689;
+  wire                when_RiscvCore_l692;
+  wire                when_RiscvCore_l701;
   wire                when_RiscvCore_l706;
+  wire                when_RiscvCore_l711;
+  wire                when_RiscvCore_l714;
   wire                mmuIValid;
   wire                mmuDValid;
   wire                mmuAmoAccess;
@@ -615,13 +615,13 @@ module RiscvCore64BS (
   wire       [63:0]   intrCauseVal;
   wire                flushYounger;
   wire                bubbleEx;
-  wire                when_RiscvCore_l1145;
-  wire                when_RiscvCore_l1154;
+  wire                when_RiscvCore_l1153;
   wire                when_RiscvCore_l1162;
-  wire                when_RiscvCore_l1163;
-  wire                when_RiscvCore_l1177;
-  wire                when_RiscvCore_l1178;
-  wire                when_RiscvCore_l1227;
+  wire                when_RiscvCore_l1170;
+  wire                when_RiscvCore_l1171;
+  wire                when_RiscvCore_l1185;
+  wire                when_RiscvCore_l1186;
+  wire                when_RiscvCore_l1235;
   wire                effMemWrite;
   wire                normalRead;
   wire                normalWrite;
@@ -633,7 +633,7 @@ module RiscvCore64BS (
   wire       [15:0]   _zz_loadResult_1;
   wire       [31:0]   _zz_loadResult_2;
   wire       [0:0]    fpLoadData;
-  wire                when_RiscvCore_l1340;
+  wire                when_RiscvCore_l1348;
   `ifndef SYNTHESIS
   reg [87:0] idEx_aluOp_string;
   reg [31:0] idEx_branchType_string;
@@ -1106,12 +1106,12 @@ module RiscvCore64BS (
   assign fpRs2Data = 1'b0;
   assign fpRs3Data = 1'b0;
   assign wbWriteData = ((memWb_wbSel == 3'b011) ? csrFile_1_io_rdData : memWb_wbData);
-  assign when_RiscvCore_l447 = ((((((exMem_valid && exMem_regWrite) && (exMem_rd != 5'h0)) && (! exMem_memRead)) && (! exMem_atomic)) && (exMem_wbSel != 3'b011)) && (exMem_rd == idEx_rs1));
+  assign when_RiscvCore_l455 = ((((((exMem_valid && exMem_regWrite) && (exMem_rd != 5'h0)) && (! exMem_memRead)) && (! exMem_atomic)) && (exMem_wbSel != 3'b011)) && (exMem_rd == idEx_rs1));
   always @(*) begin
-    if(when_RiscvCore_l447) begin
+    if(when_RiscvCore_l455) begin
       forwardRs1 = exMem_aluResult;
     end else begin
-      if(when_RiscvCore_l449) begin
+      if(when_RiscvCore_l457) begin
         forwardRs1 = wbWriteData;
       end else begin
         forwardRs1 = regFile_io_rs1Data;
@@ -1119,13 +1119,13 @@ module RiscvCore64BS (
     end
   end
 
-  assign when_RiscvCore_l449 = (((memWb_valid && memWb_regWrite) && (memWb_rd != 5'h0)) && (memWb_rd == idEx_rs1));
-  assign when_RiscvCore_l462 = ((((((exMem_valid && exMem_regWrite) && (exMem_rd != 5'h0)) && (! exMem_memRead)) && (! exMem_atomic)) && (exMem_wbSel != 3'b011)) && (exMem_rd == idEx_rs2));
+  assign when_RiscvCore_l457 = (((memWb_valid && memWb_regWrite) && (memWb_rd != 5'h0)) && (memWb_rd == idEx_rs1));
+  assign when_RiscvCore_l470 = ((((((exMem_valid && exMem_regWrite) && (exMem_rd != 5'h0)) && (! exMem_memRead)) && (! exMem_atomic)) && (exMem_wbSel != 3'b011)) && (exMem_rd == idEx_rs2));
   always @(*) begin
-    if(when_RiscvCore_l462) begin
+    if(when_RiscvCore_l470) begin
       forwardRs2 = exMem_aluResult;
     end else begin
-      if(when_RiscvCore_l464) begin
+      if(when_RiscvCore_l472) begin
         forwardRs2 = wbWriteData;
       end else begin
         forwardRs2 = regFile_io_rs2Data;
@@ -1133,7 +1133,7 @@ module RiscvCore64BS (
     end
   end
 
-  assign when_RiscvCore_l464 = (((memWb_valid && memWb_regWrite) && (memWb_rd != 5'h0)) && (memWb_rd == idEx_rs2));
+  assign when_RiscvCore_l472 = (((memWb_valid && memWb_regWrite) && (memWb_rd != 5'h0)) && (memWb_rd == idEx_rs2));
   assign fpFwdRs1 = 1'b0;
   assign fpFwdRs2 = 1'b0;
   assign fpFwdRs3 = 1'b0;
@@ -1218,16 +1218,16 @@ module RiscvCore64BS (
   assign stvecModeBad = 1'b0;
   always @(*) begin
     counterIdx = 2'b00;
-    if(when_RiscvCore_l610) begin
+    if(when_RiscvCore_l618) begin
       counterIdx = 2'b01;
     end
-    if(when_RiscvCore_l613) begin
+    if(when_RiscvCore_l621) begin
       counterIdx = 2'b10;
     end
   end
 
-  assign when_RiscvCore_l610 = ((idEx_csrAddr == 12'hc01) || (idEx_csrAddr == 12'hc81));
-  assign when_RiscvCore_l613 = ((idEx_csrAddr == 12'hc02) || (idEx_csrAddr == 12'hc82));
+  assign when_RiscvCore_l618 = ((idEx_csrAddr == 12'hc01) || (idEx_csrAddr == 12'hc81));
+  assign when_RiscvCore_l621 = ((idEx_csrAddr == 12'hc02) || (idEx_csrAddr == 12'hc82));
   assign counterCsr = (isCsrInst && ((((((idEx_csrAddr == 12'hc00) || (idEx_csrAddr == 12'hc80)) || (idEx_csrAddr == 12'hc01)) || (idEx_csrAddr == 12'hc81)) || (idEx_csrAddr == 12'hc02)) || (idEx_csrAddr == 12'hc82)));
   assign mCounterDenied = ((csrFile_1_io_curMode != MODE_M) && (! csrFile_1_io_counterEnM[counterIdx]));
   assign sCounterDenied = 1'b0;
@@ -1237,37 +1237,37 @@ module RiscvCore64BS (
   always @(*) begin
     exTrapEna = 1'b0;
     if(idEx_valid) begin
-      if(when_RiscvCore_l654) begin
-        exTrapEna = 1'b1;
-      end
-      if(when_RiscvCore_l658) begin
-        exTrapEna = 1'b1;
-      end
       if(when_RiscvCore_l662) begin
         exTrapEna = 1'b1;
       end
       if(when_RiscvCore_l666) begin
         exTrapEna = 1'b1;
       end
+      if(when_RiscvCore_l670) begin
+        exTrapEna = 1'b1;
+      end
+      if(when_RiscvCore_l674) begin
+        exTrapEna = 1'b1;
+      end
       if(csrIllegal) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l675) begin
+      if(when_RiscvCore_l683) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l681) begin
-        if(when_RiscvCore_l684) begin
+      if(when_RiscvCore_l689) begin
+        if(when_RiscvCore_l692) begin
           exTrapEna = 1'b1;
         end
       end
-      if(when_RiscvCore_l693) begin
+      if(when_RiscvCore_l701) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l698) begin
+      if(when_RiscvCore_l706) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l703) begin
-        if(when_RiscvCore_l706) begin
+      if(when_RiscvCore_l711) begin
+        if(when_RiscvCore_l714) begin
           exTrapEna = 1'b1;
         end
       end
@@ -1283,37 +1283,37 @@ module RiscvCore64BS (
   always @(*) begin
     exTrapCause = 64'h0;
     if(idEx_valid) begin
-      if(when_RiscvCore_l654) begin
+      if(when_RiscvCore_l662) begin
         exTrapCause = {60'd0, _zz_exTrapCause};
       end
-      if(when_RiscvCore_l658) begin
+      if(when_RiscvCore_l666) begin
         exTrapCause = 64'h0000000000000003;
       end
-      if(when_RiscvCore_l662) begin
+      if(when_RiscvCore_l670) begin
         exTrapCause = 64'h0000000000000002;
       end
-      if(when_RiscvCore_l666) begin
+      if(when_RiscvCore_l674) begin
         exTrapCause = 64'h0000000000000002;
       end
       if(csrIllegal) begin
         exTrapCause = 64'h0000000000000002;
       end
-      if(when_RiscvCore_l675) begin
+      if(when_RiscvCore_l683) begin
         exTrapCause = 64'h0000000000000002;
       end
-      if(when_RiscvCore_l681) begin
-        if(when_RiscvCore_l684) begin
+      if(when_RiscvCore_l689) begin
+        if(when_RiscvCore_l692) begin
           exTrapCause = (idEx_isLr ? 64'h0000000000000004 : 64'h0000000000000006);
         end
       end
-      if(when_RiscvCore_l693) begin
+      if(when_RiscvCore_l701) begin
         exTrapCause = 64'h0000000000000002;
       end
-      if(when_RiscvCore_l698) begin
+      if(when_RiscvCore_l706) begin
         exTrapCause = 64'h0000000000000002;
       end
-      if(when_RiscvCore_l703) begin
-        if(when_RiscvCore_l706) begin
+      if(when_RiscvCore_l711) begin
+        if(when_RiscvCore_l714) begin
           exTrapCause = (idEx_fpLoad ? 64'h0000000000000004 : 64'h0000000000000006);
         end
       end
@@ -1332,13 +1332,13 @@ module RiscvCore64BS (
       if(csrIllegal) begin
         exTrapTval = _zz_exTrapTval;
       end
-      if(when_RiscvCore_l681) begin
-        if(when_RiscvCore_l684) begin
+      if(when_RiscvCore_l689) begin
+        if(when_RiscvCore_l692) begin
           exTrapTval = aluResult;
         end
       end
-      if(when_RiscvCore_l703) begin
-        if(when_RiscvCore_l706) begin
+      if(when_RiscvCore_l711) begin
+        if(when_RiscvCore_l714) begin
           exTrapTval = aluResult;
         end
       end
@@ -1355,17 +1355,17 @@ module RiscvCore64BS (
   assign sppTarget = (csrFile_1_io_mstatusSpp ? MODE_S : MODE_U);
   assign sppSupported = ((sppTarget == 2'b00) || (sppTarget == 2'b11));
   assign sretLegal = 1'b0;
-  assign when_RiscvCore_l654 = (idEx_sysOp == SysOp_ECALL);
-  assign when_RiscvCore_l658 = (idEx_sysOp == SysOp_EBREAK);
-  assign when_RiscvCore_l662 = ((idEx_sysOp == SysOp_MRET) && ((csrFile_1_io_curMode != MODE_M) || (! mppSupported)));
-  assign when_RiscvCore_l666 = ((idEx_sysOp == SysOp_SRET) && (! sretLegal));
-  assign when_RiscvCore_l675 = (idEx_illegal || (idEx_sysOp == SysOp_ILLEGAL));
-  assign when_RiscvCore_l681 = (idEx_atomic || idEx_isLr);
-  assign when_RiscvCore_l684 = (! ((idEx_memSize == 2'b10) ? (aluResult[1 : 0] == 2'b00) : (aluResult[2 : 0] == 3'b000)));
-  assign when_RiscvCore_l693 = (idEx_fp && (csrFile_1_io_mstatusFs == 2'b00));
-  assign when_RiscvCore_l698 = ((idEx_sysOp == SysOp_SFENCE) && (! sfenceLegal));
-  assign when_RiscvCore_l703 = (idEx_fpLoad || idEx_fpStore);
-  assign when_RiscvCore_l706 = (! ((idEx_memSize == 2'b11) ? (aluResult[2 : 0] == 3'b000) : (aluResult[1 : 0] == 2'b00)));
+  assign when_RiscvCore_l662 = (idEx_sysOp == SysOp_ECALL);
+  assign when_RiscvCore_l666 = (idEx_sysOp == SysOp_EBREAK);
+  assign when_RiscvCore_l670 = ((idEx_sysOp == SysOp_MRET) && ((csrFile_1_io_curMode != MODE_M) || (! mppSupported)));
+  assign when_RiscvCore_l674 = ((idEx_sysOp == SysOp_SRET) && (! sretLegal));
+  assign when_RiscvCore_l683 = (idEx_illegal || (idEx_sysOp == SysOp_ILLEGAL));
+  assign when_RiscvCore_l689 = (idEx_atomic || idEx_isLr);
+  assign when_RiscvCore_l692 = (! ((idEx_memSize == 2'b10) ? (aluResult[1 : 0] == 2'b00) : (aluResult[2 : 0] == 3'b000)));
+  assign when_RiscvCore_l701 = (idEx_fp && (csrFile_1_io_mstatusFs == 2'b00));
+  assign when_RiscvCore_l706 = ((idEx_sysOp == SysOp_SFENCE) && (! sfenceLegal));
+  assign when_RiscvCore_l711 = (idEx_fpLoad || idEx_fpStore);
+  assign when_RiscvCore_l714 = (! ((idEx_memSize == 2'b11) ? (aluResult[2 : 0] == 3'b000) : (aluResult[1 : 0] == 2'b00)));
   assign mmuIValid = ((io_iBus_valid && (! exTrapEna)) && (! (idEx_valid && idEx_pageFault)));
   assign mmuDValid = ((idEx_valid && (! idEx_pageFault)) && ((idEx_memRead || idEx_memWrite) || idEx_atomic));
   assign mmuAmoAccess = ((idEx_atomic && (! idEx_isLr)) && (! idEx_isSc));
@@ -1465,13 +1465,13 @@ module RiscvCore64BS (
   assign csrFile_1_io_trapTval = (intrTake ? 64'h0 : exTrapTval);
   assign flushYounger = (((ctrlFlush || trapCommit) || exXret) || intrTake);
   assign bubbleEx = ((trapCommit || exXret) || csrXretStall);
-  assign when_RiscvCore_l1145 = (! freezeAll);
-  assign when_RiscvCore_l1154 = (stallData || csrXretStall);
-  assign when_RiscvCore_l1162 = (! freezeAll);
-  assign when_RiscvCore_l1163 = (stallData || csrXretStall);
-  assign when_RiscvCore_l1177 = ((! freezeAll) && (! csrXretStall));
-  assign when_RiscvCore_l1178 = (stallData || flushYounger);
-  assign when_RiscvCore_l1227 = (! freezeAll);
+  assign when_RiscvCore_l1153 = (! freezeAll);
+  assign when_RiscvCore_l1162 = (stallData || csrXretStall);
+  assign when_RiscvCore_l1170 = (! freezeAll);
+  assign when_RiscvCore_l1171 = (stallData || csrXretStall);
+  assign when_RiscvCore_l1185 = ((! freezeAll) && (! csrXretStall));
+  assign when_RiscvCore_l1186 = (stallData || flushYounger);
+  assign when_RiscvCore_l1235 = (! freezeAll);
   assign effMemWrite = (exMem_memWrite && (exMem_isSc ? scSuccess : 1'b1));
   assign normalRead = ((exMem_valid && exMem_memRead) && (! exMem_atomic));
   assign normalWrite = (exMem_valid && effMemWrite);
@@ -1539,7 +1539,7 @@ module RiscvCore64BS (
   assign _zz_loadResult_1 = _zz__zz_loadResult_1_1[15 : 0];
   assign _zz_loadResult_2 = _zz__zz_loadResult_2[31 : 0];
   assign fpLoadData = 1'b0;
-  assign when_RiscvCore_l1340 = (! freezeAll);
+  assign when_RiscvCore_l1348 = (! freezeAll);
   assign csrFile_1_io_retire = (memWb_valid && (! freezeAll));
   assign regFile_io_writeEnable = (memWb_valid && memWb_regWrite);
   assign io_debugPc = pcReg;
@@ -1668,7 +1668,7 @@ module RiscvCore64BS (
       memWb_csrWrData <= 64'h0;
       memWb_sysOp <= SysOp_NONE;
     end else begin
-      if(when_RiscvCore_l1145) begin
+      if(when_RiscvCore_l1153) begin
         if(trapCommit) begin
           pcReg <= trapEntry;
         end else begin
@@ -1681,7 +1681,7 @@ module RiscvCore64BS (
               if(ctrlFlush) begin
                 pcReg <= ctrlTarget;
               end else begin
-                if(when_RiscvCore_l1154) begin
+                if(when_RiscvCore_l1162) begin
                   pcReg <= pcReg;
                 end else begin
                   pcReg <= (pcReg + _zz_pcReg);
@@ -1691,8 +1691,8 @@ module RiscvCore64BS (
           end
         end
       end
-      if(when_RiscvCore_l1162) begin
-        if(!when_RiscvCore_l1163) begin
+      if(when_RiscvCore_l1170) begin
+        if(!when_RiscvCore_l1171) begin
           if(flushYounger) begin
             ifId_valid <= 1'b0;
           end else begin
@@ -1704,8 +1704,8 @@ module RiscvCore64BS (
           end
         end
       end
-      if(when_RiscvCore_l1177) begin
-        if(when_RiscvCore_l1178) begin
+      if(when_RiscvCore_l1185) begin
+        if(when_RiscvCore_l1186) begin
           idEx_valid <= 1'b0;
         end else begin
           idEx_valid <= ifId_valid;
@@ -1752,7 +1752,7 @@ module RiscvCore64BS (
         idEx_sysOp <= decoder_1_io_output_sysOp;
         idEx_pageFault <= ifId_pageFault;
       end
-      if(when_RiscvCore_l1227) begin
+      if(when_RiscvCore_l1235) begin
         if(bubbleEx) begin
           exMem_valid <= 1'b0;
         end else begin
@@ -1784,7 +1784,7 @@ module RiscvCore64BS (
         exMem_sysOp <= idEx_sysOp;
         exMem_csrWrData <= csrWrDataEx;
       end
-      if(when_RiscvCore_l1340) begin
+      if(when_RiscvCore_l1348) begin
         memWb_valid <= exMem_valid;
         memWb_regWrite <= exMem_regWrite;
         memWb_rd <= exMem_rd;
@@ -2208,7 +2208,7 @@ module Sv39Mmu (
   assign _zz_io_iPaddr = {8'd0, _zz_io_iPaddr_1};
   assign _zz_io_dPaddr_1 = {dPpn,io_dVaddr[11 : 0]};
   assign _zz_io_dPaddr = {8'd0, _zz_io_dPaddr_1};
-  assign _zz_io_ptwAddr_1 = {basePpn,{vpnSel,3'b000}};
+  assign _zz_io_ptwAddr_1 = {basePpn,vpnSel,3'b000};
   assign _zz_io_ptwAddr = {8'd0, _zz_io_ptwAddr_1};
   assign _zz_iEntryOk_7 = (! _zz_iEntryOk_3);
   assign _zz_iEntryOk_8 = _zz_iEntryOk_2[0];
@@ -2548,13 +2548,13 @@ module Sv39Mmu (
         finalPpn = {ptePpn[43 : 9],targetVaddr[29 : 21]};
       end
       default : begin
-        finalPpn = {ptePpn[43 : 18],{targetVaddr[38 : 30],targetVaddr[29 : 21]}};
+        finalPpn = {ptePpn[43 : 18],targetVaddr[38 : 30],targetVaddr[29 : 21]};
       end
     endcase
   end
 
   assign tlbIdx = targetVaddr[15 : 12];
-  assign perm = {pteU,{pteX,{pteW,pteR}}};
+  assign perm = {pteU,pteX,pteW,pteR};
   assign when_Mmu_l183 = (state == St_REQ);
   assign when_Mmu_l187 = (state == St_EVAL);
   assign _zz_1 = ({15'd0,1'b1} <<< tlbIdx);
@@ -22326,10 +22326,10 @@ module Alu (
         result = _zz_result_906;
       end
       AluOp_ORCB : begin
-        result = {((|io_a[63 : 56]) ? 8'hff : 8'h0),{((|io_a[55 : 48]) ? 8'hff : 8'h0),{((|io_a[47 : 40]) ? 8'hff : 8'h0),{((|_zz_result_908) ? 8'hff : 8'h0),{(_zz_result_909 ? _zz_result_910 : _zz_result_911),{_zz_result_912,_zz_result_913}}}}}};
+        result = {((|io_a[63 : 56]) ? 8'hff : 8'h0),((|io_a[55 : 48]) ? 8'hff : 8'h0),((|io_a[47 : 40]) ? 8'hff : 8'h0),((|_zz_result_908) ? 8'hff : 8'h0),(_zz_result_909 ? _zz_result_910 : _zz_result_911),_zz_result_912,((|io_a[15 : 8]) ? 8'hff : 8'h0),((|io_a[7 : 0]) ? 8'hff : 8'h0)};
       end
       AluOp_REV8 : begin
-        result = {io_a[7 : 0],{io_a[15 : 8],{io_a[23 : 16],{io_a[31 : 24],{io_a[39 : 32],{io_a[47 : 40],{io_a[55 : 48],io_a[63 : 56]}}}}}}};
+        result = {io_a[7 : 0],io_a[15 : 8],io_a[23 : 16],io_a[31 : 24],io_a[39 : 32],io_a[47 : 40],io_a[55 : 48],io_a[63 : 56]};
       end
       AluOp_ROL_1 : begin
         result = ((shamt == 6'h0) ? aU : (_zz_result_914 | _zz_result_917));
@@ -22500,19 +22500,19 @@ module Alu (
         result = _zz_result_1379;
       end
       AluOp_AES64ES : begin
-        result = {_zz_result_1387,{_zz_result_1389,{_zz_result_1391,{_zz_result_1393,{_zz_result_1395,{_zz_result_1397,{_zz_result_1399,_zz_result_1401}}}}}}};
+        result = {_zz_result_1387,_zz_result_1389,_zz_result_1391,_zz_result_1393,_zz_result_1395,_zz_result_1397,_zz_result_1399,_zz_result_1401};
       end
       AluOp_AES64ESM : begin
-        result = {{((_zz_result_1403 ^ _zz_result_1404) ^ (_zz_result_1413 ^ _zz_result_1419)),{(_zz_result_1420 ^ _zz_result_1430),{_zz_result_1440,_zz_result_1460}}},{((_zz_result_1480 ^ _zz_result_1481) ^ (_zz_result_1490 ^ _zz_result_1496)),{(_zz_result_1497 ^ _zz_result_1507),{_zz_result_1517,_zz_result_1537}}}};
+        result = {{((_zz_result_1403 ^ _zz_result_1404) ^ (_zz_result_1413 ^ _zz_result_1419)),(_zz_result_1420 ^ _zz_result_1430),_zz_result_1440,_zz_result_1460},{((_zz_result_1480 ^ _zz_result_1481) ^ (_zz_result_1490 ^ _zz_result_1496)),(_zz_result_1497 ^ _zz_result_1507),_zz_result_1517,_zz_result_1537}};
       end
       AluOp_AES64DS : begin
-        result = {_zz_result_1557,{_zz_result_1559,{_zz_result_1561,{_zz_result_1563,{_zz_result_1565,{_zz_result_1567,{_zz_result_1569,_zz_result_1571}}}}}}};
+        result = {_zz_result_1557,_zz_result_1559,_zz_result_1561,_zz_result_1563,_zz_result_1565,_zz_result_1567,_zz_result_1569,_zz_result_1571};
       end
       AluOp_AES64DSM : begin
-        result = {{((_zz_result_1573 ^ _zz_result_1602) ^ (_zz_result_1618 ^ _zz_result_1633)),{(_zz_result_1639 ^ _zz_result_1687),{_zz_result_1710,_zz_result_1784}}},{((_zz_result_1858 ^ _zz_result_1887) ^ (_zz_result_1903 ^ _zz_result_1918)),{(_zz_result_1924 ^ _zz_result_1972),{_zz_result_1995,_zz_result_2069}}}};
+        result = {{((_zz_result_1573 ^ _zz_result_1602) ^ (_zz_result_1618 ^ _zz_result_1633)),(_zz_result_1639 ^ _zz_result_1687),_zz_result_1710,_zz_result_1784},{((_zz_result_1858 ^ _zz_result_1887) ^ (_zz_result_1903 ^ _zz_result_1918)),(_zz_result_1924 ^ _zz_result_1972),_zz_result_1995,_zz_result_2069}};
       end
       AluOp_AES64IM : begin
-        result = {{((_zz_result_2143 ^ _zz_result_2172) ^ (_zz_result_2188 ^ _zz_result_2203)),{(_zz_result_2209 ^ _zz_result_2257),{_zz_result_2280,_zz_result_2354}}},{((_zz_result_2428 ^ _zz_result_2457) ^ (_zz_result_2473 ^ _zz_result_2488)),{(_zz_result_2494 ^ _zz_result_2542),{_zz_result_2565,_zz_result_2639}}}};
+        result = {{((_zz_result_2143 ^ _zz_result_2172) ^ (_zz_result_2188 ^ _zz_result_2203)),(_zz_result_2209 ^ _zz_result_2257),_zz_result_2280,_zz_result_2354},{((_zz_result_2428 ^ _zz_result_2457) ^ (_zz_result_2473 ^ _zz_result_2488)),(_zz_result_2494 ^ _zz_result_2542),_zz_result_2565,_zz_result_2639}};
       end
       AluOp_AES64KS1I : begin
         result = {_zz_result_543,_zz_result_543};
@@ -23014,7 +23014,7 @@ module Alu (
   assign _zz_result_256 = {1'd0, _zz_result_254};
   assign _zz_result_257 = {io_bs,3'b000};
   assign _zz_result_258 = _zz__zz_result_258;
-  assign _zz_result_259 = {(((_zz_result_258 ^ (_zz__zz_result_259 ^ (_zz_result_258[7] ? 8'h1b : 8'h0))) ^ 8'h0) ^ 8'h0),{_zz_result_258,{_zz_result_258,(((8'h0 ^ (_zz__zz_result_259_2 ^ (_zz__zz_result_259_4 ? _zz__zz_result_259_5 : _zz__zz_result_259_6))) ^ 8'h0) ^ 8'h0)}}};
+  assign _zz_result_259 = {(((_zz_result_258 ^ (_zz__zz_result_259 ^ (_zz_result_258[7] ? 8'h1b : 8'h0))) ^ 8'h0) ^ 8'h0),_zz_result_258,_zz_result_258,(((8'h0 ^ (_zz__zz_result_259_2 ^ (_zz__zz_result_259_4 ? _zz__zz_result_259_5 : _zz__zz_result_259_6))) ^ 8'h0) ^ 8'h0)};
   assign _zz_result_260 = {1'd0, _zz_result_257};
   assign _zz_result_261 = {io_bs,3'b000};
   assign _zz_result_262 = {24'd0, _zz__zz_result_262};
@@ -23031,15 +23031,15 @@ module Alu (
   assign _zz_result_273 = (_zz__zz_result_273 ^ (_zz_result_265[7] ? 8'h1b : 8'h0));
   assign _zz_result_274 = (_zz__zz_result_274 ^ (_zz_result_265[7] ? 8'h1b : 8'h0));
   assign _zz_result_275 = (_zz__zz_result_275 ^ (_zz_result_274[7] ? 8'h1b : 8'h0));
-  assign _zz_result_276 = {(((_zz_result_265 ^ (_zz__zz_result_276 ^ _zz__zz_result_276_2)) ^ 8'h0) ^ (_zz__zz_result_276_3 ^ (_zz_result_267[7] ? 8'h1b : 8'h0))),{(((_zz_result_265 ^ _zz__zz_result_276_5) ^ (_zz__zz_result_276_6 ^ _zz__zz_result_276_8)) ^ (_zz__zz_result_276_9 ^ (_zz__zz_result_276_11 ? _zz__zz_result_276_12 : _zz__zz_result_276_13))),{((_zz__zz_result_276_14 ^ _zz__zz_result_276_15) ^ (_zz__zz_result_276_16 ^ _zz__zz_result_276_18)),((_zz__zz_result_276_19 ^ _zz__zz_result_276_22) ^ (_zz__zz_result_276_25 ^ _zz__zz_result_276_27))}}};
+  assign _zz_result_276 = {(((_zz_result_265 ^ (_zz__zz_result_276 ^ _zz__zz_result_276_2)) ^ 8'h0) ^ (_zz__zz_result_276_3 ^ (_zz_result_267[7] ? 8'h1b : 8'h0))),(((_zz_result_265 ^ _zz__zz_result_276_5) ^ (_zz__zz_result_276_6 ^ _zz__zz_result_276_8)) ^ (_zz__zz_result_276_9 ^ (_zz__zz_result_276_11 ? _zz__zz_result_276_12 : _zz__zz_result_276_13))),((_zz__zz_result_276_14 ^ _zz__zz_result_276_15) ^ (_zz__zz_result_276_16 ^ _zz__zz_result_276_18)),((_zz__zz_result_276_19 ^ _zz__zz_result_276_22) ^ (_zz__zz_result_276_25 ^ _zz__zz_result_276_27))};
   assign _zz_result_277 = {1'd0, _zz_result_264};
   assign _zz_result_278 = aU;
   assign _zz_result_279 = bU;
-  assign _zz_result_280 = {_zz_result_278[31 : 24],{_zz_result_279[55 : 48],{_zz_result_279[15 : 8],{_zz_result_278[39 : 32],{_zz_result_279[63 : 56],{_zz_result_279[23 : 16],{_zz_result_278[47 : 40],_zz_result_278[7 : 0]}}}}}}};
+  assign _zz_result_280 = {_zz_result_278[31 : 24],_zz_result_279[55 : 48],_zz_result_279[15 : 8],_zz_result_278[39 : 32],_zz_result_279[63 : 56],_zz_result_279[23 : 16],_zz_result_278[47 : 40],_zz_result_278[7 : 0]};
   assign _zz_result_281 = aU;
   assign _zz_result_282 = bU;
-  assign _zz_result_283 = {_zz_result_281[31 : 24],{_zz_result_282[55 : 48],{_zz_result_282[15 : 8],{_zz_result_281[39 : 32],{_zz_result_282[63 : 56],{_zz_result_282[23 : 16],{_zz_result_281[47 : 40],_zz_result_281[7 : 0]}}}}}}};
-  assign _zz_result_284 = {_zz__zz_result_284,{_zz__zz_result_284_2,{_zz__zz_result_284_4,{_zz__zz_result_284_6,{_zz__zz_result_284_8,{_zz__zz_result_284_10,{_zz__zz_result_284_12,_zz__zz_result_284_14}}}}}}};
+  assign _zz_result_283 = {_zz_result_281[31 : 24],_zz_result_282[55 : 48],_zz_result_282[15 : 8],_zz_result_281[39 : 32],_zz_result_282[63 : 56],_zz_result_282[23 : 16],_zz_result_281[47 : 40],_zz_result_281[7 : 0]};
+  assign _zz_result_284 = {_zz__zz_result_284,_zz__zz_result_284_2,_zz__zz_result_284_4,_zz__zz_result_284_6,_zz__zz_result_284_8,_zz__zz_result_284_10,_zz__zz_result_284_12,_zz__zz_result_284_14};
   assign _zz_result_285 = _zz_result_284[63 : 32];
   assign _zz_result_286 = _zz_result_285[7 : 0];
   assign _zz_result_287 = _zz_result_285[31 : 24];
@@ -23060,11 +23060,11 @@ module Alu (
   assign _zz_result_302 = _zz_result_294[7 : 0];
   assign _zz_result_303 = aU;
   assign _zz_result_304 = bU;
-  assign _zz_result_305 = {_zz_result_304[31 : 24],{_zz_result_304[55 : 48],{_zz_result_303[15 : 8],{_zz_result_303[39 : 32],{_zz_result_303[63 : 56],{_zz_result_304[23 : 16],{_zz_result_304[47 : 40],_zz_result_303[7 : 0]}}}}}}};
+  assign _zz_result_305 = {_zz_result_304[31 : 24],_zz_result_304[55 : 48],_zz_result_303[15 : 8],_zz_result_303[39 : 32],_zz_result_303[63 : 56],_zz_result_304[23 : 16],_zz_result_304[47 : 40],_zz_result_303[7 : 0]};
   assign _zz_result_306 = aU;
   assign _zz_result_307 = bU;
-  assign _zz_result_308 = {_zz_result_307[31 : 24],{_zz_result_307[55 : 48],{_zz_result_306[15 : 8],{_zz_result_306[39 : 32],{_zz_result_306[63 : 56],{_zz_result_307[23 : 16],{_zz_result_307[47 : 40],_zz_result_306[7 : 0]}}}}}}};
-  assign _zz_result_309 = {_zz__zz_result_309,{_zz__zz_result_309_2,{_zz__zz_result_309_4,{_zz__zz_result_309_6,{_zz__zz_result_309_8,{_zz__zz_result_309_10,{_zz__zz_result_309_12,_zz__zz_result_309_14}}}}}}};
+  assign _zz_result_308 = {_zz_result_307[31 : 24],_zz_result_307[55 : 48],_zz_result_306[15 : 8],_zz_result_306[39 : 32],_zz_result_306[63 : 56],_zz_result_307[23 : 16],_zz_result_307[47 : 40],_zz_result_306[7 : 0]};
+  assign _zz_result_309 = {_zz__zz_result_309,_zz__zz_result_309_2,_zz__zz_result_309_4,_zz__zz_result_309_6,_zz__zz_result_309_8,_zz__zz_result_309_10,_zz__zz_result_309_12,_zz__zz_result_309_14};
   assign _zz_result_310 = _zz_result_309[63 : 32];
   assign _zz_result_311 = _zz_result_310[23 : 16];
   assign _zz_result_312 = (_zz__zz_result_312 ^ (_zz_result_311[7] ? 8'h1b : 8'h0));
@@ -23297,7 +23297,7 @@ module Alu (
   assign _zz_result_539 = aU[63 : 32];
   assign _zz_result_540 = (io_rcon == 4'b1010);
   assign _zz_result_541 = (_zz_result_540 ? _zz_result_539 : (_zz__zz_result_541 | _zz__zz_result_541_2));
-  assign _zz_result_542 = {_zz__zz_result_542,{_zz__zz_result_542_2,{_zz__zz_result_542_4,_zz__zz_result_542_6}}};
+  assign _zz_result_542 = {_zz__zz_result_542,_zz__zz_result_542_2,_zz__zz_result_542_4,_zz__zz_result_542_6};
   assign _zz_result_543 = (_zz_result_540 ? _zz_result_542 : (_zz_result_542 ^ _zz__zz_result_543));
   assign _zz_result_544 = bU;
   assign _zz_result_545 = aU[63 : 32];
@@ -23388,43 +23388,45 @@ module CsrFile (
   reg        [2:0]    frmReg;
   reg        [63:0]   readData;
   wire       [63:0]   mipBits;
+  reg        [63:0]   mcycleReg;
   wire                wbActive;
+  wire                when_CsrFile_l259;
   reg        [63:0]   opNew;
   reg        [63:0]   mstatusPostWb;
-  wire                when_CsrFile_l272;
+  wire                when_CsrFile_l282;
   wire       [63:0]   _zz_mstatusPostWb;
   wire       [63:0]   _zz_mstatusPostWb_1;
-  wire                when_CsrFile_l274;
+  wire                when_CsrFile_l284;
   reg        [63:0]   mstatusNext;
   reg        [1:0]    curModeNext;
   reg        [63:0]   mepcNext;
   reg        [63:0]   _zz_mepcNext;
-  wire                when_CsrFile_l325;
-  wire                when_CsrFile_l330;
+  wire                when_CsrFile_l335;
+  wire                when_CsrFile_l340;
   reg        [63:0]   mcauseNext;
-  wire                when_CsrFile_l333;
-  wire                when_CsrFile_l334;
-  reg        [63:0]   mtvalNext;
-  wire                when_CsrFile_l337;
-  wire                when_CsrFile_l338;
-  reg        [63:0]   mieNext;
   wire                when_CsrFile_l343;
+  wire                when_CsrFile_l344;
+  reg        [63:0]   mtvalNext;
+  wire                when_CsrFile_l347;
+  wire                when_CsrFile_l348;
+  reg        [63:0]   mieNext;
+  wire                when_CsrFile_l353;
   wire       [63:0]   _zz_mieNext;
   reg        [63:0]   mtvecNext;
-  wire                when_CsrFile_l349;
+  wire                when_CsrFile_l359;
   wire       [63:0]   _zz_mtvecNext;
   reg        [63:0]   mscratchNext;
-  wire                when_CsrFile_l358;
+  wire                when_CsrFile_l368;
   wire       [2:0]    mcounterenNext;
   wire       [2:0]    scounterenNext;
   wire       [2:0]    mcountinhibitNext;
   wire       [63:0]   stimecmpNext;
   wire       [63:0]   menvcfgNext;
   reg        [63:0]   medelegNext;
-  wire                when_CsrFile_l404;
+  wire                when_CsrFile_l414;
   wire       [63:0]   _zz_medelegNext;
   reg        [63:0]   midelegNext;
-  wire                when_CsrFile_l409;
+  wire                when_CsrFile_l419;
   wire       [63:0]   _zz_midelegNext;
   wire       [63:0]   stvecNext;
   wire       [63:0]   sscratchNext;
@@ -23455,7 +23457,7 @@ module CsrFile (
   assign MODE_S = 2'b01;
   assign MODE_U = 2'b00;
   assign sTimerPending = 1'b0;
-  assign mipBits = {{56'h0,io_timerInterrupt},7'h0};
+  assign mipBits = {56'h0,io_timerInterrupt,7'h0};
   always @(*) begin
     case(io_csrAddr)
       12'h300 : begin
@@ -23491,6 +23493,9 @@ module CsrFile (
       12'h344 : begin
         readData = mipBits;
       end
+      12'hb00 : begin
+        readData = mcycleReg;
+      end
       12'hf14 : begin
         readData = 64'h0;
       end
@@ -23502,6 +23507,7 @@ module CsrFile (
 
   assign io_rdData = readData;
   assign wbActive = (io_csrWe && (io_csrOp != CsrOp_NONE));
+  assign when_CsrFile_l259 = (wbActive && (io_csrAddr == 12'hb00));
   always @(*) begin
     case(io_csrOp)
       CsrOp_WRITE : begin
@@ -23519,13 +23525,13 @@ module CsrFile (
     endcase
   end
 
-  assign when_CsrFile_l272 = (wbActive && (io_csrAddr == 12'h300));
+  assign when_CsrFile_l282 = (wbActive && (io_csrAddr == 12'h300));
   assign _zz_mstatusPostWb = 64'h00000000000c79aa;
   always @(*) begin
-    if(when_CsrFile_l272) begin
+    if(when_CsrFile_l282) begin
       mstatusPostWb = ((mstatusReg & (~ _zz_mstatusPostWb)) | (opNew & _zz_mstatusPostWb));
     end else begin
-      if(when_CsrFile_l274) begin
+      if(when_CsrFile_l284) begin
         mstatusPostWb = ((mstatusReg & (~ _zz_mstatusPostWb_1)) | (opNew & _zz_mstatusPostWb_1));
       end else begin
         mstatusPostWb = mstatusReg;
@@ -23534,7 +23540,7 @@ module CsrFile (
   end
 
   assign _zz_mstatusPostWb_1 = 64'h00000000000c6122;
-  assign when_CsrFile_l274 = 1'b0;
+  assign when_CsrFile_l284 = 1'b0;
   always @(*) begin
     if(io_trapEna) begin
       mstatusNext = mstatusPostWb;
@@ -23582,9 +23588,9 @@ module CsrFile (
     end
   end
 
-  assign when_CsrFile_l325 = (wbActive && (io_csrAddr == 12'h341));
+  assign when_CsrFile_l335 = (wbActive && (io_csrAddr == 12'h341));
   always @(*) begin
-    if(when_CsrFile_l325) begin
+    if(when_CsrFile_l335) begin
       _zz_mepcNext = opNew;
     end else begin
       _zz_mepcNext = mepcReg;
@@ -23593,60 +23599,60 @@ module CsrFile (
 
   always @(*) begin
     mepcNext = _zz_mepcNext;
-    if(when_CsrFile_l330) begin
+    if(when_CsrFile_l340) begin
       mepcNext = io_trapEpc;
     end
   end
 
-  assign when_CsrFile_l330 = (io_trapEna && (! io_trapToS));
-  assign when_CsrFile_l333 = (wbActive && (io_csrAddr == 12'h342));
+  assign when_CsrFile_l340 = (io_trapEna && (! io_trapToS));
+  assign when_CsrFile_l343 = (wbActive && (io_csrAddr == 12'h342));
   always @(*) begin
-    if(when_CsrFile_l333) begin
+    if(when_CsrFile_l343) begin
       mcauseNext = opNew;
     end else begin
       mcauseNext = mcauseReg;
     end
-    if(when_CsrFile_l334) begin
+    if(when_CsrFile_l344) begin
       mcauseNext = io_trapCause;
     end
   end
 
-  assign when_CsrFile_l334 = (io_trapEna && (! io_trapToS));
-  assign when_CsrFile_l337 = (wbActive && (io_csrAddr == 12'h343));
+  assign when_CsrFile_l344 = (io_trapEna && (! io_trapToS));
+  assign when_CsrFile_l347 = (wbActive && (io_csrAddr == 12'h343));
   always @(*) begin
-    if(when_CsrFile_l337) begin
+    if(when_CsrFile_l347) begin
       mtvalNext = opNew;
     end else begin
       mtvalNext = mtvalReg;
     end
-    if(when_CsrFile_l338) begin
+    if(when_CsrFile_l348) begin
       mtvalNext = io_trapTval;
     end
   end
 
-  assign when_CsrFile_l338 = (io_trapEna && (! io_trapToS));
+  assign when_CsrFile_l348 = (io_trapEna && (! io_trapToS));
   always @(*) begin
     mieNext = mieReg;
-    if(when_CsrFile_l343) begin
+    if(when_CsrFile_l353) begin
       mieNext = ((mieReg & (~ _zz_mieNext)) | (opNew & _zz_mieNext));
     end
   end
 
-  assign when_CsrFile_l343 = (wbActive && (io_csrAddr == 12'h304));
+  assign when_CsrFile_l353 = (wbActive && (io_csrAddr == 12'h304));
   assign _zz_mieNext = 64'h00000000000002a2;
-  assign when_CsrFile_l349 = (wbActive && (io_csrAddr == 12'h305));
+  assign when_CsrFile_l359 = (wbActive && (io_csrAddr == 12'h305));
   assign _zz_mtvecNext = 64'hfffffffffffffffc;
   always @(*) begin
-    if(when_CsrFile_l349) begin
+    if(when_CsrFile_l359) begin
       mtvecNext = ((mtvecReg & (~ _zz_mtvecNext)) | (opNew & _zz_mtvecNext));
     end else begin
       mtvecNext = mtvecReg;
     end
   end
 
-  assign when_CsrFile_l358 = (wbActive && (io_csrAddr == 12'h340));
+  assign when_CsrFile_l368 = (wbActive && (io_csrAddr == 12'h340));
   always @(*) begin
-    if(when_CsrFile_l358) begin
+    if(when_CsrFile_l368) begin
       mscratchNext = opNew;
     end else begin
       mscratchNext = mscratchReg;
@@ -23658,20 +23664,20 @@ module CsrFile (
   assign mcountinhibitNext = 3'b000;
   assign stimecmpNext = 64'h0;
   assign menvcfgNext = 64'h0;
-  assign when_CsrFile_l404 = (wbActive && (io_csrAddr == 12'h302));
+  assign when_CsrFile_l414 = (wbActive && (io_csrAddr == 12'h302));
   assign _zz_medelegNext = 64'h000000000000035d;
   always @(*) begin
-    if(when_CsrFile_l404) begin
+    if(when_CsrFile_l414) begin
       medelegNext = ((medelegReg & (~ _zz_medelegNext)) | (opNew & _zz_medelegNext));
     end else begin
       medelegNext = medelegReg;
     end
   end
 
-  assign when_CsrFile_l409 = (wbActive && (io_csrAddr == 12'h303));
+  assign when_CsrFile_l419 = (wbActive && (io_csrAddr == 12'h303));
   assign _zz_midelegNext = 64'h0000000000000080;
   always @(*) begin
-    if(when_CsrFile_l409) begin
+    if(when_CsrFile_l419) begin
       midelegNext = ((midelegReg & (~ _zz_midelegNext)) | (opNew & _zz_midelegNext));
     end else begin
       midelegNext = midelegReg;
@@ -23725,7 +23731,12 @@ module CsrFile (
       curModeReg <= MODE_M;
       fflagsReg <= 5'h0;
       frmReg <= 3'b000;
+      mcycleReg <= 64'h0;
     end else begin
+      mcycleReg <= (mcycleReg + 64'h0000000000000001);
+      if(when_CsrFile_l259) begin
+        mcycleReg <= io_csrWrData;
+      end
       mstatusReg <= mstatusNext;
       mieReg <= mieNext;
       mtvecReg <= mtvecNext;
@@ -24357,12 +24368,12 @@ module Decoder (
   assign _zz_immI = io_instruction[31 : 20];
   assign _zz_immS = {io_instruction[31 : 25],io_instruction[11 : 7]};
   assign _zz_immB = ({1'd0,_zz_immB_1} <<< 1'd1);
-  assign _zz_immB_2 = {io_instruction[31],{io_instruction[7],{io_instruction[30 : 25],io_instruction[11 : 8]}}};
+  assign _zz_immB_2 = {io_instruction[31],io_instruction[7],io_instruction[30 : 25],io_instruction[11 : 8]};
   assign _zz_immB_1 = {{52{_zz_immB_2[11]}}, _zz_immB_2};
   assign _zz_immU = _zz_immU_1;
   assign _zz_immU_1 = ({12'd0,io_instruction[31 : 12]} <<< 4'd12);
   assign _zz_immJ = ({1'd0,_zz_immJ_1} <<< 1'd1);
-  assign _zz_immJ_2 = {io_instruction[31],{io_instruction[19 : 12],{io_instruction[20],io_instruction[30 : 21]}}};
+  assign _zz_immJ_2 = {io_instruction[31],io_instruction[19 : 12],io_instruction[20],io_instruction[30 : 21]};
   assign _zz_immJ_1 = {{44{_zz_immJ_2[19]}}, _zz_immJ_2};
   assign _zz_crdp_1 = io_instruction[4 : 2];
   assign _zz_crdp = {2'd0, _zz_crdp_1};
@@ -24372,9 +24383,9 @@ module Decoder (
   assign _zz_crs2p = {2'd0, _zz_crs2p_1};
   assign _zz_cShamt_1 = c6;
   assign _zz_cShamt = {58'd0, _zz_cShamt_1};
-  assign _zz_cAddi16sp = ({4'd0,{io_instruction[12],{io_instruction[4],{io_instruction[3],{io_instruction[5],{io_instruction[2],io_instruction[6]}}}}}} <<< 3'd4);
+  assign _zz_cAddi16sp = ({4'd0,{io_instruction[12],io_instruction[4],io_instruction[3],io_instruction[5],io_instruction[2],io_instruction[6]}} <<< 3'd4);
   assign _zz_cLdImm = ({3'd0,{io_instruction[6 : 5],io_instruction[12 : 10]}} <<< 2'd3);
-  assign _zz_cLdspImm = ({3'd0,{io_instruction[4 : 2],{io_instruction[12],io_instruction[6 : 5]}}} <<< 2'd3);
+  assign _zz_cLdspImm = ({3'd0,{io_instruction[4 : 2],io_instruction[12],io_instruction[6 : 5]}} <<< 2'd3);
   assign _zz_cSdspImm = ({3'd0,{io_instruction[9 : 7],io_instruction[12 : 10]}} <<< 2'd3);
   assign _zz_io_output_imm = {54'd0, cAddi4spn};
   assign _zz_io_output_imm_1 = {57'd0, cLwImm};
@@ -24384,7 +24395,7 @@ module Decoder (
   assign _zz_io_output_imm_5 = {56'd0, cSwspImm};
   assign _zz_cJImm = io_instruction[11];
   assign _zz_cJImm_1 = io_instruction[5];
-  assign _zz_cJImm_2 = {io_instruction[4],{io_instruction[3],1'b0}};
+  assign _zz_cJImm_2 = {io_instruction[4],io_instruction[3],1'b0};
   `ifndef SYNTHESIS
   always @(*) begin
     case(io_output_aluOp)
@@ -28913,12 +28924,12 @@ module Decoder (
   assign c6 = {io_instruction[12],io_instruction[6 : 2]};
   assign c6S = c6;
   assign cShamt = _zz_cShamt;
-  assign cAddi4spn = {io_instruction[10 : 7],{io_instruction[12 : 11],{io_instruction[5],{io_instruction[6],2'b00}}}};
-  assign cLwImm = {io_instruction[5],{io_instruction[12 : 10],{io_instruction[6],2'b00}}};
-  assign cLwspImm = {io_instruction[3 : 2],{io_instruction[12],{io_instruction[6 : 4],2'b00}}};
-  assign cSwspImm = {io_instruction[8 : 7],{io_instruction[12 : 9],2'b00}};
-  assign cJImm = {io_instruction[12],{io_instruction[8],{io_instruction[10],{io_instruction[9],{io_instruction[6],{io_instruction[7],{io_instruction[2],{_zz_cJImm,{_zz_cJImm_1,_zz_cJImm_2}}}}}}}}};
-  assign cBImm = {io_instruction[12],{io_instruction[6],{io_instruction[5],{io_instruction[2],{io_instruction[11],{io_instruction[10],{io_instruction[4],{io_instruction[3],1'b0}}}}}}}};
+  assign cAddi4spn = {io_instruction[10 : 7],io_instruction[12 : 11],io_instruction[5],io_instruction[6],2'b00};
+  assign cLwImm = {io_instruction[5],io_instruction[12 : 10],io_instruction[6],2'b00};
+  assign cLwspImm = {io_instruction[3 : 2],io_instruction[12],io_instruction[6 : 4],2'b00};
+  assign cSwspImm = {io_instruction[8 : 7],io_instruction[12 : 9],2'b00};
+  assign cJImm = {io_instruction[12],io_instruction[8],io_instruction[10],io_instruction[9],io_instruction[6],io_instruction[7],io_instruction[2],_zz_cJImm,_zz_cJImm_1,io_instruction[4],io_instruction[3],1'b0};
+  assign cBImm = {io_instruction[12],io_instruction[6],io_instruction[5],io_instruction[2],io_instruction[11],io_instruction[10],io_instruction[4],io_instruction[3],1'b0};
   assign cAddi16sp = _zz_cAddi16sp;
   assign cLdImm = _zz_cLdImm;
   assign cLdspImm = _zz_cLdspImm;
