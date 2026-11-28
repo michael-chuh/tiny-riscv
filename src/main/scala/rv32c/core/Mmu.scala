@@ -171,10 +171,14 @@ class Sv39Mmu(xlen: Int = 64) extends Component {
 
   val targetVaddr = Mux(isData, io.dVaddr, io.iVaddr)
   val finalPpn = UInt(44 bits)
+  // A leaf at level n leaves (n+1)*9 address bits to the virtual address, and
+  // those bits must appear verbatim in the physical page number: a 2 MiB leaf
+  // takes VPN1 from the PTE and VPN0 from the VA, a 1 GiB leaf takes PPN[43:18]
+  // from the PTE and VPN1:VPN0 from the VA.
   switch(walkLevel) {
     is(U(0, 2 bits)) { finalPpn := ptePpn }
-    is(U(1, 2 bits)) { finalPpn := Cat(ptePpn(43 downto 9), targetVaddr(29 downto 21)).asUInt }
-    default { finalPpn := Cat(ptePpn(43 downto 18), targetVaddr(38 downto 30), targetVaddr(29 downto 21)).asUInt }
+    is(U(1, 2 bits)) { finalPpn := Cat(ptePpn(43 downto 9), targetVaddr(20 downto 12)).asUInt }
+    default { finalPpn := Cat(ptePpn(43 downto 18), targetVaddr(29 downto 12)).asUInt }
   }
 
   val tlbIdx = targetVaddr(15 downto 12)

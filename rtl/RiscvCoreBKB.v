@@ -1,6 +1,6 @@
 // Generator : SpinalHDL v1.15.1    git head : 29acb00d94a438b959655fc7db981ac734c2d27c
 // Component : RiscvCoreBKB
-// Git hash  : 2f25371f92dc1808cbdffa7f1e1022a26a88d288
+// Git hash  : fe5747593ed3784d8b38bda29c6f3722746ef3d5
 
 `timescale 1ns/1ps
 

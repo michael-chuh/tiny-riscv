@@ -1,6 +1,6 @@
 // Generator : SpinalHDL v1.15.1    git head : 29acb00d94a438b959655fc7db981ac734c2d27c
 // Component : RiscvCore64F
-// Git hash  : 2f25371f92dc1808cbdffa7f1e1022a26a88d288
+// Git hash  : fe5747593ed3784d8b38bda29c6f3722746ef3d5
 
 `timescale 1ns/1ps
 
@@ -2104,15 +2104,15 @@ module Sv39Mmu (
   reg        [43:0]   finalPpn;
   wire       [3:0]    tlbIdx;
   wire       [3:0]    perm;
-  wire                when_Mmu_l183;
   wire                when_Mmu_l187;
+  wire                when_Mmu_l191;
   wire       [15:0]   _zz_1;
   wire       [15:0]   _zz_2;
   wire       [15:0]   _zz_3;
   wire       [15:0]   _zz_4;
   wire       [15:0]   _zz_5;
-  wire                when_Mmu_l212;
-  wire                when_Mmu_l213;
+  wire                when_Mmu_l216;
+  wire                when_Mmu_l217;
   `ifndef SYNTHESIS
   reg [31:0] state_string;
   `endif
@@ -2459,25 +2459,25 @@ module Sv39Mmu (
         finalPpn = ptePpn;
       end
       2'b01 : begin
-        finalPpn = {ptePpn[43 : 9],targetVaddr[29 : 21]};
+        finalPpn = {ptePpn[43 : 9],targetVaddr[20 : 12]};
       end
       default : begin
-        finalPpn = {ptePpn[43 : 18],targetVaddr[38 : 30],targetVaddr[29 : 21]};
+        finalPpn = {ptePpn[43 : 18],targetVaddr[29 : 12]};
       end
     endcase
   end
 
   assign tlbIdx = targetVaddr[15 : 12];
   assign perm = {pteU,pteX,pteW,pteR};
-  assign when_Mmu_l183 = (state == St_REQ);
-  assign when_Mmu_l187 = (state == St_EVAL);
+  assign when_Mmu_l187 = (state == St_REQ);
+  assign when_Mmu_l191 = (state == St_EVAL);
   assign _zz_1 = ({15'd0,1'b1} <<< tlbIdx);
   assign _zz_2 = ({15'd0,1'b1} <<< tlbIdx);
   assign _zz_3 = ({15'd0,1'b1} <<< tlbIdx);
   assign _zz_4 = ({15'd0,1'b1} <<< tlbIdx);
   assign _zz_5 = ({15'd0,1'b1} <<< tlbIdx);
-  assign when_Mmu_l212 = (iFaultValid && (! iFaultMatch));
-  assign when_Mmu_l213 = (dFaultValid && (! dFaultMatch));
+  assign when_Mmu_l216 = (iFaultValid && (! iFaultMatch));
+  assign when_Mmu_l217 = (dFaultValid && (! dFaultMatch));
   always @(posedge clk or posedge reset) begin
     if(reset) begin
       tlbValid_0 <= 1'b0;
@@ -2591,11 +2591,11 @@ module Sv39Mmu (
           end
         end
       end
-      if(when_Mmu_l183) begin
+      if(when_Mmu_l187) begin
         pteReg <= io_ptwData;
         state <= St_EVAL;
       end
-      if(when_Mmu_l187) begin
+      if(when_Mmu_l191) begin
         if(walkFault) begin
           if(isData) begin
             dFaultValid <= 1'b1;
@@ -2855,10 +2855,10 @@ module Sv39Mmu (
           end
         end
       end
-      if(when_Mmu_l212) begin
+      if(when_Mmu_l216) begin
         iFaultValid <= 1'b0;
       end
-      if(when_Mmu_l213) begin
+      if(when_Mmu_l217) begin
         dFaultValid <= 1'b0;
       end
       if(io_flush) begin
