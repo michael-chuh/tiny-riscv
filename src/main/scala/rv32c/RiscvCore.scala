@@ -684,6 +684,26 @@ class RiscvCore(config: CoreConfig) extends Component {
       exTrapEna := True
       exTrapCause := B(ExceptionCode.instructionIllegal, xlen bits)
     }
+    // Integer loads/stores take a standing trap when the address is not a
+    // multiple of the access width: this hart implements no native misaligned
+    // path, so a crossing access would silently return/store garbage. Cause 4
+    // for loads, cause 6 for stores, mtval = the faulting address. The trap is
+    // raised in EX, so the access never reaches the data bus.
+    // LR/SC/AMO and FP accesses have their own checks below.
+    val intMemAccess = (idEx.memRead || idEx.memWrite) &&
+      !idEx.atomic && !idEx.isLr && !idEx.fpLoad && !idEx.fpStore
+    when(intMemAccess) {
+      val alignMask = Mux(idEx.memSize === U(0, 2 bits), B"000",
+        Mux(idEx.memSize === U(1, 2 bits), B"001",
+          Mux(idEx.memSize === U(2, 2 bits), B"011", B"111")))
+      when((aluResult(2 downto 0) & alignMask) =/= B"000") {
+        exTrapEna := True
+        exTrapCause := Mux(idEx.memWrite,
+          U(ExceptionCode.storeMisaligned, xlen bits),
+          U(ExceptionCode.loadMisaligned, xlen bits)).asBits
+        exTrapTval := aluResult
+      }
+    }
     // A-extension ops require natural alignment (W: 4 bytes, D: 8 bytes).
     // LR uses the load-misaligned cause, SC/AMO the store/AMO one.
     when(idEx.atomic || idEx.isLr) {

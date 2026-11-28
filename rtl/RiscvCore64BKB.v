@@ -1,6 +1,6 @@
 // Generator : SpinalHDL v1.15.1    git head : 29acb00d94a438b959655fc7db981ac734c2d27c
 // Component : RiscvCore64BKB
-// Git hash  : 0dd38eaa402e1744ec0ef0b818c7b269142a20b4
+// Git hash  : 2f25371f92dc1808cbdffa7f1e1022a26a88d288
 
 `timescale 1ns/1ps
 
@@ -539,12 +539,14 @@ module RiscvCore64BKB (
   wire                when_RiscvCore_l670;
   wire                when_RiscvCore_l674;
   wire                when_RiscvCore_l683;
-  wire                when_RiscvCore_l689;
-  wire                when_RiscvCore_l692;
-  wire                when_RiscvCore_l701;
-  wire                when_RiscvCore_l706;
-  wire                when_RiscvCore_l711;
-  wire                when_RiscvCore_l714;
+  wire                when_RiscvCore_l695;
+  wire                when_RiscvCore_l699;
+  wire                when_RiscvCore_l709;
+  wire                when_RiscvCore_l712;
+  wire                when_RiscvCore_l721;
+  wire                when_RiscvCore_l726;
+  wire                when_RiscvCore_l731;
+  wire                when_RiscvCore_l734;
   wire                mmuIValid;
   wire                mmuDValid;
   wire                mmuAmoAccess;
@@ -615,13 +617,13 @@ module RiscvCore64BKB (
   wire       [63:0]   intrCauseVal;
   wire                flushYounger;
   wire                bubbleEx;
-  wire                when_RiscvCore_l1153;
-  wire                when_RiscvCore_l1162;
-  wire                when_RiscvCore_l1170;
-  wire                when_RiscvCore_l1171;
-  wire                when_RiscvCore_l1185;
-  wire                when_RiscvCore_l1186;
-  wire                when_RiscvCore_l1235;
+  wire                when_RiscvCore_l1173;
+  wire                when_RiscvCore_l1182;
+  wire                when_RiscvCore_l1190;
+  wire                when_RiscvCore_l1191;
+  wire                when_RiscvCore_l1205;
+  wire                when_RiscvCore_l1206;
+  wire                when_RiscvCore_l1255;
   wire                effMemWrite;
   wire                normalRead;
   wire                normalWrite;
@@ -633,7 +635,7 @@ module RiscvCore64BKB (
   wire       [15:0]   _zz_loadResult_1;
   wire       [31:0]   _zz_loadResult_2;
   wire       [0:0]    fpLoadData;
-  wire                when_RiscvCore_l1348;
+  wire                when_RiscvCore_l1368;
   `ifndef SYNTHESIS
   reg [87:0] idEx_aluOp_string;
   reg [31:0] idEx_branchType_string;
@@ -1255,19 +1257,24 @@ module RiscvCore64BKB (
       if(when_RiscvCore_l683) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l689) begin
-        if(when_RiscvCore_l692) begin
+      if(when_RiscvCore_l695) begin
+        if(when_RiscvCore_l699) begin
           exTrapEna = 1'b1;
         end
       end
-      if(when_RiscvCore_l701) begin
+      if(when_RiscvCore_l709) begin
+        if(when_RiscvCore_l712) begin
+          exTrapEna = 1'b1;
+        end
+      end
+      if(when_RiscvCore_l721) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l706) begin
+      if(when_RiscvCore_l726) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l711) begin
-        if(when_RiscvCore_l714) begin
+      if(when_RiscvCore_l731) begin
+        if(when_RiscvCore_l734) begin
           exTrapEna = 1'b1;
         end
       end
@@ -1301,19 +1308,24 @@ module RiscvCore64BKB (
       if(when_RiscvCore_l683) begin
         exTrapCause = 64'h0000000000000002;
       end
-      if(when_RiscvCore_l689) begin
-        if(when_RiscvCore_l692) begin
+      if(when_RiscvCore_l695) begin
+        if(when_RiscvCore_l699) begin
+          exTrapCause = (idEx_memWrite ? 64'h0000000000000006 : 64'h0000000000000004);
+        end
+      end
+      if(when_RiscvCore_l709) begin
+        if(when_RiscvCore_l712) begin
           exTrapCause = (idEx_isLr ? 64'h0000000000000004 : 64'h0000000000000006);
         end
       end
-      if(when_RiscvCore_l701) begin
+      if(when_RiscvCore_l721) begin
         exTrapCause = 64'h0000000000000002;
       end
-      if(when_RiscvCore_l706) begin
+      if(when_RiscvCore_l726) begin
         exTrapCause = 64'h0000000000000002;
       end
-      if(when_RiscvCore_l711) begin
-        if(when_RiscvCore_l714) begin
+      if(when_RiscvCore_l731) begin
+        if(when_RiscvCore_l734) begin
           exTrapCause = (idEx_fpLoad ? 64'h0000000000000004 : 64'h0000000000000006);
         end
       end
@@ -1332,13 +1344,18 @@ module RiscvCore64BKB (
       if(csrIllegal) begin
         exTrapTval = _zz_exTrapTval;
       end
-      if(when_RiscvCore_l689) begin
-        if(when_RiscvCore_l692) begin
+      if(when_RiscvCore_l695) begin
+        if(when_RiscvCore_l699) begin
           exTrapTval = aluResult;
         end
       end
-      if(when_RiscvCore_l711) begin
-        if(when_RiscvCore_l714) begin
+      if(when_RiscvCore_l709) begin
+        if(when_RiscvCore_l712) begin
+          exTrapTval = aluResult;
+        end
+      end
+      if(when_RiscvCore_l731) begin
+        if(when_RiscvCore_l734) begin
           exTrapTval = aluResult;
         end
       end
@@ -1360,12 +1377,14 @@ module RiscvCore64BKB (
   assign when_RiscvCore_l670 = ((idEx_sysOp == SysOp_MRET) && ((csrFile_1_io_curMode != MODE_M) || (! mppSupported)));
   assign when_RiscvCore_l674 = ((idEx_sysOp == SysOp_SRET) && (! sretLegal));
   assign when_RiscvCore_l683 = (idEx_illegal || (idEx_sysOp == SysOp_ILLEGAL));
-  assign when_RiscvCore_l689 = (idEx_atomic || idEx_isLr);
-  assign when_RiscvCore_l692 = (! ((idEx_memSize == 2'b10) ? (aluResult[1 : 0] == 2'b00) : (aluResult[2 : 0] == 3'b000)));
-  assign when_RiscvCore_l701 = (idEx_fp && (csrFile_1_io_mstatusFs == 2'b00));
-  assign when_RiscvCore_l706 = ((idEx_sysOp == SysOp_SFENCE) && (! sfenceLegal));
-  assign when_RiscvCore_l711 = (idEx_fpLoad || idEx_fpStore);
-  assign when_RiscvCore_l714 = (! ((idEx_memSize == 2'b11) ? (aluResult[2 : 0] == 3'b000) : (aluResult[1 : 0] == 2'b00)));
+  assign when_RiscvCore_l695 = (((((idEx_memRead || idEx_memWrite) && (! idEx_atomic)) && (! idEx_isLr)) && (! idEx_fpLoad)) && (! idEx_fpStore));
+  assign when_RiscvCore_l699 = ((aluResult[2 : 0] & ((idEx_memSize == 2'b00) ? 3'b000 : ((idEx_memSize == 2'b01) ? 3'b001 : ((idEx_memSize == 2'b10) ? 3'b011 : 3'b111)))) != 3'b000);
+  assign when_RiscvCore_l709 = (idEx_atomic || idEx_isLr);
+  assign when_RiscvCore_l712 = (! ((idEx_memSize == 2'b10) ? (aluResult[1 : 0] == 2'b00) : (aluResult[2 : 0] == 3'b000)));
+  assign when_RiscvCore_l721 = (idEx_fp && (csrFile_1_io_mstatusFs == 2'b00));
+  assign when_RiscvCore_l726 = ((idEx_sysOp == SysOp_SFENCE) && (! sfenceLegal));
+  assign when_RiscvCore_l731 = (idEx_fpLoad || idEx_fpStore);
+  assign when_RiscvCore_l734 = (! ((idEx_memSize == 2'b11) ? (aluResult[2 : 0] == 3'b000) : (aluResult[1 : 0] == 2'b00)));
   assign mmuIValid = ((io_iBus_valid && (! exTrapEna)) && (! (idEx_valid && idEx_pageFault)));
   assign mmuDValid = ((idEx_valid && (! idEx_pageFault)) && ((idEx_memRead || idEx_memWrite) || idEx_atomic));
   assign mmuAmoAccess = ((idEx_atomic && (! idEx_isLr)) && (! idEx_isSc));
@@ -1465,13 +1484,13 @@ module RiscvCore64BKB (
   assign csrFile_1_io_trapTval = (intrTake ? 64'h0 : exTrapTval);
   assign flushYounger = (((ctrlFlush || trapCommit) || exXret) || intrTake);
   assign bubbleEx = ((trapCommit || exXret) || csrXretStall);
-  assign when_RiscvCore_l1153 = (! freezeAll);
-  assign when_RiscvCore_l1162 = (stallData || csrXretStall);
-  assign when_RiscvCore_l1170 = (! freezeAll);
-  assign when_RiscvCore_l1171 = (stallData || csrXretStall);
-  assign when_RiscvCore_l1185 = ((! freezeAll) && (! csrXretStall));
-  assign when_RiscvCore_l1186 = (stallData || flushYounger);
-  assign when_RiscvCore_l1235 = (! freezeAll);
+  assign when_RiscvCore_l1173 = (! freezeAll);
+  assign when_RiscvCore_l1182 = (stallData || csrXretStall);
+  assign when_RiscvCore_l1190 = (! freezeAll);
+  assign when_RiscvCore_l1191 = (stallData || csrXretStall);
+  assign when_RiscvCore_l1205 = ((! freezeAll) && (! csrXretStall));
+  assign when_RiscvCore_l1206 = (stallData || flushYounger);
+  assign when_RiscvCore_l1255 = (! freezeAll);
   assign effMemWrite = (exMem_memWrite && (exMem_isSc ? scSuccess : 1'b1));
   assign normalRead = ((exMem_valid && exMem_memRead) && (! exMem_atomic));
   assign normalWrite = (exMem_valid && effMemWrite);
@@ -1539,7 +1558,7 @@ module RiscvCore64BKB (
   assign _zz_loadResult_1 = _zz__zz_loadResult_1_1[15 : 0];
   assign _zz_loadResult_2 = _zz__zz_loadResult_2[31 : 0];
   assign fpLoadData = 1'b0;
-  assign when_RiscvCore_l1348 = (! freezeAll);
+  assign when_RiscvCore_l1368 = (! freezeAll);
   assign csrFile_1_io_retire = (memWb_valid && (! freezeAll));
   assign regFile_io_writeEnable = (memWb_valid && memWb_regWrite);
   assign io_debugPc = pcReg;
@@ -1668,7 +1687,7 @@ module RiscvCore64BKB (
       memWb_csrWrData <= 64'h0;
       memWb_sysOp <= SysOp_NONE;
     end else begin
-      if(when_RiscvCore_l1153) begin
+      if(when_RiscvCore_l1173) begin
         if(trapCommit) begin
           pcReg <= trapEntry;
         end else begin
@@ -1681,7 +1700,7 @@ module RiscvCore64BKB (
               if(ctrlFlush) begin
                 pcReg <= ctrlTarget;
               end else begin
-                if(when_RiscvCore_l1162) begin
+                if(when_RiscvCore_l1182) begin
                   pcReg <= pcReg;
                 end else begin
                   pcReg <= (pcReg + _zz_pcReg);
@@ -1691,8 +1710,8 @@ module RiscvCore64BKB (
           end
         end
       end
-      if(when_RiscvCore_l1170) begin
-        if(!when_RiscvCore_l1171) begin
+      if(when_RiscvCore_l1190) begin
+        if(!when_RiscvCore_l1191) begin
           if(flushYounger) begin
             ifId_valid <= 1'b0;
           end else begin
@@ -1704,8 +1723,8 @@ module RiscvCore64BKB (
           end
         end
       end
-      if(when_RiscvCore_l1185) begin
-        if(when_RiscvCore_l1186) begin
+      if(when_RiscvCore_l1205) begin
+        if(when_RiscvCore_l1206) begin
           idEx_valid <= 1'b0;
         end else begin
           idEx_valid <= ifId_valid;
@@ -1752,7 +1771,7 @@ module RiscvCore64BKB (
         idEx_sysOp <= decoder_1_io_output_sysOp;
         idEx_pageFault <= ifId_pageFault;
       end
-      if(when_RiscvCore_l1235) begin
+      if(when_RiscvCore_l1255) begin
         if(bubbleEx) begin
           exMem_valid <= 1'b0;
         end else begin
@@ -1784,7 +1803,7 @@ module RiscvCore64BKB (
         exMem_sysOp <= idEx_sysOp;
         exMem_csrWrData <= csrWrDataEx;
       end
-      if(when_RiscvCore_l1348) begin
+      if(when_RiscvCore_l1368) begin
         memWb_valid <= exMem_valid;
         memWb_regWrite <= exMem_regWrite;
         memWb_rd <= exMem_rd;

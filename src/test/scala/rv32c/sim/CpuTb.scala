@@ -18,6 +18,10 @@ class CpuTb(config: CoreConfig, program: Seq[Long]) extends Component {
     val debugMepc = out UInt(config.xlen bits)
     val debugMcause = out Bits(config.xlen bits)
     val debugMode = out UInt(2 bits)
+    // Test-only observability: did the core ever drive the data bus for a walk?
+    val debugDBusCycles = out UInt(32 bits)
+    val debugDBusLastAddr = out UInt(config.xlen bits)
+    val debugDBusWrites = out UInt(32 bits)
   }
 
   val core = new RiscvCore(config)
@@ -58,4 +62,16 @@ class CpuTb(config: CoreConfig, program: Seq[Long]) extends Component {
   io.debugMepc := core.io.debugMepc
   io.debugMcause := core.io.debugMcause
   io.debugMode := core.io.debugMode
+
+  val busCycles = Reg(UInt(32 bits)) init U(0, 32 bits)
+  val busWrites = Reg(UInt(32 bits)) init U(0, 32 bits)
+  val busLastAddr = Reg(UInt(config.xlen bits)) init U(0, config.xlen bits)
+  when(core.io.dBus.valid) {
+    busCycles := busCycles + 1
+    busLastAddr := core.io.dBus.address
+    when(core.io.dBus.write) { busWrites := busWrites + 1 }
+  }
+  io.debugDBusCycles := busCycles
+  io.debugDBusLastAddr := busLastAddr
+  io.debugDBusWrites := busWrites
 }

@@ -571,7 +571,7 @@ class RiscvCoreTest extends AnyFunSuite {
     encI(12, 0, 0, 26),           // 0x70 addi x26,x0,12       high 32 bits of memory word 1
     encI(5, 0, 0, 27),            // 0x74 addi x27,x0,5
     encAmo(0x00, 27, 26, 2, 28),  // 0x78 AMOADD.W x28,x27,0(x26) x28=1 (old high word), mem high=6
-    encI(0, 26, 3, 29, 0x03),     // 0x7C ld   x29,0(x26)      x29=0x600000000
+    encI(0, 26, 2, 29, 0x03),     // 0x7C lw   x29,0(x26)      x29=6 (aligned word read of the high half)
     0x0000006FL                   // 0x80 jal x0,0
   )
 
@@ -927,7 +927,7 @@ class RiscvCoreTest extends AnyFunSuite {
         assert(dut.io.debugRegs(24).toBigInt == BigInt("FFFFFFFF", 16), "x24 = AMOADD.D old value")
         assert(dut.io.debugRegs(25).toBigInt == BigInt("100000004", 16), "x25 = 64-bit AMOADD.D sum")
         assert(dut.io.debugRegs(28).toBigInt == 1, "x28 = AMOADD.W high-word old value at address 12")
-        assert(dut.io.debugRegs(29).toBigInt == BigInt("600000000", 16), "x29 = AMOADD.W wrote the high word")
+        assert(dut.io.debugRegs(29).toBigInt == 6, "x29 = aligned word at address 12 (AMOADD.W high word)")
         println(s"PASS: RV64A finished in $cycles cycles")
       }
   }

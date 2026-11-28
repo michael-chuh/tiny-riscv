@@ -112,9 +112,25 @@ class TAsm {
     emit((i, lb) => encB((lb(tgt) - i) * 4, rs2, rs1, 0))
   def bne(rs1: Int, rs2: Int, tgt: String): Unit =
     emit((i, lb) => encB((lb(tgt) - i) * 4, rs2, rs1, 1))
+  def jalr(rd: Int, rs1: Int, imm: Int): Unit = emit((_, _) => encI(imm, rs1, 1, rd, 0x67))
   def j(tgt: String): Unit = beq(0, 0, tgt)
   def jal(rd: Int, tgt: String): Unit = emit((i, lb) => encJ((lb(tgt) - i) * 4, rd))
   def nop(): Unit = addi(0, 0, 0)
+
+  // ---- loads / stores ---- //
+  def lb(rd: Int, rs1: Int, imm: Int): Unit = emit((_, _) => encI(imm, rs1, 0, rd, 0x03))
+  def lh(rd: Int, rs1: Int, imm: Int): Unit = emit((_, _) => encI(imm, rs1, 1, rd, 0x03))
+  def lw(rd: Int, rs1: Int, imm: Int): Unit = emit((_, _) => encI(imm, rs1, 2, rd, 0x03))
+  def lbu(rd: Int, rs1: Int, imm: Int): Unit = emit((_, _) => encI(imm, rs1, 4, rd, 0x03))
+  def lhu(rd: Int, rs1: Int, imm: Int): Unit = emit((_, _) => encI(imm, rs1, 5, rd, 0x03))
+  def sb(rs2: Int, rs1: Int, imm: Int): Unit = emit((_, _) => encS(imm, rs2, rs1, 0, 0x23))
+  def sh(rs2: Int, rs1: Int, imm: Int): Unit = emit((_, _) => encS(imm, rs2, rs1, 1, 0x23))
+  def sw(rs2: Int, rs1: Int, imm: Int): Unit = emit((_, _) => encS(imm, rs2, rs1, 2, 0x23))
+
+  // ---- RV64 only ---- //
+  def ld(rd: Int, rs1: Int, imm: Int): Unit = emit((_, _) => encI(imm, rs1, 3, rd, 0x03))
+  def lwu(rd: Int, rs1: Int, imm: Int): Unit = emit((_, _) => encI(imm, rs1, 6, rd, 0x03))
+  def sd(rs2: Int, rs1: Int, imm: Int): Unit = emit((_, _) => encS(imm, rs2, rs1, 3, 0x23))
 
   // ---- Zicsr / SYSTEM ---- //
   def csrrw(rd: Int, csr: Int, rs1: Int): Unit = emit((_, _) => encI(csr, rs1, 1, rd, 0x73))
