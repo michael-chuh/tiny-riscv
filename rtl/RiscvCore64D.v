@@ -1,6 +1,6 @@
 // Generator : SpinalHDL v1.15.1    git head : 29acb00d94a438b959655fc7db981ac734c2d27c
 // Component : RiscvCore64D
-// Git hash  : fe5747593ed3784d8b38bda29c6f3722746ef3d5
+// Git hash  : 548393dcf7de1e763152ceca7033ebea3dcb5270
 
 `timescale 1ns/1ps
 
@@ -614,17 +614,17 @@ module RiscvCore64D (
   wire       [2:0]    fpRmEx;
   wire       [63:0]   fpuResult;
   wire       [4:0]    fpuFlags;
-  wire                _zz_when_RiscvCore_l947;
-  wire                _zz_when_RiscvCore_l947_1;
-  wire       [63:0]   _zz_when_RiscvCore_l947_2;
-  wire       [63:0]   _zz_when_RiscvCore_l950;
-  wire       [63:0]   _zz_when_RiscvCore_l951;
+  wire                _zz_when_RiscvCore_l950;
+  wire                _zz_when_RiscvCore_l950_1;
+  wire       [63:0]   _zz_when_RiscvCore_l950_2;
+  wire       [63:0]   _zz_when_RiscvCore_l953;
+  wire       [63:0]   _zz_when_RiscvCore_l954;
   reg        [63:0]   _zz_io_a;
   reg        [63:0]   _zz_io_b;
   reg        [63:0]   _zz_io_c;
-  wire                when_RiscvCore_l947;
   wire                when_RiscvCore_l950;
-  wire                when_RiscvCore_l951;
+  wire                when_RiscvCore_l953;
+  wire                when_RiscvCore_l954;
   wire                _zz_fpuResult;
   wire       [63:0]   fpToIntResult;
   wire       [63:0]   fpToFpResult;
@@ -653,13 +653,13 @@ module RiscvCore64D (
   wire       [63:0]   intrCauseVal;
   wire                flushYounger;
   wire                bubbleEx;
-  wire                when_RiscvCore_l1173;
-  wire                when_RiscvCore_l1182;
-  wire                when_RiscvCore_l1190;
-  wire                when_RiscvCore_l1191;
-  wire                when_RiscvCore_l1205;
-  wire                when_RiscvCore_l1206;
-  wire                when_RiscvCore_l1255;
+  wire                when_RiscvCore_l1176;
+  wire                when_RiscvCore_l1185;
+  wire                when_RiscvCore_l1193;
+  wire                when_RiscvCore_l1194;
+  wire                when_RiscvCore_l1208;
+  wire                when_RiscvCore_l1209;
+  wire                when_RiscvCore_l1258;
   wire                effMemWrite;
   wire                normalRead;
   wire                normalWrite;
@@ -671,7 +671,7 @@ module RiscvCore64D (
   wire       [15:0]   _zz_loadResult_1;
   wire       [31:0]   _zz_loadResult_2;
   wire       [63:0]   fpLoadData;
-  wire                when_RiscvCore_l1368;
+  wire                when_RiscvCore_l1371;
   `ifndef SYNTHESIS
   reg [87:0] idEx_aluOp_string;
   reg [31:0] idEx_branchType_string;
@@ -1414,7 +1414,7 @@ module RiscvCore64D (
         exTrapCause = 64'h000000000000000c;
       end
       if(mmuDFault) begin
-        exTrapCause = (idEx_isLr ? 64'h000000000000000d : 64'h000000000000000f);
+        exTrapCause = ((idEx_memWrite || (idEx_atomic && (! idEx_isLr))) ? 64'h000000000000000f : 64'h000000000000000d);
       end
     end
   end
@@ -1512,36 +1512,36 @@ module RiscvCore64D (
   assign isFpMvW = (idEx_fpOp == 6'h0f);
   assign isFpMvX = (idEx_fpOp == 6'h0e);
   assign fpRmEx = ((idEx_fpRm == 3'b111) ? csrFile_1_io_frm : idEx_fpRm);
-  assign _zz_when_RiscvCore_l947 = (idEx_fpOp == 6'h1d);
-  assign _zz_when_RiscvCore_l947_1 = (idEx_fpOp == 6'h1c);
-  assign _zz_when_RiscvCore_l947_2 = (isFpFromInt ? forwardRs1 : fpFwdRs1);
-  assign _zz_when_RiscvCore_l950 = fpFwdRs2;
-  assign _zz_when_RiscvCore_l951 = fpFwdRs3;
+  assign _zz_when_RiscvCore_l950 = (idEx_fpOp == 6'h1d);
+  assign _zz_when_RiscvCore_l950_1 = (idEx_fpOp == 6'h1c);
+  assign _zz_when_RiscvCore_l950_2 = (isFpFromInt ? forwardRs1 : fpFwdRs1);
+  assign _zz_when_RiscvCore_l953 = fpFwdRs2;
+  assign _zz_when_RiscvCore_l954 = fpFwdRs3;
   always @(*) begin
-    _zz_io_a = _zz_when_RiscvCore_l947_2;
-    if(when_RiscvCore_l947) begin
+    _zz_io_a = _zz_when_RiscvCore_l950_2;
+    if(when_RiscvCore_l950) begin
       _zz_io_a[31 : 0] = 32'h7fc00000;
     end
   end
 
   always @(*) begin
-    _zz_io_b = _zz_when_RiscvCore_l950;
-    if(when_RiscvCore_l950) begin
+    _zz_io_b = _zz_when_RiscvCore_l953;
+    if(when_RiscvCore_l953) begin
       _zz_io_b[31 : 0] = 32'h7fc00000;
     end
   end
 
   always @(*) begin
-    _zz_io_c = _zz_when_RiscvCore_l951;
-    if(when_RiscvCore_l951) begin
+    _zz_io_c = _zz_when_RiscvCore_l954;
+    if(when_RiscvCore_l954) begin
       _zz_io_c[31 : 0] = 32'h7fc00000;
     end
   end
 
-  assign when_RiscvCore_l947 = (((! isFpFromInt) && (! (_zz_when_RiscvCore_l947 ? 1'b0 : (_zz_when_RiscvCore_l947_1 ? 1'b1 : idEx_fpFmt)))) && (! (&_zz_when_RiscvCore_l947_2[63 : 32])));
-  assign when_RiscvCore_l950 = ((! idEx_fpFmt) && (! (&_zz_when_RiscvCore_l950[63 : 32])));
-  assign when_RiscvCore_l951 = ((! idEx_fpFmt) && (! (&_zz_when_RiscvCore_l951[63 : 32])));
-  assign _zz_fpuResult = (idEx_fpFmt || (_zz_when_RiscvCore_l947 || _zz_when_RiscvCore_l947_1));
+  assign when_RiscvCore_l950 = (((! isFpFromInt) && (! (_zz_when_RiscvCore_l950 ? 1'b0 : (_zz_when_RiscvCore_l950_1 ? 1'b1 : idEx_fpFmt)))) && (! (&_zz_when_RiscvCore_l950_2[63 : 32])));
+  assign when_RiscvCore_l953 = ((! idEx_fpFmt) && (! (&_zz_when_RiscvCore_l953[63 : 32])));
+  assign when_RiscvCore_l954 = ((! idEx_fpFmt) && (! (&_zz_when_RiscvCore_l954[63 : 32])));
+  assign _zz_fpuResult = (idEx_fpFmt || (_zz_when_RiscvCore_l950 || _zz_when_RiscvCore_l950_1));
   assign fpuResult = (_zz_fpuResult ? fpUnit64_io_result : fpUnit32_io_result);
   assign fpuFlags = (_zz_fpuResult ? fpUnit64_io_flags : fpUnit32_io_flags);
   assign fpToIntResult = ((isFpMvX && (! idEx_fpFmt)) ? _zz_fpToIntResult : fpuResult);
@@ -1588,13 +1588,13 @@ module RiscvCore64D (
   assign csrFile_1_io_fpFlagsWe = (memWb_valid && memWb_fpWrite);
   assign flushYounger = (((ctrlFlush || trapCommit) || exXret) || intrTake);
   assign bubbleEx = ((trapCommit || exXret) || csrXretStall);
-  assign when_RiscvCore_l1173 = (! freezeAll);
-  assign when_RiscvCore_l1182 = (stallData || csrXretStall);
-  assign when_RiscvCore_l1190 = (! freezeAll);
-  assign when_RiscvCore_l1191 = (stallData || csrXretStall);
-  assign when_RiscvCore_l1205 = ((! freezeAll) && (! csrXretStall));
-  assign when_RiscvCore_l1206 = (stallData || flushYounger);
-  assign when_RiscvCore_l1255 = (! freezeAll);
+  assign when_RiscvCore_l1176 = (! freezeAll);
+  assign when_RiscvCore_l1185 = (stallData || csrXretStall);
+  assign when_RiscvCore_l1193 = (! freezeAll);
+  assign when_RiscvCore_l1194 = (stallData || csrXretStall);
+  assign when_RiscvCore_l1208 = ((! freezeAll) && (! csrXretStall));
+  assign when_RiscvCore_l1209 = (stallData || flushYounger);
+  assign when_RiscvCore_l1258 = (! freezeAll);
   assign effMemWrite = (exMem_memWrite && (exMem_isSc ? scSuccess : 1'b1));
   assign normalRead = ((exMem_valid && exMem_memRead) && (! exMem_atomic));
   assign normalWrite = (exMem_valid && effMemWrite);
@@ -1662,7 +1662,7 @@ module RiscvCore64D (
   assign _zz_loadResult_1 = _zz__zz_loadResult_1_1[15 : 0];
   assign _zz_loadResult_2 = _zz__zz_loadResult_2[31 : 0];
   assign fpLoadData = ((exMem_memSize == 2'b11) ? loadResult : {32'hffffffff,loadResult[31 : 0]});
-  assign when_RiscvCore_l1368 = (! freezeAll);
+  assign when_RiscvCore_l1371 = (! freezeAll);
   assign csrFile_1_io_retire = (memWb_valid && (! freezeAll));
   assign regFile_io_writeEnable = (memWb_valid && memWb_regWrite);
   assign fpRegFile_io_writeEnable = (memWb_valid && memWb_fpWrite);
@@ -1792,7 +1792,7 @@ module RiscvCore64D (
       memWb_csrWrData <= 64'h0;
       memWb_sysOp <= SysOp_NONE;
     end else begin
-      if(when_RiscvCore_l1173) begin
+      if(when_RiscvCore_l1176) begin
         if(trapCommit) begin
           pcReg <= trapEntry;
         end else begin
@@ -1805,7 +1805,7 @@ module RiscvCore64D (
               if(ctrlFlush) begin
                 pcReg <= ctrlTarget;
               end else begin
-                if(when_RiscvCore_l1182) begin
+                if(when_RiscvCore_l1185) begin
                   pcReg <= pcReg;
                 end else begin
                   pcReg <= (pcReg + _zz_pcReg);
@@ -1815,8 +1815,8 @@ module RiscvCore64D (
           end
         end
       end
-      if(when_RiscvCore_l1190) begin
-        if(!when_RiscvCore_l1191) begin
+      if(when_RiscvCore_l1193) begin
+        if(!when_RiscvCore_l1194) begin
           if(flushYounger) begin
             ifId_valid <= 1'b0;
           end else begin
@@ -1828,8 +1828,8 @@ module RiscvCore64D (
           end
         end
       end
-      if(when_RiscvCore_l1205) begin
-        if(when_RiscvCore_l1206) begin
+      if(when_RiscvCore_l1208) begin
+        if(when_RiscvCore_l1209) begin
           idEx_valid <= 1'b0;
         end else begin
           idEx_valid <= ifId_valid;
@@ -1876,7 +1876,7 @@ module RiscvCore64D (
         idEx_sysOp <= decoder_1_io_output_sysOp;
         idEx_pageFault <= ifId_pageFault;
       end
-      if(when_RiscvCore_l1255) begin
+      if(when_RiscvCore_l1258) begin
         if(bubbleEx) begin
           exMem_valid <= 1'b0;
         end else begin
@@ -1908,7 +1908,7 @@ module RiscvCore64D (
         exMem_sysOp <= idEx_sysOp;
         exMem_csrWrData <= csrWrDataEx;
       end
-      if(when_RiscvCore_l1368) begin
+      if(when_RiscvCore_l1371) begin
         memWb_valid <= exMem_valid;
         memWb_regWrite <= exMem_regWrite;
         memWb_rd <= exMem_rd;
@@ -23341,47 +23341,47 @@ module CsrFile (
   reg        [63:0]   readData;
   wire       [63:0]   mipBits;
   reg        [63:0]   mcycleReg;
-  wire                when_CsrFile_l249;
-  wire                when_CsrFile_l250;
-  wire                when_CsrFile_l251;
+  wire                when_CsrFile_l253;
+  wire                when_CsrFile_l254;
+  wire                when_CsrFile_l255;
   wire                wbActive;
-  wire                when_CsrFile_l259;
+  wire                when_CsrFile_l263;
   reg        [63:0]   opNew;
   reg        [63:0]   mstatusPostWb;
-  wire                when_CsrFile_l282;
+  wire                when_CsrFile_l286;
   wire       [63:0]   _zz_mstatusPostWb;
   wire       [63:0]   _zz_mstatusPostWb_1;
-  wire                when_CsrFile_l284;
+  wire                when_CsrFile_l288;
   reg        [63:0]   mstatusNext;
   reg        [1:0]    curModeNext;
   reg        [63:0]   mepcNext;
   reg        [63:0]   _zz_mepcNext;
-  wire                when_CsrFile_l335;
-  wire                when_CsrFile_l340;
-  reg        [63:0]   mcauseNext;
-  wire                when_CsrFile_l343;
+  wire                when_CsrFile_l339;
   wire                when_CsrFile_l344;
-  reg        [63:0]   mtvalNext;
+  reg        [63:0]   mcauseNext;
   wire                when_CsrFile_l347;
   wire                when_CsrFile_l348;
+  reg        [63:0]   mtvalNext;
+  wire                when_CsrFile_l351;
+  wire                when_CsrFile_l352;
   reg        [63:0]   mieNext;
-  wire                when_CsrFile_l353;
+  wire                when_CsrFile_l357;
   wire       [63:0]   _zz_mieNext;
   reg        [63:0]   mtvecNext;
-  wire                when_CsrFile_l359;
+  wire                when_CsrFile_l363;
   wire       [63:0]   _zz_mtvecNext;
   reg        [63:0]   mscratchNext;
-  wire                when_CsrFile_l368;
+  wire                when_CsrFile_l372;
   wire       [2:0]    mcounterenNext;
   wire       [2:0]    scounterenNext;
   wire       [2:0]    mcountinhibitNext;
   wire       [63:0]   stimecmpNext;
   wire       [63:0]   menvcfgNext;
   reg        [63:0]   medelegNext;
-  wire                when_CsrFile_l414;
+  wire                when_CsrFile_l418;
   wire       [63:0]   _zz_medelegNext;
   reg        [63:0]   midelegNext;
-  wire                when_CsrFile_l419;
+  wire                when_CsrFile_l423;
   wire       [63:0]   _zz_midelegNext;
   wire       [63:0]   stvecNext;
   wire       [63:0]   sscratchNext;
@@ -23391,8 +23391,8 @@ module CsrFile (
   wire       [63:0]   satpNext;
   wire       [4:0]    fflagsNext;
   reg        [2:0]    frmNext;
-  wire                when_CsrFile_l479;
-  wire                when_CsrFile_l480;
+  wire                when_CsrFile_l483;
+  wire                when_CsrFile_l484;
   wire       [4:0]    _zz_fflagsNext;
   `ifndef SYNTHESIS
   reg [39:0] io_csrOp_string;
@@ -23462,23 +23462,23 @@ module CsrFile (
         readData = 64'h0;
       end
     endcase
-    if(when_CsrFile_l249) begin
+    if(when_CsrFile_l253) begin
       readData = {59'd0, fflagsReg};
     end
-    if(when_CsrFile_l250) begin
+    if(when_CsrFile_l254) begin
       readData = {61'd0, frmReg};
     end
-    if(when_CsrFile_l251) begin
+    if(when_CsrFile_l255) begin
       readData = {56'd0, _zz_readData};
     end
   end
 
-  assign when_CsrFile_l249 = (io_csrAddr == 12'h001);
-  assign when_CsrFile_l250 = (io_csrAddr == 12'h002);
-  assign when_CsrFile_l251 = (io_csrAddr == 12'h003);
+  assign when_CsrFile_l253 = (io_csrAddr == 12'h001);
+  assign when_CsrFile_l254 = (io_csrAddr == 12'h002);
+  assign when_CsrFile_l255 = (io_csrAddr == 12'h003);
   assign io_rdData = readData;
   assign wbActive = (io_csrWe && (io_csrOp != CsrOp_NONE));
-  assign when_CsrFile_l259 = (wbActive && (io_csrAddr == 12'hb00));
+  assign when_CsrFile_l263 = (wbActive && (io_csrAddr == 12'hb00));
   always @(*) begin
     case(io_csrOp)
       CsrOp_WRITE : begin
@@ -23496,13 +23496,13 @@ module CsrFile (
     endcase
   end
 
-  assign when_CsrFile_l282 = (wbActive && (io_csrAddr == 12'h300));
+  assign when_CsrFile_l286 = (wbActive && (io_csrAddr == 12'h300));
   assign _zz_mstatusPostWb = 64'h00000000000c79aa;
   always @(*) begin
-    if(when_CsrFile_l282) begin
+    if(when_CsrFile_l286) begin
       mstatusPostWb = ((mstatusReg & (~ _zz_mstatusPostWb)) | (opNew & _zz_mstatusPostWb));
     end else begin
-      if(when_CsrFile_l284) begin
+      if(when_CsrFile_l288) begin
         mstatusPostWb = ((mstatusReg & (~ _zz_mstatusPostWb_1)) | (opNew & _zz_mstatusPostWb_1));
       end else begin
         mstatusPostWb = mstatusReg;
@@ -23511,7 +23511,7 @@ module CsrFile (
   end
 
   assign _zz_mstatusPostWb_1 = 64'h00000000000c6122;
-  assign when_CsrFile_l284 = 1'b0;
+  assign when_CsrFile_l288 = 1'b0;
   always @(*) begin
     if(io_trapEna) begin
       mstatusNext = mstatusPostWb;
@@ -23562,9 +23562,9 @@ module CsrFile (
     end
   end
 
-  assign when_CsrFile_l335 = (wbActive && (io_csrAddr == 12'h341));
+  assign when_CsrFile_l339 = (wbActive && (io_csrAddr == 12'h341));
   always @(*) begin
-    if(when_CsrFile_l335) begin
+    if(when_CsrFile_l339) begin
       _zz_mepcNext = opNew;
     end else begin
       _zz_mepcNext = mepcReg;
@@ -23573,60 +23573,60 @@ module CsrFile (
 
   always @(*) begin
     mepcNext = _zz_mepcNext;
-    if(when_CsrFile_l340) begin
+    if(when_CsrFile_l344) begin
       mepcNext = io_trapEpc;
     end
   end
 
-  assign when_CsrFile_l340 = (io_trapEna && (! io_trapToS));
-  assign when_CsrFile_l343 = (wbActive && (io_csrAddr == 12'h342));
+  assign when_CsrFile_l344 = (io_trapEna && (! io_trapToS));
+  assign when_CsrFile_l347 = (wbActive && (io_csrAddr == 12'h342));
   always @(*) begin
-    if(when_CsrFile_l343) begin
+    if(when_CsrFile_l347) begin
       mcauseNext = opNew;
     end else begin
       mcauseNext = mcauseReg;
     end
-    if(when_CsrFile_l344) begin
+    if(when_CsrFile_l348) begin
       mcauseNext = io_trapCause;
     end
   end
 
-  assign when_CsrFile_l344 = (io_trapEna && (! io_trapToS));
-  assign when_CsrFile_l347 = (wbActive && (io_csrAddr == 12'h343));
+  assign when_CsrFile_l348 = (io_trapEna && (! io_trapToS));
+  assign when_CsrFile_l351 = (wbActive && (io_csrAddr == 12'h343));
   always @(*) begin
-    if(when_CsrFile_l347) begin
+    if(when_CsrFile_l351) begin
       mtvalNext = opNew;
     end else begin
       mtvalNext = mtvalReg;
     end
-    if(when_CsrFile_l348) begin
+    if(when_CsrFile_l352) begin
       mtvalNext = io_trapTval;
     end
   end
 
-  assign when_CsrFile_l348 = (io_trapEna && (! io_trapToS));
+  assign when_CsrFile_l352 = (io_trapEna && (! io_trapToS));
   always @(*) begin
     mieNext = mieReg;
-    if(when_CsrFile_l353) begin
+    if(when_CsrFile_l357) begin
       mieNext = ((mieReg & (~ _zz_mieNext)) | (opNew & _zz_mieNext));
     end
   end
 
-  assign when_CsrFile_l353 = (wbActive && (io_csrAddr == 12'h304));
+  assign when_CsrFile_l357 = (wbActive && (io_csrAddr == 12'h304));
   assign _zz_mieNext = 64'h00000000000002a2;
-  assign when_CsrFile_l359 = (wbActive && (io_csrAddr == 12'h305));
+  assign when_CsrFile_l363 = (wbActive && (io_csrAddr == 12'h305));
   assign _zz_mtvecNext = 64'hfffffffffffffffc;
   always @(*) begin
-    if(when_CsrFile_l359) begin
+    if(when_CsrFile_l363) begin
       mtvecNext = ((mtvecReg & (~ _zz_mtvecNext)) | (opNew & _zz_mtvecNext));
     end else begin
       mtvecNext = mtvecReg;
     end
   end
 
-  assign when_CsrFile_l368 = (wbActive && (io_csrAddr == 12'h340));
+  assign when_CsrFile_l372 = (wbActive && (io_csrAddr == 12'h340));
   always @(*) begin
-    if(when_CsrFile_l368) begin
+    if(when_CsrFile_l372) begin
       mscratchNext = opNew;
     end else begin
       mscratchNext = mscratchReg;
@@ -23638,20 +23638,20 @@ module CsrFile (
   assign mcountinhibitNext = 3'b000;
   assign stimecmpNext = 64'h0;
   assign menvcfgNext = 64'h0;
-  assign when_CsrFile_l414 = (wbActive && (io_csrAddr == 12'h302));
-  assign _zz_medelegNext = 64'h000000000000035d;
+  assign when_CsrFile_l418 = (wbActive && (io_csrAddr == 12'h302));
+  assign _zz_medelegNext = 64'h000000000000b35d;
   always @(*) begin
-    if(when_CsrFile_l414) begin
+    if(when_CsrFile_l418) begin
       medelegNext = ((medelegReg & (~ _zz_medelegNext)) | (opNew & _zz_medelegNext));
     end else begin
       medelegNext = medelegReg;
     end
   end
 
-  assign when_CsrFile_l419 = (wbActive && (io_csrAddr == 12'h303));
+  assign when_CsrFile_l423 = (wbActive && (io_csrAddr == 12'h303));
   assign _zz_midelegNext = 64'h0000000000000080;
   always @(*) begin
-    if(when_CsrFile_l419) begin
+    if(when_CsrFile_l423) begin
       midelegNext = ((midelegReg & (~ _zz_midelegNext)) | (opNew & _zz_midelegNext));
     end else begin
       midelegNext = midelegReg;
@@ -23666,16 +23666,16 @@ module CsrFile (
   assign satpNext = 64'h0;
   always @(*) begin
     frmNext = frmReg;
-    if(when_CsrFile_l479) begin
+    if(when_CsrFile_l483) begin
       frmNext = opNew[7 : 5];
     end
-    if(when_CsrFile_l480) begin
+    if(when_CsrFile_l484) begin
       frmNext = opNew[7 : 5];
     end
   end
 
-  assign when_CsrFile_l479 = (wbActive && (io_csrAddr == 12'h002));
-  assign when_CsrFile_l480 = (wbActive && (io_csrAddr == 12'h003));
+  assign when_CsrFile_l483 = (wbActive && (io_csrAddr == 12'h002));
+  assign when_CsrFile_l484 = (wbActive && (io_csrAddr == 12'h003));
   assign _zz_fflagsNext = (((wbActive && (io_csrAddr == 12'h003)) || (wbActive && (io_csrAddr == 12'h001))) ? opNew[4 : 0] : fflagsReg);
   assign fflagsNext = (io_fpFlagsWe ? (_zz_fflagsNext | io_fpFlags) : _zz_fflagsNext);
   assign io_curMode = curModeReg;
@@ -23720,7 +23720,7 @@ module CsrFile (
       mcycleReg <= 64'h0;
     end else begin
       mcycleReg <= (mcycleReg + 64'h0000000000000001);
-      if(when_CsrFile_l259) begin
+      if(when_CsrFile_l263) begin
         mcycleReg <= io_csrWrData;
       end
       mstatusReg <= mstatusNext;

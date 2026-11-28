@@ -147,8 +147,12 @@ class CsrFile(xlen: Int, hartId: Int, isa: IsaConfig) extends Component {
   private val mieMask: BigInt = (1 << 1) | (1 << 5) | (1 << 7) | (1 << 9)
   // Exception causes this hart can delegate: instruction address-misaligned,
   // illegal instruction, breakpoint, load/store misaligned, ecall from U/S.
+  // Every synchronous cause this hart can actually raise is delegable: instruction
+  // misaligned/fault-ish causes (0), illegal (2), breakpoint (3), load/store
+  // misaligned (4/6), the three page faults (12/13/15) and ecall from U/S (8/9).
   private val medelegMask: BigInt =
-    (1 << 0) | (1 << 2) | (1 << 3) | (1 << 4) | (1 << 6) | (1 << 8) | (1 << 9)
+    (1 << 0) | (1 << 2) | (1 << 3) | (1 << 4) | (1 << 6) | (1 << 8) | (1 << 9) |
+      (1 << 12) | (1 << 13) | (1 << 15)
   // Only the machine timer interrupt has a source in this platform.
   private val midelegMask: BigInt = 1 << 7
 

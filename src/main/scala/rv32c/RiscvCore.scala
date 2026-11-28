@@ -748,9 +748,12 @@ class RiscvCore(config: CoreConfig) extends Component {
     }
     when(mmuDFault) {
       exTrapEna := True
-      exTrapCause := B(Mux(idEx.isLr,
-        U(ExceptionCode.loadPageFault, xlen bits),
-        U(ExceptionCode.storePageFault, xlen bits)), xlen bits)
+      // A write-ish access (store, SC, or an AMO read-modify-write) reports the
+      // store/AMO page fault; a read (including LR) reports the load one.
+      val storeLike = idEx.memWrite || (idEx.atomic && !idEx.isLr)
+      exTrapCause := B(Mux(storeLike,
+        U(ExceptionCode.storePageFault, xlen bits),
+        U(ExceptionCode.loadPageFault, xlen bits)), xlen bits)
       exTrapTval := aluResult
     }
   }
