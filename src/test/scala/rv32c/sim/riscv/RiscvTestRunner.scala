@@ -32,6 +32,7 @@ object RiscvTestRunner {
       base: BigInt = DefaultBase,
       prefix: Option[String] = None,
       xfail: Set[String] = Set.empty,
+      ext: Set[RvExtension] = Set.empty,
       selftest: Boolean = false,
       verbose: Boolean = false
   )
@@ -87,6 +88,16 @@ object RiscvTestRunner {
       parse(rest, acc.copy(base = BigInt(text, 16)))
     case "--prefix" :: v :: rest => parse(rest, acc.copy(prefix = Some(v)))
     case "--xfail" :: v :: rest => parse(rest, acc.copy(xfail = acc.xfail ++ v.split(",").toSet))
+    case "--ext" :: v :: rest =>
+      val mapped = v.split(",").map(_.trim.toLowerCase).filter(_.nonEmpty).map {
+        case "a" => RvExtension.Atomic
+        case "c" => RvExtension.Compressed
+        case "f" => RvExtension.SingleFloat
+        case "d" => RvExtension.DoubleFloat
+        case "zifencei" => RvExtension.Zifencei
+        case other => throw new IllegalArgumentException(s"未知扩展: $other（可用 a,c,f,d）")
+      }.toSet
+      parse(rest, acc.copy(ext = acc.ext ++ mapped))
     case "--selftest" :: rest => parse(rest, acc.copy(selftest = true))
     case "--verbose" :: rest => parse(rest, acc.copy(verbose = true))
     case "-h" :: _ | "--help" :: _ =>
@@ -168,7 +179,11 @@ object RiscvTestRunner {
 
     // Zifencei is enabled so the fence.i test decodes; with a shared memory it
     // needs no extra invalidate action. M is enabled because p-tests use it.
-    val isa = IsaConfig(xlen, Set(RvExtension.Zicsr, RvExtension.MulDiv, RvExtension.Zifencei), PrivConfig.MU)
+    // Extension suites (rv64ua/uc/uf/ud) have to be requested explicitly, and D
+    // always drags F along because IsaConfig requires that pair.
+    val ext = if (opts.ext.contains(RvExtension.DoubleFloat)) opts.ext + RvExtension.SingleFloat else opts.ext
+    val isa = IsaConfig(xlen,
+      Set(RvExtension.Zicsr, RvExtension.MulDiv, RvExtension.Zifencei) ++ ext, PrivConfig.MU)
     val config = CoreConfig(isa = isa, resetVector = image.entry)
 
     var cyclesRun = 0L
@@ -219,6 +234,9 @@ object RiscvTestRunner {
     if (passed) {
       println(f"[PASS] $name ($cyclesRun cycles)")
       Outcome(name, passed = true, cyclesRun, "")
+    } else if (isXfail(name, opts.xfail)) {
+      // Recorded baseline: main() reports it once as [XFAIL] after the run.
+      Outcome(name, passed = false, cyclesRun, "")
     } else {
       val reason =
         if (!seen) s"超时：$cyclesRun 周期内没有写 tohost"

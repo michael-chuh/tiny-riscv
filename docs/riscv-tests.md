@@ -53,21 +53,35 @@ sbt "Test/runMain rv32c.sim.riscv.RiscvTestRunner --elf third_party/riscv-tests/
 
 这些信号由 `RiscvTestHarness` 的 `debugWrites/debugLastAddr/debugLastData` 和核心自带的 `debug*` 端口提供。
 
-## 当前验证结果（2026-11-26）
+## 当前验证结果（2026-12-01）
 
-环境：RISC-V gcc 14.2（`gcc-riscv64-unknown-elf`）+ iverilog 12 + SpinalHDL 1.15.1。
+环境：RISC-V gcc 14.2（`gcc-riscv64-unknown-elf`，含 rv32 多库）+ iverilog 12 + SpinalHDL 1.15.1。镜像由本机工具链现编，结果与提交 `9a28c5e` 之后的核心一致。
 
-`rv64ui` 全套 54 个镜像的实测结果：
+| 套件 | 结果 | 说明 |
+|------|------|------|
+| `rv64ui`（54） | **53 通过 / 1 xfail** | `ma_data` 要求原生非对齐访问，本核按 cause 4/6 站立陷阱 |
+| `rv64um`（13） | **13 通过** | 乘除、W 形式、除零与 MIN/-1 边界 |
+| `rv64ua`（19） | **19 通过** | LR/SC 与 9 种 AMO，含 `.W`/`.D` |
+| `rv64uc`（1） | **1 通过** | 压缩边界用例（`c.lw/c.sw/c.ld/c.sd` 往返、跨页取指） |
+| `rv32ui`（42） | **41 通过 / 1 xfail** | 同为 `ma_data` |
+| `rv64uf`（11） | **3 通过 / 8 失败** | 见下方"已知缺口" |
 
+扩展套件要在命令行声明，否则 A/C/F 指令会被当成非法指令：
+
+```bash
+sbt "Test/runMain rv32c.sim.riscv.RiscvTestRunner --dir <isa> --xlen 64 --prefix rv64ua-p- --ext a"
+sbt "Test/runMain rv32c.sim.riscv.RiscvTestRunner --dir <isa> --xlen 64 --prefix rv64uc-p- --ext c"
+sbt "Test/runMain rv32c.sim.riscv.RiscvTestRunner --dir <isa> --xlen 64 --prefix rv64uf-p- --ext f"
 ```
-Summary: 53 passed, 0 failed, 1 xfail, 0 xpass, 54 total
-```
 
-唯一的 xfail 是 `rv64ui-p-ma_data`：该用例要求硬件**原生支持非对齐访问**，而本核按规范对非对齐 load/store 站立陷阱（cause 4/6）。官方 trap 向量在遇到无法处理的异常时写入 `TESTNUM | 1337`，runner 因此报 `tohost=1337`——这是确定且可解释的结果，不是框架或核心的故障。
+### 这一轮由官方套件发现并修复的核心缺陷
 
-`--xfail a,b` 用来声明这类已知基线：命中的镜像按 `XFAIL` 计数且不影响退出码；若某个被列入 xfail 的用例反而通过，会报 `XPASS` 并以非零码退出，提醒更新基线记录。
+1. **RV64 `C.LW` / `C.LWSP` 未符号扩展**（`rv64uc-p-rvc` 的 `c.lw` 往返用例失败）：译码时只设了 `memSize`，漏了 `memSign`，RV64 上返回零扩展值 `0xfedcba99` 而不是 `0xfffffffffedcba99`。已修并加 `CompressedLoadTest`。
+2. **`mstatus.FS` 写入未落地时 FP 指令被误判非法**（`rv64uf` 全部用例在 `csrwi fcsr,0` 处报 cause 2）：FS 合法性在 EX 段用已提交的 mstatus 判定，而"开启 FP"的 `csrs mstatus` 还在流水线里。已在 ID 段加冒险停顿（等待 EX/MEM/WB 中的 mstatus 写入提交），并加定向测试。
 
-`rv64um` / `rv64ua` / `rv64uc` 与 RV32 套件的实测数字尚未回填，见下方"后续可补"。
+### 已知缺口（rv64uf）
+
+8 个失败用例的数值结果基本正确，差异集中在 **fflags**：精确运算被报 `NX`（inexact）。最小复现：`fsub.s 2.5, 1.0` 结果 `1.5` 正确，但 `fflags=0x1`，而规范要求 0。已定位到 `FpUnit` 的舍入/粘滞位路径，属独立问题，尚未修复；在修好之前 `rv64uf` 应视为已知缺口，不要用"放宽 flags 断言"的方式掩盖。
 
 ## 内存模型与限制
 
