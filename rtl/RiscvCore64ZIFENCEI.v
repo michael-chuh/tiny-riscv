@@ -1,6 +1,6 @@
 // Generator : SpinalHDL v1.15.1    git head : 29acb00d94a438b959655fc7db981ac734c2d27c
 // Component : RiscvCore64ZIFENCEI
-// Git hash  : 548393dcf7de1e763152ceca7033ebea3dcb5270
+// Git hash  : 929a3e23a606747df69f9d64c7f7b133bfd07575
 
 `timescale 1ns/1ps
 
@@ -319,9 +319,10 @@ module RiscvCore64ZIFENCEI (
   wire       [63:0]   _zz_ctrlTarget;
   wire       [6:0]    _zz_divInEx;
   wire       [6:0]    _zz_divInEx_1;
-  wire                _zz_csrImplemented;
-  wire                _zz_csrImplemented_1;
-  wire       [11:0]   _zz_csrImplemented_2;
+  wire       [11:0]   _zz_csrAffectsFs;
+  wire       [11:0]   _zz_csrAffectsFs_1;
+  wire       [11:0]   _zz_csrAffectsFs_2;
+  wire       [11:0]   _zz_csrAffectsFs_3;
   wire                _zz_csrPrivIllegal;
   wire       [11:0]   _zz_csrPrivIllegal_1;
   wire                _zz_csrPrivIllegal_2;
@@ -510,6 +511,9 @@ module RiscvCore64ZIFENCEI (
   reg        [63:0]   ctrlTarget;
   wire                divInEx;
   wire                isCsrInst;
+  wire                csrAffectsFs;
+  wire                fpCsrInId;
+  wire                fpFsStall;
   wire                csrImplemented;
   wire                csrReadOnly;
   wire                csrRoWrite;
@@ -519,8 +523,8 @@ module RiscvCore64ZIFENCEI (
   wire                mtvecModeBad;
   wire                stvecModeBad;
   reg        [1:0]    counterIdx;
-  wire                when_RiscvCore_l618;
-  wire                when_RiscvCore_l621;
+  wire                when_RiscvCore_l636;
+  wire                when_RiscvCore_l639;
   wire                counterCsr;
   wire                mCounterDenied;
   wire                sCounterDenied;
@@ -534,19 +538,19 @@ module RiscvCore64ZIFENCEI (
   wire       [1:0]    sppTarget;
   wire                sppSupported;
   wire                sretLegal;
-  wire                when_RiscvCore_l662;
-  wire                when_RiscvCore_l666;
-  wire                when_RiscvCore_l670;
-  wire                when_RiscvCore_l674;
-  wire                when_RiscvCore_l683;
-  wire                when_RiscvCore_l695;
-  wire                when_RiscvCore_l699;
-  wire                when_RiscvCore_l709;
-  wire                when_RiscvCore_l712;
-  wire                when_RiscvCore_l721;
-  wire                when_RiscvCore_l726;
-  wire                when_RiscvCore_l731;
-  wire                when_RiscvCore_l734;
+  wire                when_RiscvCore_l680;
+  wire                when_RiscvCore_l684;
+  wire                when_RiscvCore_l688;
+  wire                when_RiscvCore_l692;
+  wire                when_RiscvCore_l701;
+  wire                when_RiscvCore_l713;
+  wire                when_RiscvCore_l717;
+  wire                when_RiscvCore_l727;
+  wire                when_RiscvCore_l730;
+  wire                when_RiscvCore_l739;
+  wire                when_RiscvCore_l744;
+  wire                when_RiscvCore_l749;
+  wire                when_RiscvCore_l752;
   wire                mmuIValid;
   wire                mmuDValid;
   wire                mmuAmoAccess;
@@ -617,13 +621,13 @@ module RiscvCore64ZIFENCEI (
   wire       [63:0]   intrCauseVal;
   wire                flushYounger;
   wire                bubbleEx;
-  wire                when_RiscvCore_l1176;
-  wire                when_RiscvCore_l1185;
-  wire                when_RiscvCore_l1193;
   wire                when_RiscvCore_l1194;
-  wire                when_RiscvCore_l1208;
-  wire                when_RiscvCore_l1209;
-  wire                when_RiscvCore_l1258;
+  wire                when_RiscvCore_l1203;
+  wire                when_RiscvCore_l1211;
+  wire                when_RiscvCore_l1212;
+  wire                when_RiscvCore_l1226;
+  wire                when_RiscvCore_l1227;
+  wire                when_RiscvCore_l1276;
   wire                effMemWrite;
   wire                normalRead;
   wire                normalWrite;
@@ -635,7 +639,7 @@ module RiscvCore64ZIFENCEI (
   wire       [15:0]   _zz_loadResult_1;
   wire       [31:0]   _zz_loadResult_2;
   wire       [0:0]    fpLoadData;
-  wire                when_RiscvCore_l1371;
+  wire                when_RiscvCore_l1389;
   `ifndef SYNTHESIS
   reg [87:0] idEx_aluOp_string;
   reg [31:0] idEx_branchType_string;
@@ -698,9 +702,10 @@ module RiscvCore64ZIFENCEI (
   assign _zz_loadResult_11 = {32'd0, _zz_loadResult_2};
   assign _zz_divInEx = AluOp_DIV;
   assign _zz_divInEx_1 = AluOp_DIVU;
-  assign _zz_csrImplemented = (idEx_csrAddr == 12'h300);
-  assign _zz_csrImplemented_1 = (idEx_csrAddr == 12'h301);
-  assign _zz_csrImplemented_2 = 12'h304;
+  assign _zz_csrAffectsFs = 12'h300;
+  assign _zz_csrAffectsFs_1 = 12'h100;
+  assign _zz_csrAffectsFs_2 = 12'h300;
+  assign _zz_csrAffectsFs_3 = 12'h100;
   assign _zz_csrPrivIllegal = (((((idEx_csrAddr == _zz_csrPrivIllegal_1) && (! _zz_csrPrivIllegal_2)) || ((idEx_csrAddr == _zz_csrPrivIllegal_3) && (! _zz_csrPrivIllegal_4))) || ((idEx_csrAddr == 12'h304) && (! (_zz_csrPrivIllegal_5 <= csrFile_1_io_curMode)))) || ((idEx_csrAddr == 12'h305) && (! (2'b11 <= csrFile_1_io_curMode))));
   assign _zz_csrPrivIllegal_6 = ((idEx_csrAddr == 12'h340) && (! (2'b11 <= csrFile_1_io_curMode)));
   assign _zz_csrPrivIllegal_7 = (idEx_csrAddr == 12'h341);
@@ -1210,7 +1215,10 @@ module RiscvCore64ZIFENCEI (
 
   assign divInEx = (idEx_valid && ((((((((idEx_aluOp == _zz_divInEx) || (idEx_aluOp == _zz_divInEx_1)) || (idEx_aluOp == AluOp_REM_1)) || (idEx_aluOp == AluOp_REMU)) || (idEx_aluOp == AluOp_DIVW)) || (idEx_aluOp == AluOp_DIVUW)) || (idEx_aluOp == AluOp_REMW)) || (idEx_aluOp == AluOp_REMUW)));
   assign isCsrInst = (idEx_csrOp != CsrOp_NONE);
-  assign csrImplemented = (((((((((_zz_csrImplemented || _zz_csrImplemented_1) || (idEx_csrAddr == _zz_csrImplemented_2)) || (idEx_csrAddr == 12'h305)) || (idEx_csrAddr == 12'h340)) || (idEx_csrAddr == 12'h341)) || (idEx_csrAddr == 12'h342)) || (idEx_csrAddr == 12'h343)) || (idEx_csrAddr == 12'h344)) || (idEx_csrAddr == 12'hf14));
+  assign csrAffectsFs = ((((idEx_valid && idEx_csrWe) && ((idEx_csrAddr == _zz_csrAffectsFs) || (idEx_csrAddr == _zz_csrAffectsFs_1))) || ((exMem_valid && exMem_csrWe) && ((exMem_csrAddr == _zz_csrAffectsFs_2) || (exMem_csrAddr == _zz_csrAffectsFs_3)))) || ((memWb_valid && memWb_csrWe) && ((memWb_csrAddr == 12'h300) || (memWb_csrAddr == 12'h100))));
+  assign fpCsrInId = ((decoder_1_io_output_csrOp != CsrOp_NONE) && (((decoder_1_io_output_csrAddr == 12'h001) || (decoder_1_io_output_csrAddr == 12'h002)) || (decoder_1_io_output_csrAddr == 12'h003)));
+  assign fpFsStall = 1'b0;
+  assign csrImplemented = ((((((((((idEx_csrAddr == 12'h300) || (idEx_csrAddr == 12'h301)) || (idEx_csrAddr == 12'h304)) || (idEx_csrAddr == 12'h305)) || (idEx_csrAddr == 12'h340)) || (idEx_csrAddr == 12'h341)) || (idEx_csrAddr == 12'h342)) || (idEx_csrAddr == 12'h343)) || (idEx_csrAddr == 12'h344)) || (idEx_csrAddr == 12'hf14));
   assign csrReadOnly = (((idEx_csrAddr == 12'h301) || (idEx_csrAddr == 12'h344)) || (idEx_csrAddr == 12'hf14));
   assign csrRoWrite = (((isCsrInst && csrReadOnly) && (idEx_csrOp == CsrOp_WRITE)) && idEx_csrWe);
   assign csrUnimpl = (isCsrInst && (! csrImplemented));
@@ -1220,16 +1228,16 @@ module RiscvCore64ZIFENCEI (
   assign stvecModeBad = 1'b0;
   always @(*) begin
     counterIdx = 2'b00;
-    if(when_RiscvCore_l618) begin
+    if(when_RiscvCore_l636) begin
       counterIdx = 2'b01;
     end
-    if(when_RiscvCore_l621) begin
+    if(when_RiscvCore_l639) begin
       counterIdx = 2'b10;
     end
   end
 
-  assign when_RiscvCore_l618 = ((idEx_csrAddr == 12'hc01) || (idEx_csrAddr == 12'hc81));
-  assign when_RiscvCore_l621 = ((idEx_csrAddr == 12'hc02) || (idEx_csrAddr == 12'hc82));
+  assign when_RiscvCore_l636 = ((idEx_csrAddr == 12'hc01) || (idEx_csrAddr == 12'hc81));
+  assign when_RiscvCore_l639 = ((idEx_csrAddr == 12'hc02) || (idEx_csrAddr == 12'hc82));
   assign counterCsr = (isCsrInst && ((((((idEx_csrAddr == 12'hc00) || (idEx_csrAddr == 12'hc80)) || (idEx_csrAddr == 12'hc01)) || (idEx_csrAddr == 12'hc81)) || (idEx_csrAddr == 12'hc02)) || (idEx_csrAddr == 12'hc82)));
   assign mCounterDenied = ((csrFile_1_io_curMode != MODE_M) && (! csrFile_1_io_counterEnM[counterIdx]));
   assign sCounterDenied = 1'b0;
@@ -1239,42 +1247,42 @@ module RiscvCore64ZIFENCEI (
   always @(*) begin
     exTrapEna = 1'b0;
     if(idEx_valid) begin
-      if(when_RiscvCore_l662) begin
+      if(when_RiscvCore_l680) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l666) begin
+      if(when_RiscvCore_l684) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l670) begin
+      if(when_RiscvCore_l688) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l674) begin
+      if(when_RiscvCore_l692) begin
         exTrapEna = 1'b1;
       end
       if(csrIllegal) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l683) begin
+      if(when_RiscvCore_l701) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l695) begin
-        if(when_RiscvCore_l699) begin
+      if(when_RiscvCore_l713) begin
+        if(when_RiscvCore_l717) begin
           exTrapEna = 1'b1;
         end
       end
-      if(when_RiscvCore_l709) begin
-        if(when_RiscvCore_l712) begin
+      if(when_RiscvCore_l727) begin
+        if(when_RiscvCore_l730) begin
           exTrapEna = 1'b1;
         end
       end
-      if(when_RiscvCore_l721) begin
+      if(when_RiscvCore_l739) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l726) begin
+      if(when_RiscvCore_l744) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l731) begin
-        if(when_RiscvCore_l734) begin
+      if(when_RiscvCore_l749) begin
+        if(when_RiscvCore_l752) begin
           exTrapEna = 1'b1;
         end
       end
@@ -1290,42 +1298,42 @@ module RiscvCore64ZIFENCEI (
   always @(*) begin
     exTrapCause = 64'h0;
     if(idEx_valid) begin
-      if(when_RiscvCore_l662) begin
+      if(when_RiscvCore_l680) begin
         exTrapCause = {60'd0, _zz_exTrapCause};
       end
-      if(when_RiscvCore_l666) begin
+      if(when_RiscvCore_l684) begin
         exTrapCause = 64'h0000000000000003;
       end
-      if(when_RiscvCore_l670) begin
+      if(when_RiscvCore_l688) begin
         exTrapCause = 64'h0000000000000002;
       end
-      if(when_RiscvCore_l674) begin
+      if(when_RiscvCore_l692) begin
         exTrapCause = 64'h0000000000000002;
       end
       if(csrIllegal) begin
         exTrapCause = 64'h0000000000000002;
       end
-      if(when_RiscvCore_l683) begin
+      if(when_RiscvCore_l701) begin
         exTrapCause = 64'h0000000000000002;
       end
-      if(when_RiscvCore_l695) begin
-        if(when_RiscvCore_l699) begin
+      if(when_RiscvCore_l713) begin
+        if(when_RiscvCore_l717) begin
           exTrapCause = (idEx_memWrite ? 64'h0000000000000006 : 64'h0000000000000004);
         end
       end
-      if(when_RiscvCore_l709) begin
-        if(when_RiscvCore_l712) begin
+      if(when_RiscvCore_l727) begin
+        if(when_RiscvCore_l730) begin
           exTrapCause = (idEx_isLr ? 64'h0000000000000004 : 64'h0000000000000006);
         end
       end
-      if(when_RiscvCore_l721) begin
+      if(when_RiscvCore_l739) begin
         exTrapCause = 64'h0000000000000002;
       end
-      if(when_RiscvCore_l726) begin
+      if(when_RiscvCore_l744) begin
         exTrapCause = 64'h0000000000000002;
       end
-      if(when_RiscvCore_l731) begin
-        if(when_RiscvCore_l734) begin
+      if(when_RiscvCore_l749) begin
+        if(when_RiscvCore_l752) begin
           exTrapCause = (idEx_fpLoad ? 64'h0000000000000004 : 64'h0000000000000006);
         end
       end
@@ -1344,18 +1352,18 @@ module RiscvCore64ZIFENCEI (
       if(csrIllegal) begin
         exTrapTval = _zz_exTrapTval;
       end
-      if(when_RiscvCore_l695) begin
-        if(when_RiscvCore_l699) begin
+      if(when_RiscvCore_l713) begin
+        if(when_RiscvCore_l717) begin
           exTrapTval = aluResult;
         end
       end
-      if(when_RiscvCore_l709) begin
-        if(when_RiscvCore_l712) begin
+      if(when_RiscvCore_l727) begin
+        if(when_RiscvCore_l730) begin
           exTrapTval = aluResult;
         end
       end
-      if(when_RiscvCore_l731) begin
-        if(when_RiscvCore_l734) begin
+      if(when_RiscvCore_l749) begin
+        if(when_RiscvCore_l752) begin
           exTrapTval = aluResult;
         end
       end
@@ -1372,19 +1380,19 @@ module RiscvCore64ZIFENCEI (
   assign sppTarget = (csrFile_1_io_mstatusSpp ? MODE_S : MODE_U);
   assign sppSupported = ((sppTarget == 2'b00) || (sppTarget == 2'b11));
   assign sretLegal = 1'b0;
-  assign when_RiscvCore_l662 = (idEx_sysOp == SysOp_ECALL);
-  assign when_RiscvCore_l666 = (idEx_sysOp == SysOp_EBREAK);
-  assign when_RiscvCore_l670 = ((idEx_sysOp == SysOp_MRET) && ((csrFile_1_io_curMode != MODE_M) || (! mppSupported)));
-  assign when_RiscvCore_l674 = ((idEx_sysOp == SysOp_SRET) && (! sretLegal));
-  assign when_RiscvCore_l683 = (idEx_illegal || (idEx_sysOp == SysOp_ILLEGAL));
-  assign when_RiscvCore_l695 = (((((idEx_memRead || idEx_memWrite) && (! idEx_atomic)) && (! idEx_isLr)) && (! idEx_fpLoad)) && (! idEx_fpStore));
-  assign when_RiscvCore_l699 = ((aluResult[2 : 0] & ((idEx_memSize == 2'b00) ? 3'b000 : ((idEx_memSize == 2'b01) ? 3'b001 : ((idEx_memSize == 2'b10) ? 3'b011 : 3'b111)))) != 3'b000);
-  assign when_RiscvCore_l709 = (idEx_atomic || idEx_isLr);
-  assign when_RiscvCore_l712 = (! ((idEx_memSize == 2'b10) ? (aluResult[1 : 0] == 2'b00) : (aluResult[2 : 0] == 3'b000)));
-  assign when_RiscvCore_l721 = (idEx_fp && (csrFile_1_io_mstatusFs == 2'b00));
-  assign when_RiscvCore_l726 = ((idEx_sysOp == SysOp_SFENCE) && (! sfenceLegal));
-  assign when_RiscvCore_l731 = (idEx_fpLoad || idEx_fpStore);
-  assign when_RiscvCore_l734 = (! ((idEx_memSize == 2'b11) ? (aluResult[2 : 0] == 3'b000) : (aluResult[1 : 0] == 2'b00)));
+  assign when_RiscvCore_l680 = (idEx_sysOp == SysOp_ECALL);
+  assign when_RiscvCore_l684 = (idEx_sysOp == SysOp_EBREAK);
+  assign when_RiscvCore_l688 = ((idEx_sysOp == SysOp_MRET) && ((csrFile_1_io_curMode != MODE_M) || (! mppSupported)));
+  assign when_RiscvCore_l692 = ((idEx_sysOp == SysOp_SRET) && (! sretLegal));
+  assign when_RiscvCore_l701 = (idEx_illegal || (idEx_sysOp == SysOp_ILLEGAL));
+  assign when_RiscvCore_l713 = (((((idEx_memRead || idEx_memWrite) && (! idEx_atomic)) && (! idEx_isLr)) && (! idEx_fpLoad)) && (! idEx_fpStore));
+  assign when_RiscvCore_l717 = ((aluResult[2 : 0] & ((idEx_memSize == 2'b00) ? 3'b000 : ((idEx_memSize == 2'b01) ? 3'b001 : ((idEx_memSize == 2'b10) ? 3'b011 : 3'b111)))) != 3'b000);
+  assign when_RiscvCore_l727 = (idEx_atomic || idEx_isLr);
+  assign when_RiscvCore_l730 = (! ((idEx_memSize == 2'b10) ? (aluResult[1 : 0] == 2'b00) : (aluResult[2 : 0] == 3'b000)));
+  assign when_RiscvCore_l739 = (idEx_fp && (csrFile_1_io_mstatusFs == 2'b00));
+  assign when_RiscvCore_l744 = ((idEx_sysOp == SysOp_SFENCE) && (! sfenceLegal));
+  assign when_RiscvCore_l749 = (idEx_fpLoad || idEx_fpStore);
+  assign when_RiscvCore_l752 = (! ((idEx_memSize == 2'b11) ? (aluResult[2 : 0] == 3'b000) : (aluResult[1 : 0] == 2'b00)));
   assign mmuIValid = ((io_iBus_valid && (! exTrapEna)) && (! (idEx_valid && idEx_pageFault)));
   assign mmuDValid = ((idEx_valid && (! idEx_pageFault)) && ((idEx_memRead || idEx_memWrite) || idEx_atomic));
   assign mmuAmoAccess = ((idEx_atomic && (! idEx_isLr)) && (! idEx_isSc));
@@ -1417,7 +1425,7 @@ module RiscvCore64ZIFENCEI (
   assign exOrdersMmu = (exMem_valid && ((exMem_sysOp == SysOp_SFENCE) || (exMem_csrWe && (exMem_csrAddr == 12'h180))));
   assign wbOrdersMmu = (memWb_valid && ((memWb_sysOp == SysOp_SFENCE) || (memWb_csrWe && (memWb_csrAddr == 12'h180))));
   assign mmuOrderStall = (exOrdersMmu || wbOrdersMmu);
-  assign stallData = ((intStallData || fpStallData) || mmuOrderStall);
+  assign stallData = (((intStallData || fpStallData) || mmuOrderStall) || fpFsStall);
   assign fetchStall = (! io_iBus_ready);
   assign memStall = (((exMem_valid && (exMem_memRead || exMem_memWrite)) && (! exMem_atomic)) && (! io_dBus_ready));
   assign divIsDiv = ((((idEx_aluOp == AluOp_DIV) || (idEx_aluOp == AluOp_DIVU)) || (idEx_aluOp == AluOp_DIVW)) || (idEx_aluOp == AluOp_DIVUW));
@@ -1484,13 +1492,13 @@ module RiscvCore64ZIFENCEI (
   assign csrFile_1_io_trapTval = (intrTake ? 64'h0 : exTrapTval);
   assign flushYounger = (((ctrlFlush || trapCommit) || exXret) || intrTake);
   assign bubbleEx = ((trapCommit || exXret) || csrXretStall);
-  assign when_RiscvCore_l1176 = (! freezeAll);
-  assign when_RiscvCore_l1185 = (stallData || csrXretStall);
-  assign when_RiscvCore_l1193 = (! freezeAll);
-  assign when_RiscvCore_l1194 = (stallData || csrXretStall);
-  assign when_RiscvCore_l1208 = ((! freezeAll) && (! csrXretStall));
-  assign when_RiscvCore_l1209 = (stallData || flushYounger);
-  assign when_RiscvCore_l1258 = (! freezeAll);
+  assign when_RiscvCore_l1194 = (! freezeAll);
+  assign when_RiscvCore_l1203 = (stallData || csrXretStall);
+  assign when_RiscvCore_l1211 = (! freezeAll);
+  assign when_RiscvCore_l1212 = (stallData || csrXretStall);
+  assign when_RiscvCore_l1226 = ((! freezeAll) && (! csrXretStall));
+  assign when_RiscvCore_l1227 = (stallData || flushYounger);
+  assign when_RiscvCore_l1276 = (! freezeAll);
   assign effMemWrite = (exMem_memWrite && (exMem_isSc ? scSuccess : 1'b1));
   assign normalRead = ((exMem_valid && exMem_memRead) && (! exMem_atomic));
   assign normalWrite = (exMem_valid && effMemWrite);
@@ -1558,7 +1566,7 @@ module RiscvCore64ZIFENCEI (
   assign _zz_loadResult_1 = _zz__zz_loadResult_1_1[15 : 0];
   assign _zz_loadResult_2 = _zz__zz_loadResult_2[31 : 0];
   assign fpLoadData = 1'b0;
-  assign when_RiscvCore_l1371 = (! freezeAll);
+  assign when_RiscvCore_l1389 = (! freezeAll);
   assign csrFile_1_io_retire = (memWb_valid && (! freezeAll));
   assign regFile_io_writeEnable = (memWb_valid && memWb_regWrite);
   assign io_debugPc = pcReg;
@@ -1687,7 +1695,7 @@ module RiscvCore64ZIFENCEI (
       memWb_csrWrData <= 64'h0;
       memWb_sysOp <= SysOp_NONE;
     end else begin
-      if(when_RiscvCore_l1176) begin
+      if(when_RiscvCore_l1194) begin
         if(trapCommit) begin
           pcReg <= trapEntry;
         end else begin
@@ -1700,7 +1708,7 @@ module RiscvCore64ZIFENCEI (
               if(ctrlFlush) begin
                 pcReg <= ctrlTarget;
               end else begin
-                if(when_RiscvCore_l1185) begin
+                if(when_RiscvCore_l1203) begin
                   pcReg <= pcReg;
                 end else begin
                   pcReg <= (pcReg + _zz_pcReg);
@@ -1710,8 +1718,8 @@ module RiscvCore64ZIFENCEI (
           end
         end
       end
-      if(when_RiscvCore_l1193) begin
-        if(!when_RiscvCore_l1194) begin
+      if(when_RiscvCore_l1211) begin
+        if(!when_RiscvCore_l1212) begin
           if(flushYounger) begin
             ifId_valid <= 1'b0;
           end else begin
@@ -1723,8 +1731,8 @@ module RiscvCore64ZIFENCEI (
           end
         end
       end
-      if(when_RiscvCore_l1208) begin
-        if(when_RiscvCore_l1209) begin
+      if(when_RiscvCore_l1226) begin
+        if(when_RiscvCore_l1227) begin
           idEx_valid <= 1'b0;
         end else begin
           idEx_valid <= ifId_valid;
@@ -1771,7 +1779,7 @@ module RiscvCore64ZIFENCEI (
         idEx_sysOp <= decoder_1_io_output_sysOp;
         idEx_pageFault <= ifId_pageFault;
       end
-      if(when_RiscvCore_l1258) begin
+      if(when_RiscvCore_l1276) begin
         if(bubbleEx) begin
           exMem_valid <= 1'b0;
         end else begin
@@ -1803,7 +1811,7 @@ module RiscvCore64ZIFENCEI (
         exMem_sysOp <= idEx_sysOp;
         exMem_csrWrData <= csrWrDataEx;
       end
-      if(when_RiscvCore_l1371) begin
+      if(when_RiscvCore_l1389) begin
         memWb_valid <= exMem_valid;
         memWb_regWrite <= exMem_regWrite;
         memWb_rd <= exMem_rd;
@@ -24338,28 +24346,28 @@ module Decoder (
   wire       [8:0]    cSdspImm;
   wire       [1:0]    switch_Decoder_l207;
   wire                when_Decoder_l211;
-  wire                when_Decoder_l290;
-  wire                when_Decoder_l306;
-  wire                when_Decoder_l311;
-  wire       [1:0]    switch_Decoder_l321;
-  wire                when_Decoder_l349;
-  wire       [1:0]    switch_Decoder_l351;
+  wire                when_Decoder_l291;
+  wire                when_Decoder_l307;
+  wire                when_Decoder_l312;
+  wire       [1:0]    switch_Decoder_l322;
+  wire                when_Decoder_l350;
+  wire       [1:0]    switch_Decoder_l352;
   wire       [6:0]    _zz_io_output_aluOp;
   wire       [6:0]    _zz_io_output_aluOp_1;
   wire       [6:0]    _zz_io_output_aluOp_2;
-  wire                when_Decoder_l467;
-  wire                when_Decoder_l475;
-  wire                when_Decoder_l485;
-  wire                when_Decoder_l486;
+  wire                when_Decoder_l468;
+  wire                when_Decoder_l477;
   wire                when_Decoder_l487;
-  wire                when_Decoder_l498;
-  wire                when_Decoder_l499;
+  wire                when_Decoder_l488;
+  wire                when_Decoder_l489;
+  wire                when_Decoder_l500;
+  wire                when_Decoder_l501;
   wire       [6:0]    _zz_io_output_aluOp_3;
   wire       [6:0]    _zz_io_output_aluOp_4;
-  wire                when_Decoder_l1062;
+  wire                when_Decoder_l1064;
   wire       [6:0]    _zz_io_output_aluOp_5;
   wire       [6:0]    _zz_io_output_aluOp_6;
-  wire       [11:0]   switch_Decoder_l1296;
+  wire       [11:0]   switch_Decoder_l1298;
   `ifndef SYNTHESIS
   reg [87:0] io_output_aluOp_string;
   reg [31:0] io_output_branchType_string;
@@ -25361,7 +25369,7 @@ module Decoder (
               io_output_regWrite = 1'b1;
             end
             3'b001 : begin
-              if(!when_Decoder_l290) begin
+              if(!when_Decoder_l291) begin
                 io_output_regWrite = 1'b1;
               end
             end
@@ -25369,16 +25377,16 @@ module Decoder (
               io_output_regWrite = 1'b1;
             end
             3'b011 : begin
-              if(when_Decoder_l306) begin
+              if(when_Decoder_l307) begin
                 io_output_regWrite = 1'b1;
               end else begin
-                if(!when_Decoder_l311) begin
+                if(!when_Decoder_l312) begin
                   io_output_regWrite = 1'b1;
                 end
               end
             end
             3'b100 : begin
-              case(switch_Decoder_l321)
+              case(switch_Decoder_l322)
                 2'b00 : begin
                   io_output_regWrite = 1'b1;
                 end
@@ -25389,8 +25397,8 @@ module Decoder (
                   io_output_regWrite = 1'b1;
                 end
                 default : begin
-                  if(when_Decoder_l349) begin
-                    case(switch_Decoder_l351)
+                  if(when_Decoder_l350) begin
+                    case(switch_Decoder_l352)
                       2'b00 : begin
                         io_output_regWrite = 1'b1;
                       end
@@ -25420,23 +25428,23 @@ module Decoder (
               io_output_regWrite = 1'b1;
             end
             3'b010 : begin
-              if(!when_Decoder_l467) begin
+              if(!when_Decoder_l468) begin
                 io_output_regWrite = 1'b1;
               end
             end
             3'b011 : begin
-              if(!when_Decoder_l475) begin
+              if(!when_Decoder_l477) begin
                 io_output_regWrite = 1'b1;
               end
             end
             3'b100 : begin
-              if(when_Decoder_l485) begin
-                if(!when_Decoder_l486) begin
+              if(when_Decoder_l487) begin
+                if(!when_Decoder_l488) begin
                   io_output_regWrite = 1'b1;
                 end
               end else begin
-                if(when_Decoder_l498) begin
-                  if(!when_Decoder_l499) begin
+                if(when_Decoder_l500) begin
+                  if(!when_Decoder_l501) begin
                     io_output_regWrite = 1'b1;
                   end
                 end else begin
@@ -25502,7 +25510,7 @@ module Decoder (
           io_output_regWrite = 1'b1;
         end
         7'b0110011 : begin
-          if(when_Decoder_l1062) begin
+          if(when_Decoder_l1064) begin
             io_output_regWrite = 1'b1;
           end else begin
             io_output_regWrite = 1'b1;
@@ -25577,7 +25585,7 @@ module Decoder (
               io_output_aluSrc = 1'b1;
             end
             3'b001 : begin
-              if(!when_Decoder_l290) begin
+              if(!when_Decoder_l291) begin
                 io_output_aluSrc = 1'b1;
               end
             end
@@ -25585,16 +25593,16 @@ module Decoder (
               io_output_aluSrc = 1'b1;
             end
             3'b011 : begin
-              if(when_Decoder_l306) begin
+              if(when_Decoder_l307) begin
                 io_output_aluSrc = 1'b1;
               end else begin
-                if(!when_Decoder_l311) begin
+                if(!when_Decoder_l312) begin
                   io_output_aluSrc = 1'b1;
                 end
               end
             end
             3'b100 : begin
-              case(switch_Decoder_l321)
+              case(switch_Decoder_l322)
                 2'b00 : begin
                   io_output_aluSrc = 1'b1;
                 end
@@ -25622,25 +25630,25 @@ module Decoder (
               io_output_aluSrc = 1'b1;
             end
             3'b010 : begin
-              if(!when_Decoder_l467) begin
+              if(!when_Decoder_l468) begin
                 io_output_aluSrc = 1'b1;
               end
             end
             3'b011 : begin
-              if(!when_Decoder_l475) begin
+              if(!when_Decoder_l477) begin
                 io_output_aluSrc = 1'b1;
               end
             end
             3'b100 : begin
-              if(when_Decoder_l485) begin
-                if(when_Decoder_l486) begin
-                  if(!when_Decoder_l487) begin
+              if(when_Decoder_l487) begin
+                if(when_Decoder_l488) begin
+                  if(!when_Decoder_l489) begin
                     io_output_aluSrc = 1'b1;
                   end
                 end
               end else begin
-                if(when_Decoder_l498) begin
-                  if(!when_Decoder_l499) begin
+                if(when_Decoder_l500) begin
+                  if(!when_Decoder_l501) begin
                     io_output_aluSrc = 1'b1;
                   end
                 end
@@ -25766,25 +25774,25 @@ module Decoder (
             3'b000 : begin
             end
             3'b010 : begin
-              if(!when_Decoder_l467) begin
+              if(!when_Decoder_l468) begin
                 io_output_wbSel = 3'b001;
               end
             end
             3'b011 : begin
-              if(!when_Decoder_l475) begin
+              if(!when_Decoder_l477) begin
                 io_output_wbSel = 3'b001;
               end
             end
             3'b100 : begin
-              if(when_Decoder_l485) begin
-                if(when_Decoder_l486) begin
-                  if(!when_Decoder_l487) begin
+              if(when_Decoder_l487) begin
+                if(when_Decoder_l488) begin
+                  if(!when_Decoder_l489) begin
                     io_output_wbSel = 3'b010;
                   end
                 end
               end else begin
-                if(when_Decoder_l498) begin
-                  if(!when_Decoder_l499) begin
+                if(when_Decoder_l500) begin
+                  if(!when_Decoder_l501) begin
                     io_output_wbSel = 3'b010;
                   end
                 end
@@ -25998,15 +26006,15 @@ module Decoder (
             3'b011 : begin
             end
             3'b100 : begin
-              if(when_Decoder_l485) begin
-                if(when_Decoder_l486) begin
-                  if(!when_Decoder_l487) begin
+              if(when_Decoder_l487) begin
+                if(when_Decoder_l488) begin
+                  if(!when_Decoder_l489) begin
                     io_output_jump = 1'b1;
                   end
                 end
               end else begin
-                if(when_Decoder_l498) begin
-                  if(!when_Decoder_l499) begin
+                if(when_Decoder_l500) begin
+                  if(!when_Decoder_l501) begin
                     io_output_jump = 1'b1;
                   end
                 end
@@ -26092,15 +26100,15 @@ module Decoder (
             3'b011 : begin
             end
             3'b100 : begin
-              if(when_Decoder_l485) begin
-                if(when_Decoder_l486) begin
-                  if(!when_Decoder_l487) begin
+              if(when_Decoder_l487) begin
+                if(when_Decoder_l488) begin
+                  if(!when_Decoder_l489) begin
                     io_output_jalr = 1'b1;
                   end
                 end
               end else begin
-                if(when_Decoder_l498) begin
-                  if(!when_Decoder_l499) begin
+                if(when_Decoder_l500) begin
+                  if(!when_Decoder_l501) begin
                     io_output_jalr = 1'b1;
                   end
                 end
@@ -26203,7 +26211,7 @@ module Decoder (
               io_output_aluOp = AluOp_ADD;
             end
             3'b001 : begin
-              if(!when_Decoder_l290) begin
+              if(!when_Decoder_l291) begin
                 io_output_aluOp = AluOp_ADDW;
               end
             end
@@ -26211,16 +26219,16 @@ module Decoder (
               io_output_aluOp = AluOp_ADD;
             end
             3'b011 : begin
-              if(when_Decoder_l306) begin
+              if(when_Decoder_l307) begin
                 io_output_aluOp = AluOp_ADD;
               end else begin
-                if(!when_Decoder_l311) begin
+                if(!when_Decoder_l312) begin
                   io_output_aluOp = AluOp_ADD;
                 end
               end
             end
             3'b100 : begin
-              case(switch_Decoder_l321)
+              case(switch_Decoder_l322)
                 2'b00 : begin
                   io_output_aluOp = AluOp_SRL_1;
                 end
@@ -26231,8 +26239,8 @@ module Decoder (
                   io_output_aluOp = AluOp_AND_1;
                 end
                 default : begin
-                  if(when_Decoder_l349) begin
-                    case(switch_Decoder_l351)
+                  if(when_Decoder_l350) begin
+                    case(switch_Decoder_l352)
                       2'b00 : begin
                         io_output_aluOp = AluOp_SUBW;
                       end
@@ -26262,22 +26270,22 @@ module Decoder (
               io_output_aluOp = AluOp_SLL_1;
             end
             3'b010 : begin
-              if(!when_Decoder_l467) begin
+              if(!when_Decoder_l468) begin
                 io_output_aluOp = AluOp_ADD;
               end
             end
             3'b011 : begin
-              if(!when_Decoder_l475) begin
+              if(!when_Decoder_l477) begin
                 io_output_aluOp = AluOp_ADD;
               end
             end
             3'b100 : begin
-              if(when_Decoder_l485) begin
-                if(!when_Decoder_l486) begin
+              if(when_Decoder_l487) begin
+                if(!when_Decoder_l488) begin
                   io_output_aluOp = AluOp_ADD;
                 end
               end else begin
-                if(!when_Decoder_l498) begin
+                if(!when_Decoder_l500) begin
                   io_output_aluOp = AluOp_ADD;
                 end
               end
@@ -26427,7 +26435,7 @@ module Decoder (
           endcase
         end
         7'b0110011 : begin
-          if(when_Decoder_l1062) begin
+          if(when_Decoder_l1064) begin
             casez(funct3)
               3'b000 : begin
                 io_output_aluOp = AluOp_MUL;
@@ -26617,8 +26625,8 @@ module Decoder (
             3'b010 : begin
             end
             3'b011 : begin
-              if(!when_Decoder_l306) begin
-                if(!when_Decoder_l311) begin
+              if(!when_Decoder_l307) begin
+                if(!when_Decoder_l312) begin
                   io_output_aluASrc = 2'b10;
                 end
               end
@@ -26642,8 +26650,8 @@ module Decoder (
             3'b011 : begin
             end
             3'b100 : begin
-              if(when_Decoder_l485) begin
-                if(!when_Decoder_l486) begin
+              if(when_Decoder_l487) begin
+                if(!when_Decoder_l488) begin
                   io_output_aluASrc = 2'b10;
                 end
               end
@@ -26742,12 +26750,12 @@ module Decoder (
             3'b000 : begin
             end
             3'b010 : begin
-              if(!when_Decoder_l467) begin
+              if(!when_Decoder_l468) begin
                 io_output_memRead = 1'b1;
               end
             end
             3'b011 : begin
-              if(!when_Decoder_l475) begin
+              if(!when_Decoder_l477) begin
                 io_output_memRead = 1'b1;
               end
             end
@@ -26948,12 +26956,12 @@ module Decoder (
             3'b000 : begin
             end
             3'b010 : begin
-              if(!when_Decoder_l467) begin
+              if(!when_Decoder_l468) begin
                 io_output_memSize = 2'b10;
               end
             end
             3'b011 : begin
-              if(!when_Decoder_l475) begin
+              if(!when_Decoder_l477) begin
                 io_output_memSize = 2'b11;
               end
             end
@@ -27065,7 +27073,54 @@ module Decoder (
 
   always @(*) begin
     io_output_memSign = 1'b0;
-    if(!isComp) begin
+    if(isComp) begin
+      case(switch_Decoder_l207)
+        2'b00 : begin
+          case(cfunct3)
+            3'b000 : begin
+            end
+            3'b010 : begin
+              io_output_memSign = 1'b1;
+            end
+            3'b011 : begin
+            end
+            3'b110 : begin
+            end
+            3'b111 : begin
+            end
+            3'b100 : begin
+            end
+            default : begin
+            end
+          endcase
+        end
+        2'b01 : begin
+        end
+        2'b10 : begin
+          case(cfunct3)
+            3'b000 : begin
+            end
+            3'b010 : begin
+              if(!when_Decoder_l468) begin
+                io_output_memSign = 1'b1;
+              end
+            end
+            3'b011 : begin
+            end
+            3'b100 : begin
+            end
+            3'b110 : begin
+            end
+            3'b111 : begin
+            end
+            default : begin
+            end
+          endcase
+        end
+        default : begin
+        end
+      endcase
+    end else begin
       casez(opcode)
         7'b0110111 : begin
         end
@@ -27184,7 +27239,7 @@ module Decoder (
               io_output_rs1 = crd;
             end
             3'b001 : begin
-              if(!when_Decoder_l290) begin
+              if(!when_Decoder_l291) begin
                 io_output_rs1 = crd;
               end
             end
@@ -27192,12 +27247,12 @@ module Decoder (
               io_output_rs1 = 5'h0;
             end
             3'b011 : begin
-              if(when_Decoder_l306) begin
+              if(when_Decoder_l307) begin
                 io_output_rs1 = 5'h02;
               end
             end
             3'b100 : begin
-              case(switch_Decoder_l321)
+              case(switch_Decoder_l322)
                 2'b00 : begin
                   io_output_rs1 = crs1p;
                 end
@@ -27208,8 +27263,8 @@ module Decoder (
                   io_output_rs1 = crs1p;
                 end
                 default : begin
-                  if(when_Decoder_l349) begin
-                    case(switch_Decoder_l351)
+                  if(when_Decoder_l350) begin
+                    case(switch_Decoder_l352)
                       2'b00 : begin
                         io_output_rs1 = crs1p;
                       end
@@ -27241,25 +27296,25 @@ module Decoder (
               io_output_rs1 = crd;
             end
             3'b010 : begin
-              if(!when_Decoder_l467) begin
+              if(!when_Decoder_l468) begin
                 io_output_rs1 = 5'h02;
               end
             end
             3'b011 : begin
-              if(!when_Decoder_l475) begin
+              if(!when_Decoder_l477) begin
                 io_output_rs1 = 5'h02;
               end
             end
             3'b100 : begin
-              if(when_Decoder_l485) begin
-                if(when_Decoder_l486) begin
-                  if(!when_Decoder_l487) begin
+              if(when_Decoder_l487) begin
+                if(when_Decoder_l488) begin
+                  if(!when_Decoder_l489) begin
                     io_output_rs1 = crd;
                   end
                 end
               end else begin
-                if(when_Decoder_l498) begin
-                  if(!when_Decoder_l499) begin
+                if(when_Decoder_l500) begin
+                  if(!when_Decoder_l501) begin
                     io_output_rs1 = crd;
                   end
                 end else begin
@@ -27318,7 +27373,7 @@ module Decoder (
             3'b011 : begin
             end
             3'b100 : begin
-              case(switch_Decoder_l321)
+              case(switch_Decoder_l322)
                 2'b00 : begin
                 end
                 2'b01 : begin
@@ -27326,8 +27381,8 @@ module Decoder (
                 2'b10 : begin
                 end
                 default : begin
-                  if(when_Decoder_l349) begin
-                    case(switch_Decoder_l351)
+                  if(when_Decoder_l350) begin
+                    case(switch_Decoder_l352)
                       2'b00 : begin
                         io_output_rs2 = crs2p;
                       end
@@ -27362,12 +27417,12 @@ module Decoder (
             3'b011 : begin
             end
             3'b100 : begin
-              if(when_Decoder_l485) begin
-                if(!when_Decoder_l486) begin
+              if(when_Decoder_l487) begin
+                if(!when_Decoder_l488) begin
                   io_output_rs2 = crs2;
                 end
               end else begin
-                if(!when_Decoder_l498) begin
+                if(!when_Decoder_l500) begin
                   io_output_rs2 = crs2;
                 end
               end
@@ -27421,7 +27476,7 @@ module Decoder (
               io_output_rd = crd;
             end
             3'b001 : begin
-              if(!when_Decoder_l290) begin
+              if(!when_Decoder_l291) begin
                 io_output_rd = crd;
               end
             end
@@ -27429,16 +27484,16 @@ module Decoder (
               io_output_rd = crd;
             end
             3'b011 : begin
-              if(when_Decoder_l306) begin
+              if(when_Decoder_l307) begin
                 io_output_rd = 5'h02;
               end else begin
-                if(!when_Decoder_l311) begin
+                if(!when_Decoder_l312) begin
                   io_output_rd = crd;
                 end
               end
             end
             3'b100 : begin
-              case(switch_Decoder_l321)
+              case(switch_Decoder_l322)
                 2'b00 : begin
                   io_output_rd = crs1p;
                 end
@@ -27449,8 +27504,8 @@ module Decoder (
                   io_output_rd = crs1p;
                 end
                 default : begin
-                  if(when_Decoder_l349) begin
-                    case(switch_Decoder_l351)
+                  if(when_Decoder_l350) begin
+                    case(switch_Decoder_l352)
                       2'b00 : begin
                         io_output_rd = crs1p;
                       end
@@ -27481,23 +27536,23 @@ module Decoder (
               io_output_rd = crd;
             end
             3'b010 : begin
-              if(!when_Decoder_l467) begin
+              if(!when_Decoder_l468) begin
                 io_output_rd = crd;
               end
             end
             3'b011 : begin
-              if(!when_Decoder_l475) begin
+              if(!when_Decoder_l477) begin
                 io_output_rd = crd;
               end
             end
             3'b100 : begin
-              if(when_Decoder_l485) begin
-                if(!when_Decoder_l486) begin
+              if(when_Decoder_l487) begin
+                if(!when_Decoder_l488) begin
                   io_output_rd = crd;
                 end
               end else begin
-                if(when_Decoder_l498) begin
-                  if(!when_Decoder_l499) begin
+                if(when_Decoder_l500) begin
+                  if(!when_Decoder_l501) begin
                     io_output_rd = 5'h01;
                   end
                 end else begin
@@ -27554,7 +27609,7 @@ module Decoder (
               io_output_imm = {{58{c6S[5]}}, c6S};
             end
             3'b001 : begin
-              if(!when_Decoder_l290) begin
+              if(!when_Decoder_l291) begin
                 io_output_imm = {{58{c6S[5]}}, c6S};
               end
             end
@@ -27562,16 +27617,16 @@ module Decoder (
               io_output_imm = {{58{c6S[5]}}, c6S};
             end
             3'b011 : begin
-              if(when_Decoder_l306) begin
+              if(when_Decoder_l307) begin
                 io_output_imm = {{54{cAddi16sp[9]}}, cAddi16sp};
               end else begin
-                if(!when_Decoder_l311) begin
+                if(!when_Decoder_l312) begin
                   io_output_imm = {{46{_zz_io_output_imm_3[17]}}, _zz_io_output_imm_3};
                 end
               end
             end
             3'b100 : begin
-              case(switch_Decoder_l321)
+              case(switch_Decoder_l322)
                 2'b00 : begin
                   io_output_imm = cShamt;
                 end
@@ -27602,25 +27657,25 @@ module Decoder (
               io_output_imm = cShamt;
             end
             3'b010 : begin
-              if(!when_Decoder_l467) begin
+              if(!when_Decoder_l468) begin
                 io_output_imm = _zz_io_output_imm_4;
               end
             end
             3'b011 : begin
-              if(!when_Decoder_l475) begin
+              if(!when_Decoder_l477) begin
                 io_output_imm = {{55{cLdspImm[8]}}, cLdspImm};
               end
             end
             3'b100 : begin
-              if(when_Decoder_l485) begin
-                if(when_Decoder_l486) begin
-                  if(!when_Decoder_l487) begin
+              if(when_Decoder_l487) begin
+                if(when_Decoder_l488) begin
+                  if(!when_Decoder_l489) begin
                     io_output_imm = 64'h0;
                   end
                 end
               end else begin
-                if(when_Decoder_l498) begin
-                  if(!when_Decoder_l499) begin
+                if(when_Decoder_l500) begin
+                  if(!when_Decoder_l501) begin
                     io_output_imm = 64'h0;
                   end
                 end
@@ -27728,21 +27783,21 @@ module Decoder (
             3'b000 : begin
             end
             3'b001 : begin
-              if(when_Decoder_l290) begin
+              if(when_Decoder_l291) begin
                 io_output_illegal = 1'b1;
               end
             end
             3'b010 : begin
             end
             3'b011 : begin
-              if(!when_Decoder_l306) begin
-                if(when_Decoder_l311) begin
+              if(!when_Decoder_l307) begin
+                if(when_Decoder_l312) begin
                   io_output_illegal = 1'b1;
                 end
               end
             end
             3'b100 : begin
-              case(switch_Decoder_l321)
+              case(switch_Decoder_l322)
                 2'b00 : begin
                 end
                 2'b01 : begin
@@ -27750,8 +27805,8 @@ module Decoder (
                 2'b10 : begin
                 end
                 default : begin
-                  if(when_Decoder_l349) begin
-                    case(switch_Decoder_l351)
+                  if(when_Decoder_l350) begin
+                    case(switch_Decoder_l352)
                       2'b00 : begin
                       end
                       2'b01 : begin
@@ -27777,19 +27832,19 @@ module Decoder (
             3'b000 : begin
             end
             3'b010 : begin
-              if(when_Decoder_l467) begin
+              if(when_Decoder_l468) begin
                 io_output_illegal = 1'b1;
               end
             end
             3'b011 : begin
-              if(when_Decoder_l475) begin
+              if(when_Decoder_l477) begin
                 io_output_illegal = 1'b1;
               end
             end
             3'b100 : begin
-              if(when_Decoder_l485) begin
-                if(when_Decoder_l486) begin
-                  if(when_Decoder_l487) begin
+              if(when_Decoder_l487) begin
+                if(when_Decoder_l488) begin
+                  if(when_Decoder_l489) begin
                     io_output_illegal = 1'b1;
                   end
                 end
@@ -27982,7 +28037,7 @@ module Decoder (
           endcase
         end
         7'b0110011 : begin
-          if(when_Decoder_l1062) begin
+          if(when_Decoder_l1064) begin
             casez(funct3)
               3'b000 : begin
               end
@@ -28362,9 +28417,9 @@ module Decoder (
             3'b011 : begin
             end
             3'b100 : begin
-              if(!when_Decoder_l485) begin
-                if(when_Decoder_l498) begin
-                  if(when_Decoder_l499) begin
+              if(!when_Decoder_l487) begin
+                if(when_Decoder_l500) begin
+                  if(when_Decoder_l501) begin
                     io_output_sysOp = SysOp_EBREAK;
                   end
                 end
@@ -28438,7 +28493,7 @@ module Decoder (
             3'b111 : begin
             end
             3'b000 : begin
-              casez(switch_Decoder_l1296)
+              casez(switch_Decoder_l1298)
                 12'b000000000000 : begin
                   io_output_sysOp = SysOp_ECALL;
                 end
@@ -28503,21 +28558,21 @@ module Decoder (
             3'b000 : begin
             end
             3'b001 : begin
-              if(when_Decoder_l290) begin
+              if(when_Decoder_l291) begin
                 io_output_valid = 1'b0;
               end
             end
             3'b010 : begin
             end
             3'b011 : begin
-              if(!when_Decoder_l306) begin
-                if(when_Decoder_l311) begin
+              if(!when_Decoder_l307) begin
+                if(when_Decoder_l312) begin
                   io_output_valid = 1'b0;
                 end
               end
             end
             3'b100 : begin
-              case(switch_Decoder_l321)
+              case(switch_Decoder_l322)
                 2'b00 : begin
                 end
                 2'b01 : begin
@@ -28525,8 +28580,8 @@ module Decoder (
                 2'b10 : begin
                 end
                 default : begin
-                  if(when_Decoder_l349) begin
-                    case(switch_Decoder_l351)
+                  if(when_Decoder_l350) begin
+                    case(switch_Decoder_l352)
                       2'b00 : begin
                       end
                       2'b01 : begin
@@ -28552,19 +28607,19 @@ module Decoder (
             3'b000 : begin
             end
             3'b010 : begin
-              if(when_Decoder_l467) begin
+              if(when_Decoder_l468) begin
                 io_output_valid = 1'b0;
               end
             end
             3'b011 : begin
-              if(when_Decoder_l475) begin
+              if(when_Decoder_l477) begin
                 io_output_valid = 1'b0;
               end
             end
             3'b100 : begin
-              if(when_Decoder_l485) begin
-                if(when_Decoder_l486) begin
-                  if(when_Decoder_l487) begin
+              if(when_Decoder_l487) begin
+                if(when_Decoder_l488) begin
+                  if(when_Decoder_l489) begin
                     io_output_valid = 1'b0;
                   end
                 end
@@ -28757,7 +28812,7 @@ module Decoder (
           endcase
         end
         7'b0110011 : begin
-          if(when_Decoder_l1062) begin
+          if(when_Decoder_l1064) begin
             casez(funct3)
               3'b000 : begin
               end
@@ -28829,7 +28884,7 @@ module Decoder (
             3'b111 : begin
             end
             3'b000 : begin
-              casez(switch_Decoder_l1296)
+              casez(switch_Decoder_l1298)
                 12'b000000000000 : begin
                 end
                 12'b000000000001 : begin
@@ -28890,27 +28945,27 @@ module Decoder (
   assign cSdspImm = _zz_cSdspImm;
   assign switch_Decoder_l207 = io_instruction[1 : 0];
   assign when_Decoder_l211 = (cAddi4spn == 10'h0);
-  assign when_Decoder_l290 = (crd == 5'h0);
-  assign when_Decoder_l306 = (crd == 5'h02);
-  assign when_Decoder_l311 = ((crd == 5'h0) || (c6 == 6'h0));
-  assign switch_Decoder_l321 = io_instruction[11 : 10];
-  assign when_Decoder_l349 = io_instruction[12];
-  assign switch_Decoder_l351 = io_instruction[6 : 5];
+  assign when_Decoder_l291 = (crd == 5'h0);
+  assign when_Decoder_l307 = (crd == 5'h02);
+  assign when_Decoder_l312 = ((crd == 5'h0) || (c6 == 6'h0));
+  assign switch_Decoder_l322 = io_instruction[11 : 10];
+  assign when_Decoder_l350 = io_instruction[12];
+  assign switch_Decoder_l352 = io_instruction[6 : 5];
   assign _zz_io_output_aluOp = (io_instruction[5] ? AluOp_AND_1 : AluOp_OR_1);
   assign _zz_io_output_aluOp_1 = (io_instruction[5] ? AluOp_XOR_1 : AluOp_SUB);
   assign _zz_io_output_aluOp_2 = (io_instruction[6] ? _zz_io_output_aluOp : _zz_io_output_aluOp_1);
-  assign when_Decoder_l467 = (crd == 5'h0);
-  assign when_Decoder_l475 = (crd == 5'h0);
-  assign when_Decoder_l485 = (io_instruction[12] == 1'b0);
-  assign when_Decoder_l486 = (crs2 == 5'h0);
-  assign when_Decoder_l487 = (crd == 5'h0);
-  assign when_Decoder_l498 = (crs2 == 5'h0);
-  assign when_Decoder_l499 = (crd == 5'h0);
+  assign when_Decoder_l468 = (crd == 5'h0);
+  assign when_Decoder_l477 = (crd == 5'h0);
+  assign when_Decoder_l487 = (io_instruction[12] == 1'b0);
+  assign when_Decoder_l488 = (crs2 == 5'h0);
+  assign when_Decoder_l489 = (crd == 5'h0);
+  assign when_Decoder_l500 = (crs2 == 5'h0);
+  assign when_Decoder_l501 = (crd == 5'h0);
   assign _zz_io_output_aluOp_3 = (io_instruction[30] ? AluOp_SRA_1 : AluOp_SRL_1);
   assign _zz_io_output_aluOp_4 = (io_instruction[30] ? AluOp_SRAW : AluOp_SRLW);
-  assign when_Decoder_l1062 = ((funct7 & 7'h7f) == 7'h01);
+  assign when_Decoder_l1064 = ((funct7 & 7'h7f) == 7'h01);
   assign _zz_io_output_aluOp_5 = (io_instruction[30] ? AluOp_SUB : AluOp_ADD);
   assign _zz_io_output_aluOp_6 = (io_instruction[30] ? AluOp_SRA_1 : AluOp_SRL_1);
-  assign switch_Decoder_l1296 = io_instruction[31 : 20];
+  assign switch_Decoder_l1298 = io_instruction[31 : 20];
 
 endmodule

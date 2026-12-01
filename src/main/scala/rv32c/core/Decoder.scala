@@ -216,8 +216,9 @@ class Decoder(xlen: Int, isa: IsaConfig = IsaConfig.rv32) extends Component {
               d.imm := cAddi4spn.resize(xlen).asSInt
             }
           }
-          is(B"010") { // C.LW
+          is(B"010") { // C.LW (word load, sign-extended on RV64 like LW)
             d.regWrite := True; d.memRead := True; d.memSize := U(2, 2 bits)
+            d.memSign := True
             d.wbSel := WbSel.MEM; d.aluOp := AluOp.ADD; d.aluSrc := True
             d.rs1 := crs1p; d.rd := crdp; d.imm := cLwImm.resize(xlen).asSInt
           }
@@ -463,9 +464,10 @@ class Decoder(xlen: Int, isa: IsaConfig = IsaConfig.rv32) extends Component {
               }
             }
           }
-          is(B"010") { // C.LWSP
+          is(B"010") { // C.LWSP (word load, sign-extended on RV64 like LW)
             when(crd === U(0, 5 bits)) { d.illegal := True; d.valid := False } otherwise {
               d.regWrite := True; d.memRead := True; d.memSize := U(2, 2 bits)
+              d.memSign := True
               d.wbSel := WbSel.MEM; d.aluOp := AluOp.ADD; d.aluSrc := True
               d.rs1 := U(2, 5 bits); d.rd := crd; d.imm := cLwspImm.resize(xlen).asSInt
             }

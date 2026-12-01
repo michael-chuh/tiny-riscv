@@ -311,6 +311,40 @@ class ZicsrTrapTest extends AnyFunSuite {
     patched
   }
 
+  test("enabling FS then touching fcsr or an FP op does not trap") {
+    // csrs mstatus, FS=Initial immediately followed by an FP CSR access and an
+    // FP instruction. The FS legality check runs in EX, so it must not observe
+    // the pre-write mstatus value.
+    val a = new TAsm
+    a.li(5, 0x2000)          // FS = Initial
+    a.csrrw(5, MSTATUS, 5)   // csrs mstatus, t0
+    a.csrrwi(0, 0x003, 0)    // csrwi fcsr, 0
+    a.raw(0x00208053L)       // fadd.s f0, f1, f2
+    a.csrrs(6, MCAUSE, 0)
+    a.li(30, 0xAA)
+    a.label("spin")
+    a.j("spin")
+    val prog = a.build
+    SimConfig.withIVerilog
+      .workspacePath("simWork")
+      .compile(new CpuTb(CoreConfig.rv32f, prog))
+      .doSim { dut =>
+        dut.clockDomain.forkStimulus(10)
+        dut.io.timerInterrupt #= false
+        dut.clockDomain.waitSampling(5)
+        var cycles = 0
+        while (cycles < 200 && dut.io.debugRegs(30).toBigInt != 0xAA) {
+          dut.clockDomain.waitSampling()
+          cycles += 1
+        }
+        assert(cycles < 200, s"trapped instead of running (mcause=0x${dut.io.debugMcause.toBigInt.toString(16)}, " +
+          s"mepc=0x${dut.io.debugMepc.toBigInt.toString(16)})")
+        dut.clockDomain.waitSampling(8)
+        assert(u32(dut.io.debugRegs(6).toBigInt) == 0,
+          s"no trap expected, got mcause=0x${u32(dut.io.debugRegs(6).toBigInt).toString(16)}")
+      }
+  }
+
   test("M-mode synchronous exceptions") {
     val prog = exceptionProgram
     SimConfig.withIVerilog

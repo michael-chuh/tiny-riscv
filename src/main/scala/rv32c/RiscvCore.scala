@@ -582,6 +582,24 @@ class RiscvCore(config: CoreConfig) extends Component {
   // nonzero MODE field. CSRRS/CSRRC touching only read-only bits are legal
   // reads (R1.8).
   val isCsrInst = idEx.csrOp =/= CsrOp.NONE
+  // mstatus.FS gates FP instructions and the FP CSRs, but the check runs in EX
+  // against the committed mstatus. A write still in EX/MEM or MEM/WB (typically
+  // the "enable FP" csrs) must land first, so the FP access is held for a cycle
+  // instead of trapping against the stale FS=Off value.
+  def fsCsrAddr(addr: UInt): Bool =
+    addr === U(0x300, 12 bits) || addr === U(0x100, 12 bits)
+  // The mstatus write can be in EX, MEM or WB relative to the FP instruction
+  // sitting in ID; all three have to be considered.
+  val csrAffectsFs = (idEx.valid && idEx.csrWe && fsCsrAddr(idEx.csrAddr)) ||
+    (exMem.valid && exMem.csrWe && fsCsrAddr(exMem.csrAddr)) ||
+    (memWb.valid && memWb.csrWe && fsCsrAddr(memWb.csrAddr))
+  // The hazard is detected while the FP instruction is still in ID: stallData
+  // holds IF/ID and bubbles EX, so holding in ID is the only safe place to wait
+  // for the in-flight mstatus write. (Checking it in EX would discard the very
+  // instruction that must be re-issued.)
+  val fpCsrInId = dec.csrOp =/= CsrOp.NONE && (dec.csrAddr === U(0x001, 12 bits) ||
+    dec.csrAddr === U(0x002, 12 bits) || dec.csrAddr === U(0x003, 12 bits))
+  val fpFsStall = if (withFloat) (dec.fp || fpCsrInId) && csrAffectsFs else False
   // Implemented / read-only address sets are derived from the ISA-level CsrMap,
   // so this legality check and the CSR file share a single source of truth.
   private val csrDefs = CsrMap.implementedFor(config.isa)
@@ -859,7 +877,7 @@ class RiscvCore(config: CoreConfig) extends Component {
   val wbOrdersMmu = memWb.valid && (memWb.sysOp === SysOp.SFENCE ||
     (memWb.csrWe && memWb.csrAddr === U(0x180, 12 bits)))
   val mmuOrderStall = exOrdersMmu || wbOrdersMmu
-  val stallData = intStallData || fpStallData || mmuOrderStall
+  val stallData = intStallData || fpStallData || mmuOrderStall || fpFsStall
   val fetchStall = !io.iBus.ready
   val memStall = exMem.valid && (exMem.memRead || exMem.memWrite) && !exMem.atomic && !io.dBus.ready
 
