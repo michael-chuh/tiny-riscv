@@ -137,7 +137,8 @@ class ExMemBundle(xlen: Int) extends Bundle {
   val fpWrite = Bool()         // writes the FP register file at WB
   val fpLoad = Bool()          // FP load: WB data comes from the load path
   val fpStore = Bool()         // FP store: store data comes from the FP file
-  val fpFlags = Bits(5 bits)   // accrued FP exception flags (NV/DZ/OF/UF/NX)
+  val fpFlags = Bits(5 bits)   // accrued FP exception flags
+  val fpAccrues = Bool()       // this FP op produces flags (compute, not load/store)
   val fpRs2Data = Bits(xlen bits) // FP store data (flen bits, zero-extended)
   val regWrite = Bool()
   val rd = UInt(5 bits)
@@ -168,6 +169,7 @@ object ExMemBundle {
     b.fpLoad := False
     b.fpStore := False
     b.fpFlags := B(0, 5 bits)
+    b.fpAccrues := False
     b.fpRs2Data := B(0, xlen bits)
     b.regWrite := False
     b.rd := U(0, 5 bits)
@@ -193,6 +195,7 @@ class MemWbBundle(xlen: Int) extends Bundle {
   val fp = Bool()              // floating-point instruction
   val fpWrite = Bool()         // writes the FP register file
   val fpFlags = Bits(5 bits)   // accrued FP exception flags
+  val fpAccrues = Bool()       // this FP op produces flags
   val csrOp = CsrOp()
   val csrWe = Bool()
   val csrAddr = UInt(12 bits)
@@ -210,6 +213,7 @@ object MemWbBundle {
     b.fp := False
     b.fpWrite := False
     b.fpFlags := B(0, 5 bits)
+    b.fpAccrues := False
     b.csrOp := CsrOp.NONE
     b.csrWe := False
     b.csrAddr := U(0, 12 bits)
@@ -1174,7 +1178,7 @@ class RiscvCore(config: CoreConfig) extends Component {
     val isFpCsr = memWb.csrAddr === U(0x001, 12 bits) ||
       memWb.csrAddr === U(0x002, 12 bits) || memWb.csrAddr === U(0x003, 12 bits)
     csrFile.io.fpDirty := memWb.valid && (memWb.fpWrite || (memWb.csrWe && isFpCsr))
-    csrFile.io.fpFlagsWe := memWb.valid && memWb.fpWrite
+    csrFile.io.fpFlagsWe := memWb.valid && memWb.fpAccrues
     csrFile.io.fpFlags := memWb.fpFlags
   } else {
     csrFile.io.fpDirty := False
@@ -1293,6 +1297,7 @@ class RiscvCore(config: CoreConfig) extends Component {
     exMem.fpLoad := idEx.fpLoad
     exMem.fpStore := idEx.fpStore
     exMem.fpFlags := fpuFlags
+    exMem.fpAccrues := isFpCompute
     exMem.fpRs2Data := fpFwdRs2.resize(xlen)
     exMem.regWrite := idEx.regWrite
     exMem.rd := idEx.rd
@@ -1394,6 +1399,7 @@ class RiscvCore(config: CoreConfig) extends Component {
     memWb.fp := exMem.fp
     memWb.fpWrite := exMem.fpWrite
     memWb.fpFlags := exMem.fpFlags
+    memWb.fpAccrues := exMem.fpAccrues
     when(exMem.fpLoad) {
       memWb.wbData := fpLoadData.resize(xlen)
     } elsewhen (exMem.atomic) {

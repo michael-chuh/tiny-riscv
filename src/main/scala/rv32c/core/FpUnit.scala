@@ -230,7 +230,11 @@ class FpUnit(expw: Int, sigw: Int) extends Component {
     val mag = Mux(sub, Mux(borrow, shU - bigU, bigU - shU), bigU + shU)
     val resSign = Mux(borrow, smlS, bigS)
     val e0 = bigE - S(P + 2, expw + 4 bits)
-    val n = normalize(mag, e0)
+    val n0 = normalize(mag, e0)
+    // Bits of the smaller operand shifted out during alignment are part of the
+    // infinitely precise sum: fold them into the sticky, so an addend that
+    // vanishes entirely below the ulp still raises NX.
+    val n = Norm(n0.mant, n0.sticky || stickyAlign, n0.eLead)
     val exactZero = mag === 0
     val r = roundPack(resSign, n, rm)
     val bits = Bits(flen bits)
@@ -443,15 +447,22 @@ class FpUnit(expw: Int, sigw: Int) extends Component {
     val bNaN = ub.isNaN
     val aZero = ua.isZero
     val bZero = ub.isZero
-    val eq = !aNaN && !bNaN && ((aZero && bZero) || (ua.sign === ub.sign && ua.e === ub.e && ua.sig === ub.sig))
-    val lt = (!aNaN && !bNaN) && (!(aZero && bZero)) &&
-      Mux(ua.sign =/= ub.sign, ua.sign, Mux(ua.sign, ua.e > ub.e, ua.e < ub.e))
+    // Magnitude order must include the significand: 1.25 and 1.5 share an
+    // exponent, so an exponent-only test returns "not less" for both.
+    val magLess = (ua.e < ub.e) || (ua.e === ub.e && ua.sig < ub.sig)
+    val magEq = ua.e === ub.e && ua.sig === ub.sig
+    val bothZero = aZero && bZero
+    val eq = !aNaN && !bNaN && (bothZero || (ua.sign === ub.sign && magEq))
+    val lt = (!aNaN && !bNaN) && !bothZero &&
+      Mux(ua.sign =/= ub.sign, ua.sign,
+        Mux(ua.sign, !magLess && !magEq, magLess))
     val bits = Bits(flen bits)
     bits := B(0, flen bits)
     switch(mode) {
-      is(FpOp.EQ) { bits(0) := eq }
-      is(FpOp.LT) { bits(0) := lt; flagNV := (aNaN || bNaN) }
-      is(FpOp.LE) { bits(0) := (eq || lt); flagNV := (aNaN || bNaN) }
+      // Ordered compares (lt/le) raise NV for any NaN; eq only for an sNaN.
+      is(FpOp.EQ) { bits(0) := eq; flagNV := ua.isSNaN || ub.isSNaN }
+      is(FpOp.LT) { bits(0) := lt; flagNV := aNaN || bNaN }
+      is(FpOp.LE) { bits(0) := (eq || lt); flagNV := aNaN || bNaN }
     }
     bits
   }

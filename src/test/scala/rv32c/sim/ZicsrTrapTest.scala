@@ -187,7 +187,7 @@ class ZicsrTrapTest extends AnyFunSuite {
     a.csrrs(11, MISA, 0)
     a.csrrs(12, MHARTID, 0)
     a.csrrs(13, MIP, 0)
-    a.csrrw(14, MSCRATCH, 0)     // rs1=x0: read only, no write
+    a.csrrw(14, MSCRATCH, 0)     // CSRRW always writes: x14=old, mscratch=0
     a.csrrs(15, MSCRATCH, 0)
     a.label("done")
     a.addi(30, 0, 1)
@@ -224,7 +224,7 @@ class ZicsrTrapTest extends AnyFunSuite {
         assert(u32(dut.io.debugRegs(12).toBigInt) == 0, "x12 = mhartid 0")
         assert(u32(dut.io.debugRegs(13).toBigInt) == 0, "x13 = mip (timer low)")
         assert(u32(dut.io.debugRegs(14).toBigInt) == 0x0F000F1FL, "x14 = old (no write)")
-        assert(u32(dut.io.debugRegs(15).toBigInt) == 0x0F000F1FL, "x15 = mscratch unchanged")
+        assert(u32(dut.io.debugRegs(15).toBigInt) == 0, "x15 = mscratch cleared by csrrw x0")
         println(s"PASS: zicsr basic in $cyc cycles")
       }
   }

@@ -163,12 +163,12 @@ class Decoder(xlen: Int, isa: IsaConfig = IsaConfig.rv32) extends Component {
   d.sysOp := SysOp.NONE
   d.valid := True
 
-  // CSR write intent: CSRRW swaps only when rs1!=x0; CSRRWI always writes the
-  // zimm; CSRRS/CSRRC (register and immediate forms) write only when the mask
-  // (rs1, or zimm in the rs1 field for immediate forms) is nonzero.
+  // CSR write intent. CSRRW/CSRRWI always write the CSR - only the rd read is
+  // skipped when rd=x0 - so `csrw fflags, x0` must clear the register. CSRRS/
+  // CSRRC (register and immediate forms) write only when the mask is nonzero.
   val csrWrite = Bool()
   when(d.csrOp === CsrOp.WRITE) {
-    csrWrite := Mux(d.csrImm, True, rs1Num =/= U(0))
+    csrWrite := True
   } otherwise {
     csrWrite := rs1Num =/= U(0)
   }

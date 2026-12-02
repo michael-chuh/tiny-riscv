@@ -1,6 +1,6 @@
 // Generator : SpinalHDL v1.15.1    git head : 29acb00d94a438b959655fc7db981ac734c2d27c
 // Component : RiscvCoreF
-// Git hash  : 929a3e23a606747df69f9d64c7f7b133bfd07575
+// Git hash  : cbf7af88d1d7d8c35d1c6e5d19b757cf3004be13
 
 `timescale 1ns/1ps
 
@@ -475,6 +475,7 @@ module RiscvCoreF (
   reg                 exMem_fpLoad;
   reg                 exMem_fpStore;
   reg        [4:0]    exMem_fpFlags;
+  reg                 exMem_fpAccrues;
   reg        [31:0]   exMem_fpRs2Data;
   reg                 exMem_regWrite;
   reg        [4:0]    exMem_rd;
@@ -495,6 +496,7 @@ module RiscvCoreF (
   reg                 memWb_fp;
   reg                 memWb_fpWrite;
   reg        [4:0]    memWb_fpFlags;
+  reg                 memWb_fpAccrues;
   reg        [1:0]    memWb_csrOp;
   reg                 memWb_csrWe;
   reg        [11:0]   memWb_csrAddr;
@@ -505,11 +507,11 @@ module RiscvCoreF (
   wire       [31:0]   fpRs3Data;
   wire       [31:0]   wbWriteData;
   reg        [31:0]   forwardRs1;
-  wire                when_RiscvCore_l455;
-  wire                when_RiscvCore_l457;
+  wire                when_RiscvCore_l459;
+  wire                when_RiscvCore_l461;
   reg        [31:0]   forwardRs2;
-  wire                when_RiscvCore_l470;
-  wire                when_RiscvCore_l472;
+  wire                when_RiscvCore_l474;
+  wire                when_RiscvCore_l476;
   wire       [31:0]   fpFwdRs1;
   wire       [31:0]   fpFwdRs2;
   wire       [31:0]   fpFwdRs3;
@@ -538,8 +540,8 @@ module RiscvCoreF (
   wire                mtvecModeBad;
   wire                stvecModeBad;
   reg        [1:0]    counterIdx;
-  wire                when_RiscvCore_l636;
-  wire                when_RiscvCore_l639;
+  wire                when_RiscvCore_l640;
+  wire                when_RiscvCore_l643;
   wire                counterCsr;
   wire                mCounterDenied;
   wire                sCounterDenied;
@@ -553,19 +555,19 @@ module RiscvCoreF (
   wire       [1:0]    sppTarget;
   wire                sppSupported;
   wire                sretLegal;
-  wire                when_RiscvCore_l680;
   wire                when_RiscvCore_l684;
   wire                when_RiscvCore_l688;
   wire                when_RiscvCore_l692;
-  wire                when_RiscvCore_l701;
-  wire                when_RiscvCore_l713;
+  wire                when_RiscvCore_l696;
+  wire                when_RiscvCore_l705;
   wire                when_RiscvCore_l717;
-  wire                when_RiscvCore_l727;
-  wire                when_RiscvCore_l730;
-  wire                when_RiscvCore_l739;
-  wire                when_RiscvCore_l744;
-  wire                when_RiscvCore_l749;
-  wire                when_RiscvCore_l752;
+  wire                when_RiscvCore_l721;
+  wire                when_RiscvCore_l731;
+  wire                when_RiscvCore_l734;
+  wire                when_RiscvCore_l743;
+  wire                when_RiscvCore_l748;
+  wire                when_RiscvCore_l753;
+  wire                when_RiscvCore_l756;
   wire                mmuIValid;
   wire                mmuDValid;
   wire                mmuAmoAccess;
@@ -631,13 +633,13 @@ module RiscvCoreF (
   wire       [31:0]   intrCauseVal;
   wire                flushYounger;
   wire                bubbleEx;
-  wire                when_RiscvCore_l1194;
-  wire                when_RiscvCore_l1203;
-  wire                when_RiscvCore_l1211;
-  wire                when_RiscvCore_l1212;
-  wire                when_RiscvCore_l1226;
-  wire                when_RiscvCore_l1227;
-  wire                when_RiscvCore_l1276;
+  wire                when_RiscvCore_l1198;
+  wire                when_RiscvCore_l1207;
+  wire                when_RiscvCore_l1215;
+  wire                when_RiscvCore_l1216;
+  wire                when_RiscvCore_l1230;
+  wire                when_RiscvCore_l1231;
+  wire                when_RiscvCore_l1280;
   wire                effMemWrite;
   wire                normalRead;
   wire                normalWrite;
@@ -649,7 +651,7 @@ module RiscvCoreF (
   wire       [15:0]   _zz_loadResult_1;
   wire       [31:0]   _zz_loadResult_2;
   wire       [31:0]   fpLoadData;
-  wire                when_RiscvCore_l1389;
+  wire                when_RiscvCore_l1394;
   `ifndef SYNTHESIS
   reg [87:0] idEx_aluOp_string;
   reg [31:0] idEx_branchType_string;
@@ -1128,12 +1130,12 @@ module RiscvCoreF (
   assign fpRs2Data = fpRegFile_io_rs2Data;
   assign fpRs3Data = fpRegFile_io_rs3Data;
   assign wbWriteData = ((memWb_wbSel == 3'b011) ? csrFile_1_io_rdData : memWb_wbData);
-  assign when_RiscvCore_l455 = ((((((exMem_valid && exMem_regWrite) && (exMem_rd != 5'h0)) && (! exMem_memRead)) && (! exMem_atomic)) && (exMem_wbSel != 3'b011)) && (exMem_rd == idEx_rs1));
+  assign when_RiscvCore_l459 = ((((((exMem_valid && exMem_regWrite) && (exMem_rd != 5'h0)) && (! exMem_memRead)) && (! exMem_atomic)) && (exMem_wbSel != 3'b011)) && (exMem_rd == idEx_rs1));
   always @(*) begin
-    if(when_RiscvCore_l455) begin
+    if(when_RiscvCore_l459) begin
       forwardRs1 = exMem_aluResult;
     end else begin
-      if(when_RiscvCore_l457) begin
+      if(when_RiscvCore_l461) begin
         forwardRs1 = wbWriteData;
       end else begin
         forwardRs1 = regFile_io_rs1Data;
@@ -1141,13 +1143,13 @@ module RiscvCoreF (
     end
   end
 
-  assign when_RiscvCore_l457 = (((memWb_valid && memWb_regWrite) && (memWb_rd != 5'h0)) && (memWb_rd == idEx_rs1));
-  assign when_RiscvCore_l470 = ((((((exMem_valid && exMem_regWrite) && (exMem_rd != 5'h0)) && (! exMem_memRead)) && (! exMem_atomic)) && (exMem_wbSel != 3'b011)) && (exMem_rd == idEx_rs2));
+  assign when_RiscvCore_l461 = (((memWb_valid && memWb_regWrite) && (memWb_rd != 5'h0)) && (memWb_rd == idEx_rs1));
+  assign when_RiscvCore_l474 = ((((((exMem_valid && exMem_regWrite) && (exMem_rd != 5'h0)) && (! exMem_memRead)) && (! exMem_atomic)) && (exMem_wbSel != 3'b011)) && (exMem_rd == idEx_rs2));
   always @(*) begin
-    if(when_RiscvCore_l470) begin
+    if(when_RiscvCore_l474) begin
       forwardRs2 = exMem_aluResult;
     end else begin
-      if(when_RiscvCore_l472) begin
+      if(when_RiscvCore_l476) begin
         forwardRs2 = wbWriteData;
       end else begin
         forwardRs2 = regFile_io_rs2Data;
@@ -1155,7 +1157,7 @@ module RiscvCoreF (
     end
   end
 
-  assign when_RiscvCore_l472 = (((memWb_valid && memWb_regWrite) && (memWb_rd != 5'h0)) && (memWb_rd == idEx_rs2));
+  assign when_RiscvCore_l476 = (((memWb_valid && memWb_regWrite) && (memWb_rd != 5'h0)) && (memWb_rd == idEx_rs2));
   assign _zz_fpFwdRs1 = ((memWb_valid && memWb_fpWrite) && (memWb_rd != 5'h0));
   assign fpFwdRs1 = ((_zz_fpFwdRs1 && (memWb_rd == idEx_rs1)) ? memWb_wbData : fpRs1Data);
   assign fpFwdRs2 = ((_zz_fpFwdRs1 && (memWb_rd == idEx_rs2)) ? memWb_wbData : fpRs2Data);
@@ -1244,16 +1246,16 @@ module RiscvCoreF (
   assign stvecModeBad = 1'b0;
   always @(*) begin
     counterIdx = 2'b00;
-    if(when_RiscvCore_l636) begin
+    if(when_RiscvCore_l640) begin
       counterIdx = 2'b01;
     end
-    if(when_RiscvCore_l639) begin
+    if(when_RiscvCore_l643) begin
       counterIdx = 2'b10;
     end
   end
 
-  assign when_RiscvCore_l636 = ((idEx_csrAddr == 12'hc01) || (idEx_csrAddr == 12'hc81));
-  assign when_RiscvCore_l639 = ((idEx_csrAddr == 12'hc02) || (idEx_csrAddr == 12'hc82));
+  assign when_RiscvCore_l640 = ((idEx_csrAddr == 12'hc01) || (idEx_csrAddr == 12'hc81));
+  assign when_RiscvCore_l643 = ((idEx_csrAddr == 12'hc02) || (idEx_csrAddr == 12'hc82));
   assign counterCsr = (isCsrInst && ((((((idEx_csrAddr == 12'hc00) || (idEx_csrAddr == 12'hc80)) || (idEx_csrAddr == 12'hc01)) || (idEx_csrAddr == 12'hc81)) || (idEx_csrAddr == 12'hc02)) || (idEx_csrAddr == 12'hc82)));
   assign mCounterDenied = ((csrFile_1_io_curMode != MODE_M) && (! csrFile_1_io_counterEnM[counterIdx]));
   assign sCounterDenied = 1'b0;
@@ -1263,9 +1265,6 @@ module RiscvCoreF (
   always @(*) begin
     exTrapEna = 1'b0;
     if(idEx_valid) begin
-      if(when_RiscvCore_l680) begin
-        exTrapEna = 1'b1;
-      end
       if(when_RiscvCore_l684) begin
         exTrapEna = 1'b1;
       end
@@ -1275,30 +1274,33 @@ module RiscvCoreF (
       if(when_RiscvCore_l692) begin
         exTrapEna = 1'b1;
       end
+      if(when_RiscvCore_l696) begin
+        exTrapEna = 1'b1;
+      end
       if(csrIllegal) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l701) begin
+      if(when_RiscvCore_l705) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l713) begin
-        if(when_RiscvCore_l717) begin
+      if(when_RiscvCore_l717) begin
+        if(when_RiscvCore_l721) begin
           exTrapEna = 1'b1;
         end
       end
-      if(when_RiscvCore_l727) begin
-        if(when_RiscvCore_l730) begin
+      if(when_RiscvCore_l731) begin
+        if(when_RiscvCore_l734) begin
           exTrapEna = 1'b1;
         end
       end
-      if(when_RiscvCore_l739) begin
+      if(when_RiscvCore_l743) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l744) begin
+      if(when_RiscvCore_l748) begin
         exTrapEna = 1'b1;
       end
-      if(when_RiscvCore_l749) begin
-        if(when_RiscvCore_l752) begin
+      if(when_RiscvCore_l753) begin
+        if(when_RiscvCore_l756) begin
           exTrapEna = 1'b1;
         end
       end
@@ -1314,42 +1316,42 @@ module RiscvCoreF (
   always @(*) begin
     exTrapCause = 32'h0;
     if(idEx_valid) begin
-      if(when_RiscvCore_l680) begin
+      if(when_RiscvCore_l684) begin
         exTrapCause = {28'd0, _zz_exTrapCause};
       end
-      if(when_RiscvCore_l684) begin
+      if(when_RiscvCore_l688) begin
         exTrapCause = 32'h00000003;
       end
-      if(when_RiscvCore_l688) begin
+      if(when_RiscvCore_l692) begin
         exTrapCause = 32'h00000002;
       end
-      if(when_RiscvCore_l692) begin
+      if(when_RiscvCore_l696) begin
         exTrapCause = 32'h00000002;
       end
       if(csrIllegal) begin
         exTrapCause = 32'h00000002;
       end
-      if(when_RiscvCore_l701) begin
+      if(when_RiscvCore_l705) begin
         exTrapCause = 32'h00000002;
       end
-      if(when_RiscvCore_l713) begin
-        if(when_RiscvCore_l717) begin
+      if(when_RiscvCore_l717) begin
+        if(when_RiscvCore_l721) begin
           exTrapCause = (idEx_memWrite ? 32'h00000006 : 32'h00000004);
         end
       end
-      if(when_RiscvCore_l727) begin
-        if(when_RiscvCore_l730) begin
+      if(when_RiscvCore_l731) begin
+        if(when_RiscvCore_l734) begin
           exTrapCause = (idEx_isLr ? 32'h00000004 : 32'h00000006);
         end
       end
-      if(when_RiscvCore_l739) begin
+      if(when_RiscvCore_l743) begin
         exTrapCause = 32'h00000002;
       end
-      if(when_RiscvCore_l744) begin
+      if(when_RiscvCore_l748) begin
         exTrapCause = 32'h00000002;
       end
-      if(when_RiscvCore_l749) begin
-        if(when_RiscvCore_l752) begin
+      if(when_RiscvCore_l753) begin
+        if(when_RiscvCore_l756) begin
           exTrapCause = (idEx_fpLoad ? 32'h00000004 : 32'h00000006);
         end
       end
@@ -1368,18 +1370,18 @@ module RiscvCoreF (
       if(csrIllegal) begin
         exTrapTval = _zz_exTrapTval;
       end
-      if(when_RiscvCore_l713) begin
-        if(when_RiscvCore_l717) begin
+      if(when_RiscvCore_l717) begin
+        if(when_RiscvCore_l721) begin
           exTrapTval = aluResult;
         end
       end
-      if(when_RiscvCore_l727) begin
-        if(when_RiscvCore_l730) begin
+      if(when_RiscvCore_l731) begin
+        if(when_RiscvCore_l734) begin
           exTrapTval = aluResult;
         end
       end
-      if(when_RiscvCore_l749) begin
-        if(when_RiscvCore_l752) begin
+      if(when_RiscvCore_l753) begin
+        if(when_RiscvCore_l756) begin
           exTrapTval = aluResult;
         end
       end
@@ -1396,19 +1398,19 @@ module RiscvCoreF (
   assign sppTarget = (csrFile_1_io_mstatusSpp ? MODE_S : MODE_U);
   assign sppSupported = ((sppTarget == 2'b00) || (sppTarget == 2'b11));
   assign sretLegal = 1'b0;
-  assign when_RiscvCore_l680 = (idEx_sysOp == SysOp_ECALL);
-  assign when_RiscvCore_l684 = (idEx_sysOp == SysOp_EBREAK);
-  assign when_RiscvCore_l688 = ((idEx_sysOp == SysOp_MRET) && ((csrFile_1_io_curMode != MODE_M) || (! mppSupported)));
-  assign when_RiscvCore_l692 = ((idEx_sysOp == SysOp_SRET) && (! sretLegal));
-  assign when_RiscvCore_l701 = (idEx_illegal || (idEx_sysOp == SysOp_ILLEGAL));
-  assign when_RiscvCore_l713 = (((((idEx_memRead || idEx_memWrite) && (! idEx_atomic)) && (! idEx_isLr)) && (! idEx_fpLoad)) && (! idEx_fpStore));
-  assign when_RiscvCore_l717 = ((aluResult[2 : 0] & ((idEx_memSize == 2'b00) ? 3'b000 : ((idEx_memSize == 2'b01) ? 3'b001 : ((idEx_memSize == 2'b10) ? 3'b011 : 3'b111)))) != 3'b000);
-  assign when_RiscvCore_l727 = (idEx_atomic || idEx_isLr);
-  assign when_RiscvCore_l730 = (! ((idEx_memSize == 2'b10) ? (aluResult[1 : 0] == 2'b00) : (aluResult[2 : 0] == 3'b000)));
-  assign when_RiscvCore_l739 = (idEx_fp && (csrFile_1_io_mstatusFs == 2'b00));
-  assign when_RiscvCore_l744 = ((idEx_sysOp == SysOp_SFENCE) && (! sfenceLegal));
-  assign when_RiscvCore_l749 = (idEx_fpLoad || idEx_fpStore);
-  assign when_RiscvCore_l752 = (! ((idEx_memSize == 2'b11) ? (aluResult[2 : 0] == 3'b000) : (aluResult[1 : 0] == 2'b00)));
+  assign when_RiscvCore_l684 = (idEx_sysOp == SysOp_ECALL);
+  assign when_RiscvCore_l688 = (idEx_sysOp == SysOp_EBREAK);
+  assign when_RiscvCore_l692 = ((idEx_sysOp == SysOp_MRET) && ((csrFile_1_io_curMode != MODE_M) || (! mppSupported)));
+  assign when_RiscvCore_l696 = ((idEx_sysOp == SysOp_SRET) && (! sretLegal));
+  assign when_RiscvCore_l705 = (idEx_illegal || (idEx_sysOp == SysOp_ILLEGAL));
+  assign when_RiscvCore_l717 = (((((idEx_memRead || idEx_memWrite) && (! idEx_atomic)) && (! idEx_isLr)) && (! idEx_fpLoad)) && (! idEx_fpStore));
+  assign when_RiscvCore_l721 = ((aluResult[2 : 0] & ((idEx_memSize == 2'b00) ? 3'b000 : ((idEx_memSize == 2'b01) ? 3'b001 : ((idEx_memSize == 2'b10) ? 3'b011 : 3'b111)))) != 3'b000);
+  assign when_RiscvCore_l731 = (idEx_atomic || idEx_isLr);
+  assign when_RiscvCore_l734 = (! ((idEx_memSize == 2'b10) ? (aluResult[1 : 0] == 2'b00) : (aluResult[2 : 0] == 3'b000)));
+  assign when_RiscvCore_l743 = (idEx_fp && (csrFile_1_io_mstatusFs == 2'b00));
+  assign when_RiscvCore_l748 = ((idEx_sysOp == SysOp_SFENCE) && (! sfenceLegal));
+  assign when_RiscvCore_l753 = (idEx_fpLoad || idEx_fpStore);
+  assign when_RiscvCore_l756 = (! ((idEx_memSize == 2'b11) ? (aluResult[2 : 0] == 3'b000) : (aluResult[1 : 0] == 2'b00)));
   assign mmuIValid = ((io_iBus_valid && (! exTrapEna)) && (! (idEx_valid && idEx_pageFault)));
   assign mmuDValid = ((idEx_valid && (! idEx_pageFault)) && ((idEx_memRead || idEx_memWrite) || idEx_atomic));
   assign mmuAmoAccess = ((idEx_atomic && (! idEx_isLr)) && (! idEx_isSc));
@@ -1497,16 +1499,16 @@ module RiscvCoreF (
   assign csrFile_1_io_trapCause = (intrTake ? intrCauseVal : exTrapCause);
   assign csrFile_1_io_trapTval = (intrTake ? 32'h0 : exTrapTval);
   assign csrFile_1_io_fpDirty = (memWb_valid && (memWb_fpWrite || (memWb_csrWe && (((memWb_csrAddr == 12'h001) || (memWb_csrAddr == 12'h002)) || (memWb_csrAddr == 12'h003)))));
-  assign csrFile_1_io_fpFlagsWe = (memWb_valid && memWb_fpWrite);
+  assign csrFile_1_io_fpFlagsWe = (memWb_valid && memWb_fpAccrues);
   assign flushYounger = (((ctrlFlush || trapCommit) || exXret) || intrTake);
   assign bubbleEx = ((trapCommit || exXret) || csrXretStall);
-  assign when_RiscvCore_l1194 = (! freezeAll);
-  assign when_RiscvCore_l1203 = (stallData || csrXretStall);
-  assign when_RiscvCore_l1211 = (! freezeAll);
-  assign when_RiscvCore_l1212 = (stallData || csrXretStall);
-  assign when_RiscvCore_l1226 = ((! freezeAll) && (! csrXretStall));
-  assign when_RiscvCore_l1227 = (stallData || flushYounger);
-  assign when_RiscvCore_l1276 = (! freezeAll);
+  assign when_RiscvCore_l1198 = (! freezeAll);
+  assign when_RiscvCore_l1207 = (stallData || csrXretStall);
+  assign when_RiscvCore_l1215 = (! freezeAll);
+  assign when_RiscvCore_l1216 = (stallData || csrXretStall);
+  assign when_RiscvCore_l1230 = ((! freezeAll) && (! csrXretStall));
+  assign when_RiscvCore_l1231 = (stallData || flushYounger);
+  assign when_RiscvCore_l1280 = (! freezeAll);
   assign effMemWrite = (exMem_memWrite && (exMem_isSc ? scSuccess : 1'b1));
   assign normalRead = ((exMem_valid && exMem_memRead) && (! exMem_atomic));
   assign normalWrite = (exMem_valid && effMemWrite);
@@ -1574,7 +1576,7 @@ module RiscvCoreF (
   assign _zz_loadResult_1 = _zz__zz_loadResult_1_1[15 : 0];
   assign _zz_loadResult_2 = _zz__zz_loadResult_2[31 : 0];
   assign fpLoadData = loadResult[31 : 0];
-  assign when_RiscvCore_l1389 = (! freezeAll);
+  assign when_RiscvCore_l1394 = (! freezeAll);
   assign csrFile_1_io_retire = (memWb_valid && (! freezeAll));
   assign regFile_io_writeEnable = (memWb_valid && memWb_regWrite);
   assign fpRegFile_io_writeEnable = (memWb_valid && memWb_fpWrite);
@@ -1678,6 +1680,7 @@ module RiscvCoreF (
       exMem_fpLoad <= 1'b0;
       exMem_fpStore <= 1'b0;
       exMem_fpFlags <= 5'h0;
+      exMem_fpAccrues <= 1'b0;
       exMem_fpRs2Data <= 32'h0;
       exMem_regWrite <= 1'b0;
       exMem_rd <= 5'h0;
@@ -1698,13 +1701,14 @@ module RiscvCoreF (
       memWb_fp <= 1'b0;
       memWb_fpWrite <= 1'b0;
       memWb_fpFlags <= 5'h0;
+      memWb_fpAccrues <= 1'b0;
       memWb_csrOp <= CsrOp_NONE;
       memWb_csrWe <= 1'b0;
       memWb_csrAddr <= 12'h0;
       memWb_csrWrData <= 32'h0;
       memWb_sysOp <= SysOp_NONE;
     end else begin
-      if(when_RiscvCore_l1194) begin
+      if(when_RiscvCore_l1198) begin
         if(trapCommit) begin
           pcReg <= trapEntry;
         end else begin
@@ -1717,7 +1721,7 @@ module RiscvCoreF (
               if(ctrlFlush) begin
                 pcReg <= ctrlTarget;
               end else begin
-                if(when_RiscvCore_l1203) begin
+                if(when_RiscvCore_l1207) begin
                   pcReg <= pcReg;
                 end else begin
                   pcReg <= (pcReg + _zz_pcReg);
@@ -1727,8 +1731,8 @@ module RiscvCoreF (
           end
         end
       end
-      if(when_RiscvCore_l1211) begin
-        if(!when_RiscvCore_l1212) begin
+      if(when_RiscvCore_l1215) begin
+        if(!when_RiscvCore_l1216) begin
           if(flushYounger) begin
             ifId_valid <= 1'b0;
           end else begin
@@ -1740,8 +1744,8 @@ module RiscvCoreF (
           end
         end
       end
-      if(when_RiscvCore_l1226) begin
-        if(when_RiscvCore_l1227) begin
+      if(when_RiscvCore_l1230) begin
+        if(when_RiscvCore_l1231) begin
           idEx_valid <= 1'b0;
         end else begin
           idEx_valid <= ifId_valid;
@@ -1788,7 +1792,7 @@ module RiscvCoreF (
         idEx_sysOp <= decoder_1_io_output_sysOp;
         idEx_pageFault <= ifId_pageFault;
       end
-      if(when_RiscvCore_l1276) begin
+      if(when_RiscvCore_l1280) begin
         if(bubbleEx) begin
           exMem_valid <= 1'b0;
         end else begin
@@ -1808,6 +1812,7 @@ module RiscvCoreF (
         exMem_fpLoad <= idEx_fpLoad;
         exMem_fpStore <= idEx_fpStore;
         exMem_fpFlags <= fpuFlags;
+        exMem_fpAccrues <= isFpCompute;
         exMem_fpRs2Data <= fpFwdRs2;
         exMem_regWrite <= idEx_regWrite;
         exMem_rd <= idEx_rd;
@@ -1820,7 +1825,7 @@ module RiscvCoreF (
         exMem_sysOp <= idEx_sysOp;
         exMem_csrWrData <= csrWrDataEx;
       end
-      if(when_RiscvCore_l1389) begin
+      if(when_RiscvCore_l1394) begin
         memWb_valid <= exMem_valid;
         memWb_regWrite <= exMem_regWrite;
         memWb_rd <= exMem_rd;
@@ -1828,6 +1833,7 @@ module RiscvCoreF (
         memWb_fp <= exMem_fp;
         memWb_fpWrite <= exMem_fpWrite;
         memWb_fpFlags <= exMem_fpFlags;
+        memWb_fpAccrues <= exMem_fpAccrues;
         if(exMem_fpLoad) begin
           memWb_wbData <= fpLoadData;
         end else begin
@@ -21610,48 +21616,51 @@ module FpUnit (
   wire       [9:0]    _zz__zz_when_FpUnit_l218_1_3;
   wire       [7:0]    _zz__zz_when_FpUnit_l218_1_4;
   wire       [23:0]   _zz__zz_when_FpUnit_l88_1;
-  wire       [9:0]    _zz__zz_when_FpUnit_l367_1;
-  wire       [9:0]    _zz__zz_when_FpUnit_l367_1_1;
-  wire       [9:0]    _zz__zz_when_FpUnit_l367_1_2;
-  wire       [7:0]    _zz__zz_when_FpUnit_l367_1_3;
+  wire       [9:0]    _zz__zz_when_FpUnit_l371_1;
+  wire       [9:0]    _zz__zz_when_FpUnit_l371_1_1;
+  wire       [9:0]    _zz__zz_when_FpUnit_l371_1_2;
+  wire       [7:0]    _zz__zz_when_FpUnit_l371_1_3;
   wire       [23:0]   _zz__zz_when_FpUnit_l88_2;
-  wire       [31:0]   _zz_res_86;
+  wire       [31:0]   _zz_res_89;
   wire       [30:0]   _zz__zz_when_FpUnit_l88_5;
   wire       [27:0]   _zz__zz_when_FpUnit_l88_5_1;
   wire       [23:0]   _zz__zz_when_FpUnit_l88_5_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_6;
+  wire       [27:0]   _zz__zz_when_FpUnit_l88_6_1;
+  wire       [23:0]   _zz__zz_when_FpUnit_l88_6_2;
   wire       [9:0]    _zz__zz_when_FpUnit_l218_4;
   wire       [9:0]    _zz__zz_when_FpUnit_l218_4_1;
-  wire       [27:0]   _zz__zz_when_FpUnit_l88_6;
-  wire       [27:0]   _zz__zz_when_FpUnit_l88_6_1;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_6_2;
-  wire       [27:0]   _zz__zz_when_FpUnit_l88_6_3;
-  wire       [23:0]   _zz__zz_when_FpUnit_l88_6_4;
-  wire       [27:0]   _zz__zz_when_FpUnit_l88_10;
-  wire       [27:0]   _zz__zz_when_FpUnit_l88_10_1;
-  wire       [27:0]   _zz__zz_when_FpUnit_l88_10_2;
-  wire       [11:0]   _zz__zz_flagUF_2;
-  wire       [11:0]   _zz__zz_flagUF_2_1;
-  wire       [11:0]   _zz__zz_flagUF_2_2;
-  wire       [11:0]   _zz__zz_flagUF_2_3;
-  wire       [26:0]   _zz__zz_flagUF;
+  wire       [27:0]   _zz__zz_when_FpUnit_l88_7;
+  wire       [27:0]   _zz__zz_flagUF;
   wire       [27:0]   _zz__zz_flagUF_1;
-  wire       [27:0]   _zz__zz_flagUF_1_1;
+  wire       [58:0]   _zz__zz_flagUF_2;
+  wire       [4:0]    _zz__zz_flagUF_3;
+  wire       [27:0]   _zz__zz_when_FpUnit_l88_11;
+  wire       [27:0]   _zz__zz_when_FpUnit_l88_11_1;
+  wire       [27:0]   _zz__zz_when_FpUnit_l88_11_2;
+  wire       [11:0]   _zz__zz_flagUF_3_1;
+  wire       [11:0]   _zz__zz_flagUF_3_2;
+  wire       [11:0]   _zz__zz_flagUF_3_3;
+  wire       [11:0]   _zz__zz_flagUF_3_4;
+  wire       [26:0]   _zz__zz_flagUF_1_1;
   wire       [27:0]   _zz__zz_flagUF_1_2;
-  wire       [58:0]   _zz__zz_flagUF_1_3;
-  wire       [26:0]   _zz__zz_flagUF_3;
-  wire       [58:0]   _zz__zz_flagUF_4;
-  wire       [4:0]    _zz__zz_flagUF_5;
-  wire       [28:0]   _zz__zz_flagUF_4_1;
-  wire       [11:0]   _zz__zz_flagUF_7;
+  wire       [27:0]   _zz__zz_flagUF_2_1;
+  wire       [27:0]   _zz__zz_flagUF_2_2;
+  wire       [58:0]   _zz__zz_flagUF_2_3;
+  wire       [26:0]   _zz__zz_flagUF_1_3;
+  wire       [58:0]   _zz__zz_flagUF_1_4;
+  wire       [4:0]    _zz__zz_flagUF_1_5;
+  wire       [28:0]   _zz__zz_flagUF_5;
+  wire       [11:0]   _zz__zz_flagUF_8;
   wire       [11:0]   _zz__zz_when_FpUnit_l147;
-  wire       [26:0]   _zz__zz_flagUF_8;
-  wire       [26:0]   _zz__zz_flagUF_8_1;
-  wire       [28:0]   _zz__zz_flagUF_8_2;
-  wire       [4:0]    _zz__zz_flagUF_8_3;
-  wire       [28:0]   _zz__zz_flagUF_9;
-  wire       [28:0]   _zz__zz_flagUF_9_1;
-  wire       [59:0]   _zz__zz_flagUF_9_2;
+  wire       [26:0]   _zz__zz_flagUF_9;
+  wire       [26:0]   _zz__zz_flagUF_9_1;
+  wire       [28:0]   _zz__zz_flagUF_9_2;
   wire       [4:0]    _zz__zz_flagUF_9_3;
+  wire       [28:0]   _zz__zz_flagUF_10;
+  wire       [28:0]   _zz__zz_flagUF_10_1;
+  wire       [59:0]   _zz__zz_flagUF_10_2;
+  wire       [4:0]    _zz__zz_flagUF_10_3;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_1;
   wire       [23:0]   _zz__zz_when_FpUnit_l190_1_1;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_1_2;
@@ -21666,42 +21675,45 @@ module FpUnit (
   wire       [11:0]   _zz__zz_when_FpUnit_l186_2_1;
   wire       [7:0]    _zz__zz_res_4;
   wire       [11:0]   _zz__zz_res_4_1;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_13;
-  wire       [27:0]   _zz__zz_when_FpUnit_l88_13_1;
-  wire       [23:0]   _zz__zz_when_FpUnit_l88_13_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_14;
+  wire       [27:0]   _zz__zz_when_FpUnit_l88_14_1;
+  wire       [23:0]   _zz__zz_when_FpUnit_l88_14_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_15;
+  wire       [27:0]   _zz__zz_when_FpUnit_l88_15_1;
+  wire       [23:0]   _zz__zz_when_FpUnit_l88_15_2;
   wire       [9:0]    _zz__zz_when_FpUnit_l218_7;
   wire       [9:0]    _zz__zz_when_FpUnit_l218_7_1;
-  wire       [27:0]   _zz__zz_when_FpUnit_l88_14;
-  wire       [27:0]   _zz__zz_when_FpUnit_l88_14_1;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_14_2;
-  wire       [27:0]   _zz__zz_when_FpUnit_l88_14_3;
-  wire       [23:0]   _zz__zz_when_FpUnit_l88_14_4;
-  wire       [27:0]   _zz__zz_when_FpUnit_l88_18;
-  wire       [27:0]   _zz__zz_when_FpUnit_l88_18_1;
-  wire       [27:0]   _zz__zz_when_FpUnit_l88_18_2;
-  wire       [11:0]   _zz__zz_flagUF_16;
-  wire       [11:0]   _zz__zz_flagUF_16_1;
-  wire       [11:0]   _zz__zz_flagUF_16_2;
-  wire       [11:0]   _zz__zz_flagUF_16_3;
-  wire       [26:0]   _zz__zz_flagUF_14;
-  wire       [27:0]   _zz__zz_flagUF_14_1;
+  wire       [27:0]   _zz__zz_when_FpUnit_l88_16;
   wire       [27:0]   _zz__zz_flagUF_15;
   wire       [27:0]   _zz__zz_flagUF_15_1;
   wire       [58:0]   _zz__zz_flagUF_15_2;
-  wire       [26:0]   _zz__zz_flagUF_14_2;
-  wire       [58:0]   _zz__zz_flagUF_14_3;
-  wire       [4:0]    _zz__zz_flagUF_14_4;
-  wire       [28:0]   _zz__zz_flagUF_18;
-  wire       [11:0]   _zz__zz_flagUF_21;
+  wire       [4:0]    _zz__zz_flagUF_15_3;
+  wire       [27:0]   _zz__zz_when_FpUnit_l88_20;
+  wire       [27:0]   _zz__zz_when_FpUnit_l88_20_1;
+  wire       [27:0]   _zz__zz_when_FpUnit_l88_20_2;
+  wire       [11:0]   _zz__zz_flagUF_18;
+  wire       [11:0]   _zz__zz_flagUF_18_1;
+  wire       [11:0]   _zz__zz_flagUF_18_2;
+  wire       [11:0]   _zz__zz_flagUF_18_3;
+  wire       [26:0]   _zz__zz_flagUF_16;
+  wire       [27:0]   _zz__zz_flagUF_16_1;
+  wire       [27:0]   _zz__zz_flagUF_17;
+  wire       [27:0]   _zz__zz_flagUF_17_1;
+  wire       [58:0]   _zz__zz_flagUF_17_2;
+  wire       [26:0]   _zz__zz_flagUF_16_2;
+  wire       [58:0]   _zz__zz_flagUF_16_3;
+  wire       [4:0]    _zz__zz_flagUF_16_4;
+  wire       [28:0]   _zz__zz_flagUF_20;
+  wire       [11:0]   _zz__zz_flagUF_23;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_1;
-  wire       [26:0]   _zz__zz_flagUF_22;
-  wire       [26:0]   _zz__zz_flagUF_22_1;
-  wire       [28:0]   _zz__zz_flagUF_22_2;
-  wire       [4:0]    _zz__zz_flagUF_22_3;
-  wire       [28:0]   _zz__zz_flagUF_23;
-  wire       [28:0]   _zz__zz_flagUF_23_1;
-  wire       [59:0]   _zz__zz_flagUF_23_2;
-  wire       [4:0]    _zz__zz_flagUF_23_3;
+  wire       [26:0]   _zz__zz_flagUF_24;
+  wire       [26:0]   _zz__zz_flagUF_24_1;
+  wire       [28:0]   _zz__zz_flagUF_24_2;
+  wire       [4:0]    _zz__zz_flagUF_24_3;
+  wire       [28:0]   _zz__zz_flagUF_25;
+  wire       [28:0]   _zz__zz_flagUF_25_1;
+  wire       [59:0]   _zz__zz_flagUF_25_2;
+  wire       [4:0]    _zz__zz_flagUF_25_3;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_4;
   wire       [23:0]   _zz__zz_when_FpUnit_l190_4_1;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_4_2;
@@ -21716,30 +21728,30 @@ module FpUnit (
   wire       [11:0]   _zz__zz_when_FpUnit_l186_5_1;
   wire       [7:0]    _zz__zz_res_9;
   wire       [11:0]   _zz__zz_res_9_1;
-  wire       [11:0]   _zz__zz_flagUF_30;
-  wire       [11:0]   _zz__zz_flagUF_30_1;
-  wire       [11:0]   _zz__zz_flagUF_30_2;
-  wire       [11:0]   _zz__zz_flagUF_30_3;
-  wire       [9:0]    _zz__zz_flagUF_30_4;
-  wire       [26:0]   _zz__zz_flagUF_28;
-  wire       [47:0]   _zz__zz_flagUF_28_1;
-  wire       [47:0]   _zz__zz_flagUF_29;
-  wire       [47:0]   _zz__zz_flagUF_29_1;
-  wire       [110:0]  _zz__zz_flagUF_29_2;
-  wire       [26:0]   _zz__zz_flagUF_28_2;
-  wire       [110:0]  _zz__zz_flagUF_28_3;
-  wire       [5:0]    _zz__zz_flagUF_28_4;
-  wire       [28:0]   _zz__zz_flagUF_32;
-  wire       [11:0]   _zz__zz_flagUF_35;
+  wire       [11:0]   _zz__zz_flagUF_32;
+  wire       [11:0]   _zz__zz_flagUF_32_1;
+  wire       [11:0]   _zz__zz_flagUF_32_2;
+  wire       [11:0]   _zz__zz_flagUF_32_3;
+  wire       [9:0]    _zz__zz_flagUF_32_4;
+  wire       [26:0]   _zz__zz_flagUF_30;
+  wire       [47:0]   _zz__zz_flagUF_30_1;
+  wire       [47:0]   _zz__zz_flagUF_31;
+  wire       [47:0]   _zz__zz_flagUF_31_1;
+  wire       [110:0]  _zz__zz_flagUF_31_2;
+  wire       [26:0]   _zz__zz_flagUF_30_2;
+  wire       [110:0]  _zz__zz_flagUF_30_3;
+  wire       [5:0]    _zz__zz_flagUF_30_4;
+  wire       [28:0]   _zz__zz_flagUF_34;
+  wire       [11:0]   _zz__zz_flagUF_37;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_2;
-  wire       [26:0]   _zz__zz_flagUF_36;
-  wire       [26:0]   _zz__zz_flagUF_36_1;
-  wire       [28:0]   _zz__zz_flagUF_36_2;
-  wire       [4:0]    _zz__zz_flagUF_36_3;
-  wire       [28:0]   _zz__zz_flagUF_37;
-  wire       [28:0]   _zz__zz_flagUF_37_1;
-  wire       [59:0]   _zz__zz_flagUF_37_2;
-  wire       [4:0]    _zz__zz_flagUF_37_3;
+  wire       [26:0]   _zz__zz_flagUF_38;
+  wire       [26:0]   _zz__zz_flagUF_38_1;
+  wire       [28:0]   _zz__zz_flagUF_38_2;
+  wire       [4:0]    _zz__zz_flagUF_38_3;
+  wire       [28:0]   _zz__zz_flagUF_39;
+  wire       [28:0]   _zz__zz_flagUF_39_1;
+  wire       [59:0]   _zz__zz_flagUF_39_2;
+  wire       [4:0]    _zz__zz_flagUF_39_3;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_7;
   wire       [23:0]   _zz__zz_when_FpUnit_l190_7_1;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_7_2;
@@ -21754,38 +21766,38 @@ module FpUnit (
   wire       [11:0]   _zz__zz_when_FpUnit_l186_8_1;
   wire       [7:0]    _zz__zz_res_14;
   wire       [11:0]   _zz__zz_res_14_1;
-  wire       [52:0]   _zz__zz_when_FpUnit_l88_20;
-  wire       [79:0]   _zz__zz_when_FpUnit_l88_21;
-  wire       [52:0]   _zz__zz_when_FpUnit_l88_21_1;
-  wire       [11:0]   _zz__zz_flagUF_44;
-  wire       [11:0]   _zz__zz_flagUF_44_1;
-  wire       [11:0]   _zz__zz_flagUF_44_2;
-  wire       [11:0]   _zz__zz_flagUF_44_3;
-  wire       [9:0]    _zz__zz_flagUF_44_4;
-  wire       [26:0]   _zz__zz_flagUF_42;
-  wire       [28:0]   _zz__zz_flagUF_42_1;
-  wire       [28:0]   _zz__zz_flagUF_43;
-  wire       [28:0]   _zz__zz_flagUF_43_1;
-  wire       [59:0]   _zz__zz_flagUF_43_2;
-  wire       [26:0]   _zz__zz_flagUF_42_2;
-  wire       [59:0]   _zz__zz_flagUF_42_3;
-  wire       [4:0]    _zz__zz_flagUF_42_4;
-  wire       [28:0]   _zz__zz_flagUF_46;
-  wire       [105:0]  _zz__zz_flagUF_48;
-  wire       [105:0]  _zz__zz_flagUF_48_1;
-  wire       [105:0]  _zz__zz_flagUF_48_2;
-  wire       [52:0]   _zz__zz_flagUF_48_3;
-  wire       [52:0]   _zz__zz_flagUF_48_4;
-  wire       [11:0]   _zz__zz_flagUF_49;
+  wire       [52:0]   _zz__zz_when_FpUnit_l88_22;
+  wire       [79:0]   _zz__zz_when_FpUnit_l88_23;
+  wire       [52:0]   _zz__zz_when_FpUnit_l88_23_1;
+  wire       [11:0]   _zz__zz_flagUF_46;
+  wire       [11:0]   _zz__zz_flagUF_46_1;
+  wire       [11:0]   _zz__zz_flagUF_46_2;
+  wire       [11:0]   _zz__zz_flagUF_46_3;
+  wire       [9:0]    _zz__zz_flagUF_46_4;
+  wire       [26:0]   _zz__zz_flagUF_44;
+  wire       [28:0]   _zz__zz_flagUF_44_1;
+  wire       [28:0]   _zz__zz_flagUF_45;
+  wire       [28:0]   _zz__zz_flagUF_45_1;
+  wire       [59:0]   _zz__zz_flagUF_45_2;
+  wire       [26:0]   _zz__zz_flagUF_44_2;
+  wire       [59:0]   _zz__zz_flagUF_44_3;
+  wire       [4:0]    _zz__zz_flagUF_44_4;
+  wire       [28:0]   _zz__zz_flagUF_48;
+  wire       [105:0]  _zz__zz_flagUF_50;
+  wire       [105:0]  _zz__zz_flagUF_50_1;
+  wire       [105:0]  _zz__zz_flagUF_50_2;
+  wire       [52:0]   _zz__zz_flagUF_50_3;
+  wire       [52:0]   _zz__zz_flagUF_50_4;
+  wire       [11:0]   _zz__zz_flagUF_51;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_3;
-  wire       [26:0]   _zz__zz_flagUF_50;
-  wire       [26:0]   _zz__zz_flagUF_50_1;
-  wire       [28:0]   _zz__zz_flagUF_50_2;
-  wire       [4:0]    _zz__zz_flagUF_50_3;
-  wire       [28:0]   _zz__zz_flagUF_51;
-  wire       [28:0]   _zz__zz_flagUF_51_1;
-  wire       [59:0]   _zz__zz_flagUF_51_2;
-  wire       [4:0]    _zz__zz_flagUF_51_3;
+  wire       [26:0]   _zz__zz_flagUF_52;
+  wire       [26:0]   _zz__zz_flagUF_52_1;
+  wire       [28:0]   _zz__zz_flagUF_52_2;
+  wire       [4:0]    _zz__zz_flagUF_52_3;
+  wire       [28:0]   _zz__zz_flagUF_53;
+  wire       [28:0]   _zz__zz_flagUF_53_1;
+  wire       [59:0]   _zz__zz_flagUF_53_2;
+  wire       [4:0]    _zz__zz_flagUF_53_3;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_10;
   wire       [23:0]   _zz__zz_when_FpUnit_l190_10_1;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_10_2;
@@ -21800,347 +21812,347 @@ module FpUnit (
   wire       [11:0]   _zz__zz_when_FpUnit_l186_11_1;
   wire       [7:0]    _zz__zz_res_19;
   wire       [11:0]   _zz__zz_res_19_1;
-  wire       [84:0]   _zz__zz_when_FpUnit_l88_22;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_22_1;
-  wire       [24:0]   _zz__zz_when_FpUnit_l88_22_2;
-  wire       [24:0]   _zz__zz_when_FpUnit_l88_22_3;
-  wire       [24:0]   _zz__zz_when_FpUnit_l88_22_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_24;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_24_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_24_2;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_24_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_25;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_25_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_27;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_27_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_27_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_27_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_28;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_28_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_28_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_28_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_28_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_29;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_29_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_31;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_31_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_31_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_31_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_32;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_32_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_32_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_32_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_32_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_33;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_33_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_35;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_35_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_35_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_35_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_36;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_36_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_36_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_36_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_36_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_37;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_37_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_39;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_39_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_39_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_39_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_40;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_40_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_40_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_40_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_40_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_41;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_41_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_43;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_43_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_43_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_43_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_44;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_44_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_44_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_44_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_44_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_45;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_45_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_47;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_47_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_47_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_47_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_48;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_48_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_48_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_48_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_48_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_49;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_49_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_51;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_51_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_51_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_51_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_52;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_52_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_52_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_52_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_52_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_53;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_53_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_55;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_55_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_55_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_55_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_56;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_56_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_56_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_56_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_56_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_57;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_57_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_59;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_59_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_59_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_59_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_60;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_60_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_60_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_60_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_60_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_61;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_61_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_63;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_63_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_63_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_63_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_64;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_64_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_64_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_64_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_64_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_65;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_65_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_67;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_67_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_67_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_67_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_68;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_68_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_68_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_68_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_68_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_69;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_69_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_71;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_71_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_71_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_71_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_72;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_72_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_72_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_72_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_72_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_73;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_73_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_75;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_75_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_75_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_75_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_76;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_76_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_76_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_76_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_76_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_77;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_77_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_79;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_79_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_79_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_79_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_80;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_80_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_80_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_80_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_80_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_81;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_81_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_83;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_83_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_83_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_83_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_84;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_84_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_84_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_84_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_84_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_85;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_85_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_87;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_87_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_87_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_87_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_88;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_88_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_88_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_88_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_88_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_89;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_89_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_91;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_91_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_91_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_91_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_92;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_92_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_92_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_92_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_92_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_93;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_93_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_95;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_95_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_95_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_95_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_96;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_96_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_96_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_96_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_96_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_97;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_97_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_99;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_99_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_99_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_99_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_100;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_100_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_100_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_100_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_100_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_101;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_101_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_103;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_103_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_103_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_103_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_104;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_104_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_104_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_104_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_104_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_105;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_105_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_107;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_107_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_107_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_107_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_108;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_108_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_108_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_108_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_108_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_109;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_109_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_111;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_111_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_111_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_111_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_112;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_112_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_112_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_112_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_112_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_113;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_113_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_115;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_115_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_115_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_115_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_116;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_116_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_116_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_116_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_116_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_117;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_117_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_119;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_119_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_119_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_119_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_120;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_120_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_120_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_120_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_120_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_121;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_121_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_123;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_123_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_123_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_123_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_124;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_124_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_124_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_124_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_124_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_125;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_125_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_127;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_127_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_127_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_127_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_128;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_128_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_128_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_128_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_128_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_129;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_129_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_131;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_131_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_131_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_131_3;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_132;
-  wire       [59:0]   _zz__zz_when_FpUnit_l88_132_1;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_132_2;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_132_3;
-  wire       [1:0]    _zz__zz_when_FpUnit_l88_132_4;
-  wire       [57:0]   _zz__zz_when_FpUnit_l88_133;
-  wire       [31:0]   _zz__zz_when_FpUnit_l88_133_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_135;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_135_1;
-  wire       [29:0]   _zz__zz_when_FpUnit_l88_135_2;
-  wire       [30:0]   _zz__zz_when_FpUnit_l88_135_3;
-  wire       [11:0]   _zz__zz_flagUF_59;
-  wire       [11:0]   _zz__zz_flagUF_59_1;
-  wire       [11:0]   _zz__zz_flagUF_59_2;
-  wire       [11:0]   _zz__zz_flagUF_59_3;
-  wire       [10:0]   _zz__zz_flagUF_59_4;
-  wire       [11:0]   _zz__zz_flagUF_59_5;
-  wire       [11:0]   _zz__zz_flagUF_59_6;
-  wire       [11:0]   _zz__zz_flagUF_59_7;
-  wire       [11:0]   _zz__zz_flagUF_59_8;
-  wire       [26:0]   _zz__zz_flagUF_57;
-  wire       [29:0]   _zz__zz_flagUF_57_1;
-  wire       [29:0]   _zz__zz_flagUF_58;
-  wire       [29:0]   _zz__zz_flagUF_58_1;
-  wire       [60:0]   _zz__zz_flagUF_58_2;
-  wire       [26:0]   _zz__zz_flagUF_57_2;
-  wire       [60:0]   _zz__zz_flagUF_57_3;
-  wire       [4:0]    _zz__zz_flagUF_57_4;
-  wire       [28:0]   _zz__zz_flagUF_61;
-  wire       [57:0]   _zz__zz_flagUF_63;
-  wire       [11:0]   _zz__zz_flagUF_64;
+  wire       [84:0]   _zz__zz_when_FpUnit_l88_24;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_24_1;
+  wire       [24:0]   _zz__zz_when_FpUnit_l88_24_2;
+  wire       [24:0]   _zz__zz_when_FpUnit_l88_24_3;
+  wire       [24:0]   _zz__zz_when_FpUnit_l88_24_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_26;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_26_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_26_2;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_26_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_27;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_27_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_29;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_29_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_29_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_29_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_30;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_30_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_30_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_30_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_30_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_31;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_31_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_33;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_33_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_33_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_33_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_34;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_34_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_34_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_34_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_34_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_35;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_35_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_37;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_37_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_37_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_37_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_38;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_38_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_38_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_38_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_38_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_39;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_39_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_41;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_41_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_41_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_41_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_42;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_42_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_42_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_42_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_42_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_43;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_43_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_45;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_45_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_45_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_45_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_46;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_46_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_46_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_46_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_46_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_47;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_47_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_49;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_49_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_49_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_49_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_50;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_50_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_50_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_50_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_50_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_51;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_51_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_53;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_53_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_53_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_53_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_54;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_54_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_54_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_54_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_54_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_55;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_55_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_57;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_57_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_57_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_57_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_58;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_58_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_58_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_58_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_58_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_59;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_59_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_61;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_61_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_61_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_61_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_62;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_62_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_62_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_62_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_62_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_63;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_63_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_65;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_65_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_65_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_65_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_66;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_66_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_66_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_66_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_66_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_67;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_67_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_69;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_69_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_69_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_69_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_70;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_70_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_70_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_70_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_70_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_71;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_71_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_73;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_73_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_73_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_73_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_74;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_74_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_74_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_74_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_74_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_75;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_75_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_77;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_77_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_77_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_77_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_78;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_78_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_78_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_78_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_78_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_79;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_79_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_81;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_81_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_81_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_81_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_82;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_82_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_82_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_82_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_82_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_83;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_83_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_85;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_85_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_85_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_85_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_86;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_86_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_86_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_86_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_86_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_87;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_87_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_89;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_89_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_89_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_89_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_90;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_90_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_90_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_90_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_90_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_91;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_91_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_93;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_93_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_93_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_93_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_94;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_94_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_94_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_94_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_94_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_95;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_95_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_97;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_97_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_97_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_97_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_98;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_98_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_98_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_98_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_98_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_99;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_99_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_101;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_101_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_101_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_101_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_102;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_102_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_102_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_102_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_102_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_103;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_103_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_105;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_105_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_105_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_105_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_106;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_106_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_106_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_106_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_106_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_107;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_107_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_109;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_109_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_109_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_109_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_110;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_110_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_110_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_110_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_110_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_111;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_111_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_113;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_113_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_113_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_113_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_114;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_114_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_114_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_114_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_114_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_115;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_115_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_117;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_117_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_117_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_117_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_118;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_118_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_118_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_118_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_118_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_119;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_119_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_121;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_121_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_121_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_121_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_122;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_122_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_122_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_122_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_122_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_123;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_123_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_125;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_125_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_125_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_125_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_126;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_126_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_126_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_126_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_126_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_127;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_127_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_129;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_129_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_129_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_129_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_130;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_130_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_130_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_130_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_130_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_131;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_131_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_133;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_133_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_133_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_133_3;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_134;
+  wire       [59:0]   _zz__zz_when_FpUnit_l88_134_1;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_134_2;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_134_3;
+  wire       [1:0]    _zz__zz_when_FpUnit_l88_134_4;
+  wire       [57:0]   _zz__zz_when_FpUnit_l88_135;
+  wire       [31:0]   _zz__zz_when_FpUnit_l88_135_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_137;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_137_1;
+  wire       [29:0]   _zz__zz_when_FpUnit_l88_137_2;
+  wire       [30:0]   _zz__zz_when_FpUnit_l88_137_3;
+  wire       [11:0]   _zz__zz_flagUF_61;
+  wire       [11:0]   _zz__zz_flagUF_61_1;
+  wire       [11:0]   _zz__zz_flagUF_61_2;
+  wire       [11:0]   _zz__zz_flagUF_61_3;
+  wire       [10:0]   _zz__zz_flagUF_61_4;
+  wire       [11:0]   _zz__zz_flagUF_61_5;
+  wire       [11:0]   _zz__zz_flagUF_61_6;
+  wire       [11:0]   _zz__zz_flagUF_61_7;
+  wire       [11:0]   _zz__zz_flagUF_61_8;
+  wire       [26:0]   _zz__zz_flagUF_59;
+  wire       [29:0]   _zz__zz_flagUF_59_1;
+  wire       [29:0]   _zz__zz_flagUF_60;
+  wire       [29:0]   _zz__zz_flagUF_60_1;
+  wire       [60:0]   _zz__zz_flagUF_60_2;
+  wire       [26:0]   _zz__zz_flagUF_59_2;
+  wire       [60:0]   _zz__zz_flagUF_59_3;
+  wire       [4:0]    _zz__zz_flagUF_59_4;
+  wire       [28:0]   _zz__zz_flagUF_63;
+  wire       [57:0]   _zz__zz_flagUF_65;
+  wire       [11:0]   _zz__zz_flagUF_66;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_4;
-  wire       [26:0]   _zz__zz_flagUF_65;
-  wire       [26:0]   _zz__zz_flagUF_65_1;
-  wire       [28:0]   _zz__zz_flagUF_65_2;
-  wire       [4:0]    _zz__zz_flagUF_65_3;
-  wire       [28:0]   _zz__zz_flagUF_66;
-  wire       [28:0]   _zz__zz_flagUF_66_1;
-  wire       [59:0]   _zz__zz_flagUF_66_2;
-  wire       [4:0]    _zz__zz_flagUF_66_3;
+  wire       [26:0]   _zz__zz_flagUF_67;
+  wire       [26:0]   _zz__zz_flagUF_67_1;
+  wire       [28:0]   _zz__zz_flagUF_67_2;
+  wire       [4:0]    _zz__zz_flagUF_67_3;
+  wire       [28:0]   _zz__zz_flagUF_68;
+  wire       [28:0]   _zz__zz_flagUF_68_1;
+  wire       [59:0]   _zz__zz_flagUF_68_2;
+  wire       [4:0]    _zz__zz_flagUF_68_3;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_13;
   wire       [23:0]   _zz__zz_when_FpUnit_l190_13_1;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_13_2;
@@ -22155,58 +22167,58 @@ module FpUnit (
   wire       [11:0]   _zz__zz_when_FpUnit_l186_14_1;
   wire       [7:0]    _zz__zz_res_24;
   wire       [11:0]   _zz__zz_res_24_1;
-  wire       [31:0]   _zz_res_87;
-  wire       [11:0]   _zz__zz_when_FpUnit_l367_2;
-  wire       [9:0]    _zz__zz_when_FpUnit_l367_2_1;
-  wire       [11:0]   _zz__zz_when_FpUnit_l367_3;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_137;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_137_1;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_137_2;
-  wire       [53:0]   _zz__zz_flagUF_71;
-  wire       [53:0]   _zz__zz_flagUF_71_1;
-  wire       [53:0]   _zz__zz_flagUF_71_2;
-  wire       [116:0]  _zz__zz_flagUF_71_3;
-  wire       [5:0]    _zz__zz_flagUF_71_4;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_138;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_138_1;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_138_2;
-  wire       [53:0]   _zz__zz_flagUF_72;
-  wire       [53:0]   _zz__zz_flagUF_72_1;
-  wire       [53:0]   _zz__zz_flagUF_72_2;
-  wire       [116:0]  _zz__zz_flagUF_72_3;
-  wire       [5:0]    _zz__zz_flagUF_72_4;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_139;
+  wire       [31:0]   _zz_res_90;
+  wire       [11:0]   _zz__zz_when_FpUnit_l371_2;
+  wire       [9:0]    _zz__zz_when_FpUnit_l371_2_1;
+  wire       [11:0]   _zz__zz_when_FpUnit_l371_3;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_139;
   wire       [53:0]   _zz__zz_when_FpUnit_l88_139_1;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_140;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_140_1;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_141;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_141_1;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_141_2;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_141_3;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_141_4;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_141_5;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_143;
-  wire       [11:0]   _zz__zz_flagUF_75;
-  wire       [11:0]   _zz__zz_flagUF_75_1;
-  wire       [26:0]   _zz__zz_flagUF_73;
-  wire       [55:0]   _zz__zz_flagUF_73_1;
-  wire       [55:0]   _zz__zz_flagUF_74;
-  wire       [55:0]   _zz__zz_flagUF_74_1;
-  wire       [118:0]  _zz__zz_flagUF_74_2;
-  wire       [26:0]   _zz__zz_flagUF_73_2;
-  wire       [118:0]  _zz__zz_flagUF_73_3;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_139_2;
+  wire       [53:0]   _zz__zz_flagUF_73;
+  wire       [53:0]   _zz__zz_flagUF_73_1;
+  wire       [53:0]   _zz__zz_flagUF_73_2;
+  wire       [116:0]  _zz__zz_flagUF_73_3;
   wire       [5:0]    _zz__zz_flagUF_73_4;
-  wire       [28:0]   _zz__zz_flagUF_77;
-  wire       [11:0]   _zz__zz_flagUF_80;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_140;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_140_1;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_140_2;
+  wire       [53:0]   _zz__zz_flagUF_74;
+  wire       [53:0]   _zz__zz_flagUF_74_1;
+  wire       [53:0]   _zz__zz_flagUF_74_2;
+  wire       [116:0]  _zz__zz_flagUF_74_3;
+  wire       [5:0]    _zz__zz_flagUF_74_4;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_141;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_141_1;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_142;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_142_1;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_143;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_143_1;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_143_2;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_143_3;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_143_4;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_143_5;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_145;
+  wire       [11:0]   _zz__zz_flagUF_77;
+  wire       [11:0]   _zz__zz_flagUF_77_1;
+  wire       [26:0]   _zz__zz_flagUF_75;
+  wire       [55:0]   _zz__zz_flagUF_75_1;
+  wire       [55:0]   _zz__zz_flagUF_76;
+  wire       [55:0]   _zz__zz_flagUF_76_1;
+  wire       [118:0]  _zz__zz_flagUF_76_2;
+  wire       [26:0]   _zz__zz_flagUF_75_2;
+  wire       [118:0]  _zz__zz_flagUF_75_3;
+  wire       [5:0]    _zz__zz_flagUF_75_4;
+  wire       [28:0]   _zz__zz_flagUF_79;
+  wire       [11:0]   _zz__zz_flagUF_82;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_5;
-  wire       [26:0]   _zz__zz_flagUF_81;
-  wire       [26:0]   _zz__zz_flagUF_81_1;
-  wire       [28:0]   _zz__zz_flagUF_81_2;
-  wire       [4:0]    _zz__zz_flagUF_81_3;
-  wire       [28:0]   _zz__zz_flagUF_82;
-  wire       [28:0]   _zz__zz_flagUF_82_1;
-  wire       [59:0]   _zz__zz_flagUF_82_2;
-  wire       [4:0]    _zz__zz_flagUF_82_3;
+  wire       [26:0]   _zz__zz_flagUF_83;
+  wire       [26:0]   _zz__zz_flagUF_83_1;
+  wire       [28:0]   _zz__zz_flagUF_83_2;
+  wire       [4:0]    _zz__zz_flagUF_83_3;
+  wire       [28:0]   _zz__zz_flagUF_84;
+  wire       [28:0]   _zz__zz_flagUF_84_1;
+  wire       [59:0]   _zz__zz_flagUF_84_2;
+  wire       [4:0]    _zz__zz_flagUF_84_3;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_16;
   wire       [23:0]   _zz__zz_when_FpUnit_l190_16_1;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_16_2;
@@ -22219,59 +22231,59 @@ module FpUnit (
   wire       [23:0]   _zz__zz_when_FpUnit_l190_17_1;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_17;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_17_1;
-  wire       [7:0]    _zz__zz_res_39;
-  wire       [11:0]   _zz__zz_res_39_1;
-  wire       [11:0]   _zz__zz_when_FpUnit_l367_7;
-  wire       [9:0]    _zz__zz_when_FpUnit_l367_7_1;
-  wire       [11:0]   _zz__zz_when_FpUnit_l367_8;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_145;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_145_1;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_145_2;
-  wire       [53:0]   _zz__zz_flagUF_87;
-  wire       [53:0]   _zz__zz_flagUF_87_1;
-  wire       [53:0]   _zz__zz_flagUF_87_2;
-  wire       [116:0]  _zz__zz_flagUF_87_3;
-  wire       [5:0]    _zz__zz_flagUF_87_4;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_146;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_146_1;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_146_2;
-  wire       [53:0]   _zz__zz_flagUF_88;
-  wire       [53:0]   _zz__zz_flagUF_88_1;
-  wire       [53:0]   _zz__zz_flagUF_88_2;
-  wire       [116:0]  _zz__zz_flagUF_88_3;
-  wire       [5:0]    _zz__zz_flagUF_88_4;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_147;
+  wire       [7:0]    _zz__zz_res_42;
+  wire       [11:0]   _zz__zz_res_42_1;
+  wire       [11:0]   _zz__zz_when_FpUnit_l371_7;
+  wire       [9:0]    _zz__zz_when_FpUnit_l371_7_1;
+  wire       [11:0]   _zz__zz_when_FpUnit_l371_8;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_147;
   wire       [53:0]   _zz__zz_when_FpUnit_l88_147_1;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_148;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_148_1;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_149;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_149_1;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_149_2;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_149_3;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_149_4;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_149_5;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_151;
-  wire       [11:0]   _zz__zz_flagUF_91;
-  wire       [11:0]   _zz__zz_flagUF_91_1;
-  wire       [26:0]   _zz__zz_flagUF_89;
-  wire       [55:0]   _zz__zz_flagUF_89_1;
-  wire       [55:0]   _zz__zz_flagUF_90;
-  wire       [55:0]   _zz__zz_flagUF_90_1;
-  wire       [118:0]  _zz__zz_flagUF_90_2;
-  wire       [26:0]   _zz__zz_flagUF_89_2;
-  wire       [118:0]  _zz__zz_flagUF_89_3;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_147_2;
+  wire       [53:0]   _zz__zz_flagUF_89;
+  wire       [53:0]   _zz__zz_flagUF_89_1;
+  wire       [53:0]   _zz__zz_flagUF_89_2;
+  wire       [116:0]  _zz__zz_flagUF_89_3;
   wire       [5:0]    _zz__zz_flagUF_89_4;
-  wire       [28:0]   _zz__zz_flagUF_93;
-  wire       [11:0]   _zz__zz_flagUF_96;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_148;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_148_1;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_148_2;
+  wire       [53:0]   _zz__zz_flagUF_90;
+  wire       [53:0]   _zz__zz_flagUF_90_1;
+  wire       [53:0]   _zz__zz_flagUF_90_2;
+  wire       [116:0]  _zz__zz_flagUF_90_3;
+  wire       [5:0]    _zz__zz_flagUF_90_4;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_149;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_149_1;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_150;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_150_1;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_151;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_151_1;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_151_2;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_151_3;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_151_4;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_151_5;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_153;
+  wire       [11:0]   _zz__zz_flagUF_93;
+  wire       [11:0]   _zz__zz_flagUF_93_1;
+  wire       [26:0]   _zz__zz_flagUF_91;
+  wire       [55:0]   _zz__zz_flagUF_91_1;
+  wire       [55:0]   _zz__zz_flagUF_92;
+  wire       [55:0]   _zz__zz_flagUF_92_1;
+  wire       [118:0]  _zz__zz_flagUF_92_2;
+  wire       [26:0]   _zz__zz_flagUF_91_2;
+  wire       [118:0]  _zz__zz_flagUF_91_3;
+  wire       [5:0]    _zz__zz_flagUF_91_4;
+  wire       [28:0]   _zz__zz_flagUF_95;
+  wire       [11:0]   _zz__zz_flagUF_98;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_6;
-  wire       [26:0]   _zz__zz_flagUF_97;
-  wire       [26:0]   _zz__zz_flagUF_97_1;
-  wire       [28:0]   _zz__zz_flagUF_97_2;
-  wire       [4:0]    _zz__zz_flagUF_97_3;
-  wire       [28:0]   _zz__zz_flagUF_98;
-  wire       [28:0]   _zz__zz_flagUF_98_1;
-  wire       [59:0]   _zz__zz_flagUF_98_2;
-  wire       [4:0]    _zz__zz_flagUF_98_3;
+  wire       [26:0]   _zz__zz_flagUF_99;
+  wire       [26:0]   _zz__zz_flagUF_99_1;
+  wire       [28:0]   _zz__zz_flagUF_99_2;
+  wire       [4:0]    _zz__zz_flagUF_99_3;
+  wire       [28:0]   _zz__zz_flagUF_100;
+  wire       [28:0]   _zz__zz_flagUF_100_1;
+  wire       [59:0]   _zz__zz_flagUF_100_2;
+  wire       [4:0]    _zz__zz_flagUF_100_3;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_19;
   wire       [23:0]   _zz__zz_when_FpUnit_l190_19_1;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_19_2;
@@ -22284,59 +22296,59 @@ module FpUnit (
   wire       [23:0]   _zz__zz_when_FpUnit_l190_20_1;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_20;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_20_1;
-  wire       [7:0]    _zz__zz_res_43;
-  wire       [11:0]   _zz__zz_res_43_1;
-  wire       [11:0]   _zz__zz_when_FpUnit_l367_12;
-  wire       [9:0]    _zz__zz_when_FpUnit_l367_12_1;
-  wire       [11:0]   _zz__zz_when_FpUnit_l367_13;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_153;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_153_1;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_153_2;
-  wire       [53:0]   _zz__zz_flagUF_103;
-  wire       [53:0]   _zz__zz_flagUF_103_1;
-  wire       [53:0]   _zz__zz_flagUF_103_2;
-  wire       [116:0]  _zz__zz_flagUF_103_3;
-  wire       [5:0]    _zz__zz_flagUF_103_4;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_154;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_154_1;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_154_2;
-  wire       [53:0]   _zz__zz_flagUF_104;
-  wire       [53:0]   _zz__zz_flagUF_104_1;
-  wire       [53:0]   _zz__zz_flagUF_104_2;
-  wire       [116:0]  _zz__zz_flagUF_104_3;
-  wire       [5:0]    _zz__zz_flagUF_104_4;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_155;
+  wire       [7:0]    _zz__zz_res_46;
+  wire       [11:0]   _zz__zz_res_46_1;
+  wire       [11:0]   _zz__zz_when_FpUnit_l371_12;
+  wire       [9:0]    _zz__zz_when_FpUnit_l371_12_1;
+  wire       [11:0]   _zz__zz_when_FpUnit_l371_13;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_155;
   wire       [53:0]   _zz__zz_when_FpUnit_l88_155_1;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_156;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_156_1;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_157;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_157_1;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_157_2;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_157_3;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_157_4;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_157_5;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_159;
-  wire       [11:0]   _zz__zz_flagUF_107;
-  wire       [11:0]   _zz__zz_flagUF_107_1;
-  wire       [26:0]   _zz__zz_flagUF_105;
-  wire       [55:0]   _zz__zz_flagUF_105_1;
-  wire       [55:0]   _zz__zz_flagUF_106;
-  wire       [55:0]   _zz__zz_flagUF_106_1;
-  wire       [118:0]  _zz__zz_flagUF_106_2;
-  wire       [26:0]   _zz__zz_flagUF_105_2;
-  wire       [118:0]  _zz__zz_flagUF_105_3;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_155_2;
+  wire       [53:0]   _zz__zz_flagUF_105;
+  wire       [53:0]   _zz__zz_flagUF_105_1;
+  wire       [53:0]   _zz__zz_flagUF_105_2;
+  wire       [116:0]  _zz__zz_flagUF_105_3;
   wire       [5:0]    _zz__zz_flagUF_105_4;
-  wire       [28:0]   _zz__zz_flagUF_109;
-  wire       [11:0]   _zz__zz_flagUF_112;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_156;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_156_1;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_156_2;
+  wire       [53:0]   _zz__zz_flagUF_106;
+  wire       [53:0]   _zz__zz_flagUF_106_1;
+  wire       [53:0]   _zz__zz_flagUF_106_2;
+  wire       [116:0]  _zz__zz_flagUF_106_3;
+  wire       [5:0]    _zz__zz_flagUF_106_4;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_157;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_157_1;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_158;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_158_1;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_159;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_159_1;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_159_2;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_159_3;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_159_4;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_159_5;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_161;
+  wire       [11:0]   _zz__zz_flagUF_109;
+  wire       [11:0]   _zz__zz_flagUF_109_1;
+  wire       [26:0]   _zz__zz_flagUF_107;
+  wire       [55:0]   _zz__zz_flagUF_107_1;
+  wire       [55:0]   _zz__zz_flagUF_108;
+  wire       [55:0]   _zz__zz_flagUF_108_1;
+  wire       [118:0]  _zz__zz_flagUF_108_2;
+  wire       [26:0]   _zz__zz_flagUF_107_2;
+  wire       [118:0]  _zz__zz_flagUF_107_3;
+  wire       [5:0]    _zz__zz_flagUF_107_4;
+  wire       [28:0]   _zz__zz_flagUF_111;
+  wire       [11:0]   _zz__zz_flagUF_114;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_7;
-  wire       [26:0]   _zz__zz_flagUF_113;
-  wire       [26:0]   _zz__zz_flagUF_113_1;
-  wire       [28:0]   _zz__zz_flagUF_113_2;
-  wire       [4:0]    _zz__zz_flagUF_113_3;
-  wire       [28:0]   _zz__zz_flagUF_114;
-  wire       [28:0]   _zz__zz_flagUF_114_1;
-  wire       [59:0]   _zz__zz_flagUF_114_2;
-  wire       [4:0]    _zz__zz_flagUF_114_3;
+  wire       [26:0]   _zz__zz_flagUF_115;
+  wire       [26:0]   _zz__zz_flagUF_115_1;
+  wire       [28:0]   _zz__zz_flagUF_115_2;
+  wire       [4:0]    _zz__zz_flagUF_115_3;
+  wire       [28:0]   _zz__zz_flagUF_116;
+  wire       [28:0]   _zz__zz_flagUF_116_1;
+  wire       [59:0]   _zz__zz_flagUF_116_2;
+  wire       [4:0]    _zz__zz_flagUF_116_3;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_22;
   wire       [23:0]   _zz__zz_when_FpUnit_l190_22_1;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_22_2;
@@ -22349,59 +22361,59 @@ module FpUnit (
   wire       [23:0]   _zz__zz_when_FpUnit_l190_23_1;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_23;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_23_1;
-  wire       [7:0]    _zz__zz_res_47;
-  wire       [11:0]   _zz__zz_res_47_1;
-  wire       [11:0]   _zz__zz_when_FpUnit_l367_17;
-  wire       [9:0]    _zz__zz_when_FpUnit_l367_17_1;
-  wire       [11:0]   _zz__zz_when_FpUnit_l367_18;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_161;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_161_1;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_161_2;
-  wire       [53:0]   _zz__zz_flagUF_119;
-  wire       [53:0]   _zz__zz_flagUF_119_1;
-  wire       [53:0]   _zz__zz_flagUF_119_2;
-  wire       [116:0]  _zz__zz_flagUF_119_3;
-  wire       [5:0]    _zz__zz_flagUF_119_4;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_162;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_162_1;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_162_2;
-  wire       [53:0]   _zz__zz_flagUF_120;
-  wire       [53:0]   _zz__zz_flagUF_120_1;
-  wire       [53:0]   _zz__zz_flagUF_120_2;
-  wire       [116:0]  _zz__zz_flagUF_120_3;
-  wire       [5:0]    _zz__zz_flagUF_120_4;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_163;
+  wire       [7:0]    _zz__zz_res_50;
+  wire       [11:0]   _zz__zz_res_50_1;
+  wire       [11:0]   _zz__zz_when_FpUnit_l371_17;
+  wire       [9:0]    _zz__zz_when_FpUnit_l371_17_1;
+  wire       [11:0]   _zz__zz_when_FpUnit_l371_18;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_163;
   wire       [53:0]   _zz__zz_when_FpUnit_l88_163_1;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_164;
-  wire       [53:0]   _zz__zz_when_FpUnit_l88_164_1;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_165;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_165_1;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_165_2;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_165_3;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_165_4;
-  wire       [54:0]   _zz__zz_when_FpUnit_l88_165_5;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_167;
-  wire       [11:0]   _zz__zz_flagUF_123;
-  wire       [11:0]   _zz__zz_flagUF_123_1;
-  wire       [26:0]   _zz__zz_flagUF_121;
-  wire       [55:0]   _zz__zz_flagUF_121_1;
-  wire       [55:0]   _zz__zz_flagUF_122;
-  wire       [55:0]   _zz__zz_flagUF_122_1;
-  wire       [118:0]  _zz__zz_flagUF_122_2;
-  wire       [26:0]   _zz__zz_flagUF_121_2;
-  wire       [118:0]  _zz__zz_flagUF_121_3;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_163_2;
+  wire       [53:0]   _zz__zz_flagUF_121;
+  wire       [53:0]   _zz__zz_flagUF_121_1;
+  wire       [53:0]   _zz__zz_flagUF_121_2;
+  wire       [116:0]  _zz__zz_flagUF_121_3;
   wire       [5:0]    _zz__zz_flagUF_121_4;
-  wire       [28:0]   _zz__zz_flagUF_125;
-  wire       [11:0]   _zz__zz_flagUF_128;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_164;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_164_1;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_164_2;
+  wire       [53:0]   _zz__zz_flagUF_122;
+  wire       [53:0]   _zz__zz_flagUF_122_1;
+  wire       [53:0]   _zz__zz_flagUF_122_2;
+  wire       [116:0]  _zz__zz_flagUF_122_3;
+  wire       [5:0]    _zz__zz_flagUF_122_4;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_165;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_165_1;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_166;
+  wire       [53:0]   _zz__zz_when_FpUnit_l88_166_1;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_167;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_167_1;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_167_2;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_167_3;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_167_4;
+  wire       [54:0]   _zz__zz_when_FpUnit_l88_167_5;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_169;
+  wire       [11:0]   _zz__zz_flagUF_125;
+  wire       [11:0]   _zz__zz_flagUF_125_1;
+  wire       [26:0]   _zz__zz_flagUF_123;
+  wire       [55:0]   _zz__zz_flagUF_123_1;
+  wire       [55:0]   _zz__zz_flagUF_124;
+  wire       [55:0]   _zz__zz_flagUF_124_1;
+  wire       [118:0]  _zz__zz_flagUF_124_2;
+  wire       [26:0]   _zz__zz_flagUF_123_2;
+  wire       [118:0]  _zz__zz_flagUF_123_3;
+  wire       [5:0]    _zz__zz_flagUF_123_4;
+  wire       [28:0]   _zz__zz_flagUF_127;
+  wire       [11:0]   _zz__zz_flagUF_130;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_8;
-  wire       [26:0]   _zz__zz_flagUF_129;
-  wire       [26:0]   _zz__zz_flagUF_129_1;
-  wire       [28:0]   _zz__zz_flagUF_129_2;
-  wire       [4:0]    _zz__zz_flagUF_129_3;
-  wire       [28:0]   _zz__zz_flagUF_130;
-  wire       [28:0]   _zz__zz_flagUF_130_1;
-  wire       [59:0]   _zz__zz_flagUF_130_2;
-  wire       [4:0]    _zz__zz_flagUF_130_3;
+  wire       [26:0]   _zz__zz_flagUF_131;
+  wire       [26:0]   _zz__zz_flagUF_131_1;
+  wire       [28:0]   _zz__zz_flagUF_131_2;
+  wire       [4:0]    _zz__zz_flagUF_131_3;
+  wire       [28:0]   _zz__zz_flagUF_132;
+  wire       [28:0]   _zz__zz_flagUF_132_1;
+  wire       [59:0]   _zz__zz_flagUF_132_2;
+  wire       [4:0]    _zz__zz_flagUF_132_3;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_25;
   wire       [23:0]   _zz__zz_when_FpUnit_l190_25_1;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_25_2;
@@ -22414,71 +22426,71 @@ module FpUnit (
   wire       [23:0]   _zz__zz_when_FpUnit_l190_26_1;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_26;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_26_1;
-  wire       [7:0]    _zz__zz_res_51;
-  wire       [11:0]   _zz__zz_res_51_1;
-  wire       [11:0]   _zz__zz_when_FpUnit_l485;
+  wire       [7:0]    _zz__zz_res_54;
+  wire       [11:0]   _zz__zz_res_54_1;
+  wire       [11:0]   _zz__zz_when_FpUnit_l496;
   wire       [11:0]   _zz__zz_flagNX_1;
-  wire       [23:0]   _zz__zz_when_FpUnit_l512;
+  wire       [23:0]   _zz__zz_when_FpUnit_l523;
   wire       [23:0]   _zz__zz_flagNX;
   wire       [23:0]   _zz__zz_flagNX_2;
   wire       [54:0]   _zz__zz_flagNX_3;
   wire       [4:0]    _zz__zz_flagNX_4;
-  wire       [96:0]   _zz__zz_when_FpUnit_l512_1;
-  wire       [33:0]   _zz__zz_when_FpUnit_l512_2;
-  wire       [5:0]    _zz__zz_when_FpUnit_l512_3;
-  wire       [11:0]   _zz__zz_when_FpUnit_l512_4;
-  wire       [33:0]   _zz__zz_when_FpUnit_l512_1_1;
-  wire       [0:0]    _zz__zz_when_FpUnit_l512_1_2;
-  wire       [31:0]   _zz__zz_res_53;
-  wire       [63:0]   _zz_res_88;
-  wire       [31:0]   _zz_res_89;
-  wire       [11:0]   _zz__zz_when_FpUnit_l485_1;
+  wire       [96:0]   _zz__zz_when_FpUnit_l523_1;
+  wire       [33:0]   _zz__zz_when_FpUnit_l523_2;
+  wire       [5:0]    _zz__zz_when_FpUnit_l523_3;
+  wire       [11:0]   _zz__zz_when_FpUnit_l523_4;
+  wire       [33:0]   _zz__zz_when_FpUnit_l523_1_1;
+  wire       [0:0]    _zz__zz_when_FpUnit_l523_1_2;
+  wire       [31:0]   _zz__zz_res_56;
+  wire       [63:0]   _zz_res_91;
+  wire       [31:0]   _zz_res_92;
+  wire       [11:0]   _zz__zz_when_FpUnit_l496_1;
   wire       [11:0]   _zz__zz_flagNX_3_1;
-  wire       [23:0]   _zz__zz_when_FpUnit_l512_2_1;
+  wire       [23:0]   _zz__zz_when_FpUnit_l523_2_1;
   wire       [23:0]   _zz__zz_flagNX_2_1;
   wire       [23:0]   _zz__zz_flagNX_2_2;
   wire       [54:0]   _zz__zz_flagNX_2_3;
   wire       [4:0]    _zz__zz_flagNX_2_4;
-  wire       [96:0]   _zz__zz_when_FpUnit_l512_2_2;
-  wire       [33:0]   _zz__zz_when_FpUnit_l512_2_3;
-  wire       [5:0]    _zz__zz_when_FpUnit_l512_2_4;
-  wire       [11:0]   _zz__zz_when_FpUnit_l512_2_5;
-  wire       [33:0]   _zz__zz_when_FpUnit_l512_3_1;
-  wire       [0:0]    _zz__zz_when_FpUnit_l512_3_2;
-  wire       [31:0]   _zz__zz_res_54;
-  wire       [63:0]   _zz_res_90;
-  wire       [11:0]   _zz__zz_when_FpUnit_l485_2;
+  wire       [96:0]   _zz__zz_when_FpUnit_l523_2_2;
+  wire       [33:0]   _zz__zz_when_FpUnit_l523_2_3;
+  wire       [5:0]    _zz__zz_when_FpUnit_l523_2_4;
+  wire       [11:0]   _zz__zz_when_FpUnit_l523_2_5;
+  wire       [33:0]   _zz__zz_when_FpUnit_l523_3_1;
+  wire       [0:0]    _zz__zz_when_FpUnit_l523_3_2;
+  wire       [31:0]   _zz__zz_res_57;
+  wire       [63:0]   _zz_res_93;
+  wire       [11:0]   _zz__zz_when_FpUnit_l496_2;
   wire       [11:0]   _zz__zz_flagNX_5;
-  wire       [23:0]   _zz__zz_when_FpUnit_l512_4_1;
+  wire       [23:0]   _zz__zz_when_FpUnit_l523_4_1;
   wire       [23:0]   _zz__zz_flagNX_4_1;
   wire       [23:0]   _zz__zz_flagNX_4_2;
   wire       [54:0]   _zz__zz_flagNX_4_3;
   wire       [4:0]    _zz__zz_flagNX_4_4;
-  wire       [192:0]  _zz__zz_when_FpUnit_l512_4_2;
-  wire       [65:0]   _zz__zz_when_FpUnit_l512_4_3;
-  wire       [6:0]    _zz__zz_when_FpUnit_l512_4_4;
-  wire       [11:0]   _zz__zz_when_FpUnit_l512_4_5;
-  wire       [65:0]   _zz__zz_when_FpUnit_l512_5;
-  wire       [0:0]    _zz__zz_when_FpUnit_l512_5_1;
-  wire       [63:0]   _zz__zz_res_55;
-  wire       [63:0]   _zz_res_91;
-  wire       [11:0]   _zz__zz_when_FpUnit_l485_3;
+  wire       [192:0]  _zz__zz_when_FpUnit_l523_4_2;
+  wire       [65:0]   _zz__zz_when_FpUnit_l523_4_3;
+  wire       [6:0]    _zz__zz_when_FpUnit_l523_4_4;
+  wire       [11:0]   _zz__zz_when_FpUnit_l523_4_5;
+  wire       [65:0]   _zz__zz_when_FpUnit_l523_5;
+  wire       [0:0]    _zz__zz_when_FpUnit_l523_5_1;
+  wire       [63:0]   _zz__zz_res_58;
+  wire       [63:0]   _zz_res_94;
+  wire       [11:0]   _zz__zz_when_FpUnit_l496_3;
   wire       [11:0]   _zz__zz_flagNX_7;
-  wire       [23:0]   _zz__zz_when_FpUnit_l512_6;
+  wire       [23:0]   _zz__zz_when_FpUnit_l523_6;
   wire       [23:0]   _zz__zz_flagNX_6;
   wire       [23:0]   _zz__zz_flagNX_6_1;
   wire       [54:0]   _zz__zz_flagNX_6_2;
   wire       [4:0]    _zz__zz_flagNX_6_3;
-  wire       [192:0]  _zz__zz_when_FpUnit_l512_6_1;
-  wire       [65:0]   _zz__zz_when_FpUnit_l512_6_2;
-  wire       [6:0]    _zz__zz_when_FpUnit_l512_6_3;
-  wire       [11:0]   _zz__zz_when_FpUnit_l512_6_4;
-  wire       [65:0]   _zz__zz_when_FpUnit_l512_7;
-  wire       [0:0]    _zz__zz_when_FpUnit_l512_7_1;
-  wire       [63:0]   _zz__zz_res_56;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_169;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_169_1;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_169_2;
+  wire       [192:0]  _zz__zz_when_FpUnit_l523_6_1;
+  wire       [65:0]   _zz__zz_when_FpUnit_l523_6_2;
+  wire       [6:0]    _zz__zz_when_FpUnit_l523_6_3;
+  wire       [11:0]   _zz__zz_when_FpUnit_l523_6_4;
+  wire       [65:0]   _zz__zz_when_FpUnit_l523_7;
+  wire       [0:0]    _zz__zz_when_FpUnit_l523_7_1;
+  wire       [63:0]   _zz__zz_res_59;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_171;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_171_1;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_171_2;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_9;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_9_1;
   wire       [26:0]   _zz__zz_flagNX_8;
@@ -22512,11 +22524,11 @@ module FpUnit (
   wire       [23:0]   _zz__zz_when_FpUnit_l190_30_1;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_29;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_29_1;
-  wire       [7:0]    _zz__zz_res_60;
-  wire       [11:0]   _zz__zz_res_60_1;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_171;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_171_1;
-  wire       [55:0]   _zz__zz_when_FpUnit_l88_171_2;
+  wire       [7:0]    _zz__zz_res_63;
+  wire       [11:0]   _zz__zz_res_63_1;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_173;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_173_1;
+  wire       [55:0]   _zz__zz_when_FpUnit_l88_173_2;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_11;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_11_1;
   wire       [26:0]   _zz__zz_flagNX_19;
@@ -22550,11 +22562,11 @@ module FpUnit (
   wire       [23:0]   _zz__zz_when_FpUnit_l190_34_1;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_32;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_32_1;
-  wire       [7:0]    _zz__zz_res_65;
-  wire       [11:0]   _zz__zz_res_65_1;
-  wire       [87:0]   _zz__zz_when_FpUnit_l88_173;
-  wire       [87:0]   _zz__zz_when_FpUnit_l88_173_1;
-  wire       [87:0]   _zz__zz_when_FpUnit_l88_173_2;
+  wire       [7:0]    _zz__zz_res_68;
+  wire       [11:0]   _zz__zz_res_68_1;
+  wire       [87:0]   _zz__zz_when_FpUnit_l88_175;
+  wire       [87:0]   _zz__zz_when_FpUnit_l88_175_1;
+  wire       [87:0]   _zz__zz_when_FpUnit_l88_175_2;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_13;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_13_1;
   wire       [26:0]   _zz__zz_flagNX_30;
@@ -22588,11 +22600,11 @@ module FpUnit (
   wire       [23:0]   _zz__zz_when_FpUnit_l190_38_1;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_35;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_35_1;
-  wire       [7:0]    _zz__zz_res_70;
-  wire       [11:0]   _zz__zz_res_70_1;
-  wire       [87:0]   _zz__zz_when_FpUnit_l88_175;
-  wire       [87:0]   _zz__zz_when_FpUnit_l88_175_1;
-  wire       [87:0]   _zz__zz_when_FpUnit_l88_175_2;
+  wire       [7:0]    _zz__zz_res_73;
+  wire       [11:0]   _zz__zz_res_73_1;
+  wire       [87:0]   _zz__zz_when_FpUnit_l88_177;
+  wire       [87:0]   _zz__zz_when_FpUnit_l88_177_1;
+  wire       [87:0]   _zz__zz_when_FpUnit_l88_177_2;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_15;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_15_1;
   wire       [26:0]   _zz__zz_flagNX_41;
@@ -22626,31 +22638,31 @@ module FpUnit (
   wire       [23:0]   _zz__zz_when_FpUnit_l190_42_1;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_38;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_38_1;
-  wire       [7:0]    _zz__zz_res_75;
-  wire       [11:0]   _zz__zz_res_75_1;
-  wire       [11:0]   _zz__zz_flagUF_137;
-  wire       [11:0]   _zz__zz_flagUF_137_1;
-  wire       [11:0]   _zz__zz_flagUF_137_2;
-  wire       [11:0]   _zz__zz_flagUF_137_3;
-  wire       [26:0]   _zz__zz_flagUF_135;
-  wire       [23:0]   _zz__zz_flagUF_135_1;
-  wire       [23:0]   _zz__zz_flagUF_136;
-  wire       [23:0]   _zz__zz_flagUF_136_1;
-  wire       [54:0]   _zz__zz_flagUF_136_2;
-  wire       [26:0]   _zz__zz_flagUF_135_2;
-  wire       [54:0]   _zz__zz_flagUF_135_3;
-  wire       [4:0]    _zz__zz_flagUF_135_4;
-  wire       [28:0]   _zz__zz_flagUF_139;
-  wire       [11:0]   _zz__zz_flagUF_142;
+  wire       [7:0]    _zz__zz_res_78;
+  wire       [11:0]   _zz__zz_res_78_1;
+  wire       [11:0]   _zz__zz_flagUF_139;
+  wire       [11:0]   _zz__zz_flagUF_139_1;
+  wire       [11:0]   _zz__zz_flagUF_139_2;
+  wire       [11:0]   _zz__zz_flagUF_139_3;
+  wire       [26:0]   _zz__zz_flagUF_137;
+  wire       [23:0]   _zz__zz_flagUF_137_1;
+  wire       [23:0]   _zz__zz_flagUF_138;
+  wire       [23:0]   _zz__zz_flagUF_138_1;
+  wire       [54:0]   _zz__zz_flagUF_138_2;
+  wire       [26:0]   _zz__zz_flagUF_137_2;
+  wire       [54:0]   _zz__zz_flagUF_137_3;
+  wire       [4:0]    _zz__zz_flagUF_137_4;
+  wire       [28:0]   _zz__zz_flagUF_141;
+  wire       [11:0]   _zz__zz_flagUF_144;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_17;
-  wire       [26:0]   _zz__zz_flagUF_143;
-  wire       [26:0]   _zz__zz_flagUF_143_1;
-  wire       [28:0]   _zz__zz_flagUF_143_2;
-  wire       [4:0]    _zz__zz_flagUF_143_3;
-  wire       [28:0]   _zz__zz_flagUF_144;
-  wire       [28:0]   _zz__zz_flagUF_144_1;
-  wire       [59:0]   _zz__zz_flagUF_144_2;
-  wire       [4:0]    _zz__zz_flagUF_144_3;
+  wire       [26:0]   _zz__zz_flagUF_145;
+  wire       [26:0]   _zz__zz_flagUF_145_1;
+  wire       [28:0]   _zz__zz_flagUF_145_2;
+  wire       [4:0]    _zz__zz_flagUF_145_3;
+  wire       [28:0]   _zz__zz_flagUF_146;
+  wire       [28:0]   _zz__zz_flagUF_146_1;
+  wire       [59:0]   _zz__zz_flagUF_146_2;
+  wire       [4:0]    _zz__zz_flagUF_146_3;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_44;
   wire       [23:0]   _zz__zz_when_FpUnit_l190_44_1;
   wire       [24:0]   _zz__zz_when_FpUnit_l190_44_2;
@@ -22663,9 +22675,9 @@ module FpUnit (
   wire       [23:0]   _zz__zz_when_FpUnit_l190_45_1;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_41;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_41_1;
-  wire       [7:0]    _zz__zz_res_79;
-  wire       [11:0]   _zz__zz_res_79_1;
-  wire       [23:0]   _zz__zz_when_FpUnit_l88_177;
+  wire       [7:0]    _zz__zz_res_82;
+  wire       [11:0]   _zz__zz_res_82_1;
+  wire       [23:0]   _zz__zz_when_FpUnit_l88_179;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_18;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_18_1;
   wire       [11:0]   _zz__zz_when_FpUnit_l147_18_2;
@@ -22704,43 +22716,43 @@ module FpUnit (
   wire       [23:0]   _zz__zz_when_FpUnit_l190_60_1;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_44;
   wire       [11:0]   _zz__zz_when_FpUnit_l186_44_1;
-  wire       [7:0]    _zz__zz_res_84;
-  wire       [11:0]   _zz__zz_res_84_1;
-  wire                when_FpUnit_l519;
-  wire       [7:0]    _zz_when_FpUnit_l308;
-  wire       [22:0]   _zz_when_FpUnit_l308_1;
-  wire                _zz_when_FpUnit_l308_2;
-  wire                _zz_when_FpUnit_l244;
-  wire                _zz_when_FpUnit_l308_3;
-  wire                when_FpUnit_l308;
-  wire                when_FpUnit_l244;
-  wire                when_FpUnit_l342;
+  wire       [7:0]    _zz__zz_res_87;
+  wire       [11:0]   _zz__zz_res_87_1;
+  wire                when_FpUnit_l530;
+  wire       [7:0]    _zz_when_FpUnit_l312;
+  wire       [22:0]   _zz_when_FpUnit_l312_1;
+  wire                _zz_when_FpUnit_l312_2;
+  wire                _zz_when_FpUnit_l248;
+  wire                _zz_when_FpUnit_l312_3;
+  wire                when_FpUnit_l312;
+  wire                when_FpUnit_l248;
+  wire                when_FpUnit_l346;
   wire                _zz_flagNV;
   wire                _zz_res;
   wire       [9:0]    _zz_when_FpUnit_l218;
   wire       [23:0]   _zz_when_FpUnit_l88;
-  wire                _zz_when_FpUnit_l243;
-  wire       [7:0]    _zz_when_FpUnit_l305;
-  wire       [22:0]   _zz_when_FpUnit_l305_1;
-  wire                _zz_when_FpUnit_l305_2;
-  wire                _zz_when_FpUnit_l245;
-  wire                _zz_when_FpUnit_l305_3;
-  wire                when_FpUnit_l305;
-  wire                when_FpUnit_l245;
-  wire                when_FpUnit_l431;
+  wire                _zz_when_FpUnit_l247;
+  wire       [7:0]    _zz_when_FpUnit_l309;
+  wire       [22:0]   _zz_when_FpUnit_l309_1;
+  wire                _zz_when_FpUnit_l309_2;
+  wire                _zz_when_FpUnit_l249;
+  wire                _zz_when_FpUnit_l309_3;
+  wire                when_FpUnit_l309;
+  wire                when_FpUnit_l249;
+  wire                when_FpUnit_l435;
   wire                _zz_flagNV_1;
   wire       [9:0]    _zz_when_FpUnit_l218_1;
   wire       [23:0]   _zz_when_FpUnit_l88_1;
-  wire                _zz_when_FpUnit_l397;
-  wire       [7:0]    _zz_when_FpUnit_l399;
-  wire       [22:0]   _zz_when_FpUnit_l399_1;
-  wire                _zz_when_FpUnit_l367;
-  wire                _zz_when_FpUnit_l399_2;
-  wire                _zz_when_FpUnit_l399_3;
-  wire                when_FpUnit_l399;
-  wire                _zz_when_FpUnit_l395;
+  wire                _zz_when_FpUnit_l401;
+  wire       [7:0]    _zz_when_FpUnit_l403;
+  wire       [22:0]   _zz_when_FpUnit_l403_1;
+  wire                _zz_when_FpUnit_l371;
+  wire                _zz_when_FpUnit_l403_2;
+  wire                _zz_when_FpUnit_l403_3;
+  wire                when_FpUnit_l403;
+  wire                _zz_when_FpUnit_l399;
   wire                _zz_flagNV_2;
-  wire       [9:0]    _zz_when_FpUnit_l367_1;
+  wire       [9:0]    _zz_when_FpUnit_l371_1;
   wire       [23:0]   _zz_when_FpUnit_l88_2;
   reg        [63:0]   res;
   reg                 flagNV;
@@ -22748,19 +22760,21 @@ module FpUnit (
   reg                 flagOF;
   reg                 flagUF;
   reg                 flagNX;
-  wire                _zz_when_FpUnit_l243_1;
+  wire                _zz_when_FpUnit_l247_1;
   wire                _zz_when_FpUnit_l218_2;
   wire                _zz_when_FpUnit_l88_3;
   wire                _zz_when_FpUnit_l88_4;
   wire       [9:0]    _zz_when_FpUnit_l218_3;
   wire       [27:0]   _zz_when_FpUnit_l88_5;
+  wire       [27:0]   _zz_when_FpUnit_l88_6;
   wire       [9:0]    _zz_when_FpUnit_l218_4;
-  reg        [27:0]   _zz_when_FpUnit_l88_6;
+  reg        [27:0]   _zz_when_FpUnit_l88_7;
+  reg                 _zz_flagUF;
   wire                when_FpUnit_l218;
-  wire                _zz_when_FpUnit_l88_7;
-  wire       [27:0]   _zz_when_FpUnit_l88_8;
-  wire                _zz_when_FpUnit_l88_9;
-  wire       [27:0]   _zz_when_FpUnit_l88_10;
+  wire                _zz_when_FpUnit_l88_8;
+  wire       [27:0]   _zz_when_FpUnit_l88_9;
+  wire                _zz_when_FpUnit_l88_10;
+  wire       [27:0]   _zz_when_FpUnit_l88_11;
   wire                _zz_res_1;
   reg        [4:0]    _zz_when_FpUnit_l95;
   wire                when_FpUnit_l88;
@@ -22791,33 +22805,33 @@ module FpUnit (
   wire                when_FpUnit_l88_25;
   wire                when_FpUnit_l88_26;
   wire                when_FpUnit_l88_27;
-  reg        [26:0]   _zz_flagUF;
-  reg                 _zz_flagUF_1;
-  wire       [11:0]   _zz_flagUF_2;
+  reg        [26:0]   _zz_flagUF_1;
+  reg                 _zz_flagUF_2;
+  wire       [11:0]   _zz_flagUF_3;
   wire                when_FpUnit_l94;
   wire                when_FpUnit_l95;
-  wire       [4:0]    _zz_flagUF_3;
-  wire                when_FpUnit_l246;
-  wire       [28:0]   _zz_flagUF_4;
+  wire       [4:0]    _zz_flagUF_4;
+  wire                when_FpUnit_l250;
   wire       [28:0]   _zz_flagUF_5;
-  wire                _zz_flagUF_6;
+  wire       [28:0]   _zz_flagUF_6;
   wire                _zz_flagUF_7;
+  wire                _zz_flagUF_8;
   wire       [11:0]   _zz_when_FpUnit_l147;
   wire       [11:0]   _zz_when_FpUnit_l150;
-  reg        [26:0]   _zz_flagUF_8;
-  reg                 _zz_flagUF_9;
+  reg        [26:0]   _zz_flagUF_9;
+  reg                 _zz_flagUF_10;
   wire                when_FpUnit_l147;
   wire                when_FpUnit_l150;
   wire       [11:0]   _zz_when_FpUnit_l186;
-  wire                _zz_flagUF_10;
   wire                _zz_flagUF_11;
   wire                _zz_flagUF_12;
+  wire                _zz_flagUF_13;
   wire       [23:0]   _zz_when_FpUnit_l190;
   wire       [24:0]   _zz_when_FpUnit_l190_1;
   wire                _zz_when_FpUnit_l186_1;
   wire       [23:0]   _zz_when_FpUnit_l190_2;
   wire       [11:0]   _zz_when_FpUnit_l186_2;
-  wire                _zz_flagUF_13;
+  wire                _zz_flagUF_14;
   wire                when_FpUnit_l186;
   wire       [31:0]   _zz_res_2;
   wire       [31:0]   _zz_res_3;
@@ -22825,21 +22839,23 @@ module FpUnit (
   wire                when_FpUnit_l190;
   wire                when_FpUnit_l192;
   reg        [31:0]   _zz_res_5;
-  wire                when_FpUnit_l242;
-  wire                when_FpUnit_l243;
-  wire                _zz_when_FpUnit_l243_2;
+  wire                when_FpUnit_l246;
+  wire                when_FpUnit_l247;
+  wire                _zz_when_FpUnit_l247_2;
   wire                _zz_when_FpUnit_l218_5;
-  wire                _zz_when_FpUnit_l88_11;
   wire                _zz_when_FpUnit_l88_12;
+  wire                _zz_when_FpUnit_l88_13;
   wire       [9:0]    _zz_when_FpUnit_l218_6;
-  wire       [27:0]   _zz_when_FpUnit_l88_13;
+  wire       [27:0]   _zz_when_FpUnit_l88_14;
+  wire       [27:0]   _zz_when_FpUnit_l88_15;
   wire       [9:0]    _zz_when_FpUnit_l218_7;
-  reg        [27:0]   _zz_when_FpUnit_l88_14;
+  reg        [27:0]   _zz_when_FpUnit_l88_16;
+  reg                 _zz_flagUF_15;
   wire                when_FpUnit_l218_1;
-  wire                _zz_when_FpUnit_l88_15;
-  wire       [27:0]   _zz_when_FpUnit_l88_16;
   wire                _zz_when_FpUnit_l88_17;
   wire       [27:0]   _zz_when_FpUnit_l88_18;
+  wire                _zz_when_FpUnit_l88_19;
+  wire       [27:0]   _zz_when_FpUnit_l88_20;
   wire                _zz_res_6;
   reg        [4:0]    _zz_when_FpUnit_l95_1;
   wire                when_FpUnit_l88_28;
@@ -22870,33 +22886,33 @@ module FpUnit (
   wire                when_FpUnit_l88_53;
   wire                when_FpUnit_l88_54;
   wire                when_FpUnit_l88_55;
-  reg        [26:0]   _zz_flagUF_14;
-  reg                 _zz_flagUF_15;
-  wire       [11:0]   _zz_flagUF_16;
+  reg        [26:0]   _zz_flagUF_16;
+  reg                 _zz_flagUF_17;
+  wire       [11:0]   _zz_flagUF_18;
   wire                when_FpUnit_l94_1;
   wire                when_FpUnit_l95_1;
-  wire       [4:0]    _zz_flagUF_17;
-  wire                when_FpUnit_l246_1;
-  wire       [28:0]   _zz_flagUF_18;
-  wire       [28:0]   _zz_flagUF_19;
-  wire                _zz_flagUF_20;
-  wire                _zz_flagUF_21;
+  wire       [4:0]    _zz_flagUF_19;
+  wire                when_FpUnit_l250_1;
+  wire       [28:0]   _zz_flagUF_20;
+  wire       [28:0]   _zz_flagUF_21;
+  wire                _zz_flagUF_22;
+  wire                _zz_flagUF_23;
   wire       [11:0]   _zz_when_FpUnit_l147_1;
   wire       [11:0]   _zz_when_FpUnit_l150_1;
-  reg        [26:0]   _zz_flagUF_22;
-  reg                 _zz_flagUF_23;
+  reg        [26:0]   _zz_flagUF_24;
+  reg                 _zz_flagUF_25;
   wire                when_FpUnit_l147_1;
   wire                when_FpUnit_l150_1;
   wire       [11:0]   _zz_when_FpUnit_l186_3;
-  wire                _zz_flagUF_24;
-  wire                _zz_flagUF_25;
   wire                _zz_flagUF_26;
+  wire                _zz_flagUF_27;
+  wire                _zz_flagUF_28;
   wire       [23:0]   _zz_when_FpUnit_l190_3;
   wire       [24:0]   _zz_when_FpUnit_l190_4;
   wire                _zz_when_FpUnit_l186_4;
   wire       [23:0]   _zz_when_FpUnit_l190_5;
   wire       [11:0]   _zz_when_FpUnit_l186_5;
-  wire                _zz_flagUF_27;
+  wire                _zz_flagUF_29;
   wire                when_FpUnit_l186_1;
   wire       [31:0]   _zz_res_7;
   wire       [31:0]   _zz_res_8;
@@ -22904,10 +22920,10 @@ module FpUnit (
   wire                when_FpUnit_l190_1;
   wire                when_FpUnit_l192_1;
   reg        [31:0]   _zz_res_10;
-  wire                when_FpUnit_l242_1;
-  wire                when_FpUnit_l243_1;
+  wire                when_FpUnit_l246_1;
+  wire                when_FpUnit_l247_1;
   wire                _zz_res_11;
-  wire       [47:0]   _zz_when_FpUnit_l88_19;
+  wire       [47:0]   _zz_when_FpUnit_l88_21;
   reg        [5:0]    _zz_when_FpUnit_l95_2;
   wire                when_FpUnit_l88_56;
   wire                when_FpUnit_l88_57;
@@ -22957,32 +22973,32 @@ module FpUnit (
   wire                when_FpUnit_l88_101;
   wire                when_FpUnit_l88_102;
   wire                when_FpUnit_l88_103;
-  reg        [26:0]   _zz_flagUF_28;
-  reg                 _zz_flagUF_29;
-  wire       [11:0]   _zz_flagUF_30;
+  reg        [26:0]   _zz_flagUF_30;
+  reg                 _zz_flagUF_31;
+  wire       [11:0]   _zz_flagUF_32;
   wire                when_FpUnit_l94_2;
   wire                when_FpUnit_l95_2;
-  wire       [5:0]    _zz_flagUF_31;
-  wire       [28:0]   _zz_flagUF_32;
-  wire       [28:0]   _zz_flagUF_33;
-  wire                _zz_flagUF_34;
-  wire                _zz_flagUF_35;
+  wire       [5:0]    _zz_flagUF_33;
+  wire       [28:0]   _zz_flagUF_34;
+  wire       [28:0]   _zz_flagUF_35;
+  wire                _zz_flagUF_36;
+  wire                _zz_flagUF_37;
   wire       [11:0]   _zz_when_FpUnit_l147_2;
   wire       [11:0]   _zz_when_FpUnit_l150_2;
-  reg        [26:0]   _zz_flagUF_36;
-  reg                 _zz_flagUF_37;
+  reg        [26:0]   _zz_flagUF_38;
+  reg                 _zz_flagUF_39;
   wire                when_FpUnit_l147_2;
   wire                when_FpUnit_l150_2;
   wire       [11:0]   _zz_when_FpUnit_l186_6;
-  wire                _zz_flagUF_38;
-  wire                _zz_flagUF_39;
   wire                _zz_flagUF_40;
+  wire                _zz_flagUF_41;
+  wire                _zz_flagUF_42;
   wire       [23:0]   _zz_when_FpUnit_l190_6;
   wire       [24:0]   _zz_when_FpUnit_l190_7;
   wire                _zz_when_FpUnit_l186_7;
   wire       [23:0]   _zz_when_FpUnit_l190_8;
   wire       [11:0]   _zz_when_FpUnit_l186_8;
-  wire                _zz_flagUF_41;
+  wire                _zz_flagUF_43;
   wire                when_FpUnit_l186_2;
   wire       [31:0]   _zz_res_12;
   wire       [31:0]   _zz_res_13;
@@ -22990,13 +23006,13 @@ module FpUnit (
   wire                when_FpUnit_l190_2;
   wire                when_FpUnit_l192_2;
   reg        [31:0]   _zz_res_15;
-  wire                when_FpUnit_l272;
-  wire                when_FpUnit_l273;
-  wire                when_FpUnit_l274;
-  wire                when_FpUnit_l275;
+  wire                when_FpUnit_l276;
+  wire                when_FpUnit_l277;
+  wire                when_FpUnit_l278;
+  wire                when_FpUnit_l279;
   wire                _zz_res_16;
-  wire       [79:0]   _zz_when_FpUnit_l88_20;
-  wire       [28:0]   _zz_when_FpUnit_l88_21;
+  wire       [79:0]   _zz_when_FpUnit_l88_22;
+  wire       [28:0]   _zz_when_FpUnit_l88_23;
   reg        [4:0]    _zz_when_FpUnit_l95_3;
   wire                when_FpUnit_l88_104;
   wire                when_FpUnit_l88_105;
@@ -23027,32 +23043,32 @@ module FpUnit (
   wire                when_FpUnit_l88_130;
   wire                when_FpUnit_l88_131;
   wire                when_FpUnit_l88_132;
-  reg        [26:0]   _zz_flagUF_42;
-  reg                 _zz_flagUF_43;
-  wire       [11:0]   _zz_flagUF_44;
+  reg        [26:0]   _zz_flagUF_44;
+  reg                 _zz_flagUF_45;
+  wire       [11:0]   _zz_flagUF_46;
   wire                when_FpUnit_l94_3;
   wire                when_FpUnit_l95_3;
-  wire       [4:0]    _zz_flagUF_45;
-  wire       [28:0]   _zz_flagUF_46;
-  wire       [28:0]   _zz_flagUF_47;
-  wire                _zz_flagUF_48;
-  wire                _zz_flagUF_49;
+  wire       [4:0]    _zz_flagUF_47;
+  wire       [28:0]   _zz_flagUF_48;
+  wire       [28:0]   _zz_flagUF_49;
+  wire                _zz_flagUF_50;
+  wire                _zz_flagUF_51;
   wire       [11:0]   _zz_when_FpUnit_l147_3;
   wire       [11:0]   _zz_when_FpUnit_l150_3;
-  reg        [26:0]   _zz_flagUF_50;
-  reg                 _zz_flagUF_51;
+  reg        [26:0]   _zz_flagUF_52;
+  reg                 _zz_flagUF_53;
   wire                when_FpUnit_l147_3;
   wire                when_FpUnit_l150_3;
   wire       [11:0]   _zz_when_FpUnit_l186_9;
-  wire                _zz_flagUF_52;
-  wire                _zz_flagUF_53;
   wire                _zz_flagUF_54;
+  wire                _zz_flagUF_55;
+  wire                _zz_flagUF_56;
   wire       [23:0]   _zz_when_FpUnit_l190_9;
   wire       [24:0]   _zz_when_FpUnit_l190_10;
   wire                _zz_when_FpUnit_l186_10;
   wire       [23:0]   _zz_when_FpUnit_l190_11;
   wire       [11:0]   _zz_when_FpUnit_l186_11;
-  wire                _zz_flagUF_55;
+  wire                _zz_flagUF_57;
   wire                when_FpUnit_l186_3;
   wire       [31:0]   _zz_res_17;
   wire       [31:0]   _zz_res_18;
@@ -23060,123 +23076,123 @@ module FpUnit (
   wire                when_FpUnit_l190_3;
   wire                when_FpUnit_l192_3;
   reg        [31:0]   _zz_res_20;
-  wire                when_FpUnit_l299;
-  wire                when_FpUnit_l300;
-  wire                _zz_flagUF_56;
-  wire       [55:0]   _zz_when_FpUnit_l88_22;
-  wire       [29:0]   _zz_when_FpUnit_l88_23;
-  wire       [57:0]   _zz_when_FpUnit_l88_24;
-  wire       [57:0]   _zz_when_FpUnit_l88_25;
-  wire                _zz_when_FpUnit_l88_26;
-  wire       [29:0]   _zz_when_FpUnit_l88_27;
-  wire       [57:0]   _zz_when_FpUnit_l88_28;
-  wire       [57:0]   _zz_when_FpUnit_l88_29;
-  wire                _zz_when_FpUnit_l88_30;
-  wire       [29:0]   _zz_when_FpUnit_l88_31;
-  wire       [57:0]   _zz_when_FpUnit_l88_32;
-  wire       [57:0]   _zz_when_FpUnit_l88_33;
-  wire                _zz_when_FpUnit_l88_34;
-  wire       [29:0]   _zz_when_FpUnit_l88_35;
-  wire       [57:0]   _zz_when_FpUnit_l88_36;
-  wire       [57:0]   _zz_when_FpUnit_l88_37;
-  wire                _zz_when_FpUnit_l88_38;
-  wire       [29:0]   _zz_when_FpUnit_l88_39;
-  wire       [57:0]   _zz_when_FpUnit_l88_40;
-  wire       [57:0]   _zz_when_FpUnit_l88_41;
-  wire                _zz_when_FpUnit_l88_42;
-  wire       [29:0]   _zz_when_FpUnit_l88_43;
-  wire       [57:0]   _zz_when_FpUnit_l88_44;
-  wire       [57:0]   _zz_when_FpUnit_l88_45;
-  wire                _zz_when_FpUnit_l88_46;
-  wire       [29:0]   _zz_when_FpUnit_l88_47;
-  wire       [57:0]   _zz_when_FpUnit_l88_48;
-  wire       [57:0]   _zz_when_FpUnit_l88_49;
-  wire                _zz_when_FpUnit_l88_50;
-  wire       [29:0]   _zz_when_FpUnit_l88_51;
-  wire       [57:0]   _zz_when_FpUnit_l88_52;
-  wire       [57:0]   _zz_when_FpUnit_l88_53;
-  wire                _zz_when_FpUnit_l88_54;
-  wire       [29:0]   _zz_when_FpUnit_l88_55;
-  wire       [57:0]   _zz_when_FpUnit_l88_56;
-  wire       [57:0]   _zz_when_FpUnit_l88_57;
-  wire                _zz_when_FpUnit_l88_58;
-  wire       [29:0]   _zz_when_FpUnit_l88_59;
-  wire       [57:0]   _zz_when_FpUnit_l88_60;
-  wire       [57:0]   _zz_when_FpUnit_l88_61;
-  wire                _zz_when_FpUnit_l88_62;
-  wire       [29:0]   _zz_when_FpUnit_l88_63;
-  wire       [57:0]   _zz_when_FpUnit_l88_64;
-  wire       [57:0]   _zz_when_FpUnit_l88_65;
-  wire                _zz_when_FpUnit_l88_66;
-  wire       [29:0]   _zz_when_FpUnit_l88_67;
-  wire       [57:0]   _zz_when_FpUnit_l88_68;
-  wire       [57:0]   _zz_when_FpUnit_l88_69;
-  wire                _zz_when_FpUnit_l88_70;
-  wire       [29:0]   _zz_when_FpUnit_l88_71;
-  wire       [57:0]   _zz_when_FpUnit_l88_72;
-  wire       [57:0]   _zz_when_FpUnit_l88_73;
-  wire                _zz_when_FpUnit_l88_74;
-  wire       [29:0]   _zz_when_FpUnit_l88_75;
-  wire       [57:0]   _zz_when_FpUnit_l88_76;
-  wire       [57:0]   _zz_when_FpUnit_l88_77;
-  wire                _zz_when_FpUnit_l88_78;
-  wire       [29:0]   _zz_when_FpUnit_l88_79;
-  wire       [57:0]   _zz_when_FpUnit_l88_80;
-  wire       [57:0]   _zz_when_FpUnit_l88_81;
-  wire                _zz_when_FpUnit_l88_82;
-  wire       [29:0]   _zz_when_FpUnit_l88_83;
-  wire       [57:0]   _zz_when_FpUnit_l88_84;
-  wire       [57:0]   _zz_when_FpUnit_l88_85;
-  wire                _zz_when_FpUnit_l88_86;
-  wire       [29:0]   _zz_when_FpUnit_l88_87;
-  wire       [57:0]   _zz_when_FpUnit_l88_88;
-  wire       [57:0]   _zz_when_FpUnit_l88_89;
-  wire                _zz_when_FpUnit_l88_90;
-  wire       [29:0]   _zz_when_FpUnit_l88_91;
-  wire       [57:0]   _zz_when_FpUnit_l88_92;
-  wire       [57:0]   _zz_when_FpUnit_l88_93;
-  wire                _zz_when_FpUnit_l88_94;
-  wire       [29:0]   _zz_when_FpUnit_l88_95;
-  wire       [57:0]   _zz_when_FpUnit_l88_96;
-  wire       [57:0]   _zz_when_FpUnit_l88_97;
-  wire                _zz_when_FpUnit_l88_98;
-  wire       [29:0]   _zz_when_FpUnit_l88_99;
-  wire       [57:0]   _zz_when_FpUnit_l88_100;
-  wire       [57:0]   _zz_when_FpUnit_l88_101;
-  wire                _zz_when_FpUnit_l88_102;
-  wire       [29:0]   _zz_when_FpUnit_l88_103;
-  wire       [57:0]   _zz_when_FpUnit_l88_104;
-  wire       [57:0]   _zz_when_FpUnit_l88_105;
-  wire                _zz_when_FpUnit_l88_106;
-  wire       [29:0]   _zz_when_FpUnit_l88_107;
-  wire       [57:0]   _zz_when_FpUnit_l88_108;
-  wire       [57:0]   _zz_when_FpUnit_l88_109;
-  wire                _zz_when_FpUnit_l88_110;
-  wire       [29:0]   _zz_when_FpUnit_l88_111;
-  wire       [57:0]   _zz_when_FpUnit_l88_112;
-  wire       [57:0]   _zz_when_FpUnit_l88_113;
-  wire                _zz_when_FpUnit_l88_114;
-  wire       [29:0]   _zz_when_FpUnit_l88_115;
-  wire       [57:0]   _zz_when_FpUnit_l88_116;
-  wire       [57:0]   _zz_when_FpUnit_l88_117;
-  wire                _zz_when_FpUnit_l88_118;
-  wire       [29:0]   _zz_when_FpUnit_l88_119;
-  wire       [57:0]   _zz_when_FpUnit_l88_120;
-  wire       [57:0]   _zz_when_FpUnit_l88_121;
-  wire                _zz_when_FpUnit_l88_122;
-  wire       [29:0]   _zz_when_FpUnit_l88_123;
-  wire       [57:0]   _zz_when_FpUnit_l88_124;
-  wire       [57:0]   _zz_when_FpUnit_l88_125;
-  wire                _zz_when_FpUnit_l88_126;
-  wire       [29:0]   _zz_when_FpUnit_l88_127;
-  wire       [57:0]   _zz_when_FpUnit_l88_128;
-  wire       [57:0]   _zz_when_FpUnit_l88_129;
-  wire                _zz_when_FpUnit_l88_130;
-  wire       [29:0]   _zz_when_FpUnit_l88_131;
-  wire       [57:0]   _zz_when_FpUnit_l88_132;
-  wire       [57:0]   _zz_when_FpUnit_l88_133;
-  wire                _zz_when_FpUnit_l88_134;
-  wire       [29:0]   _zz_when_FpUnit_l88_135;
+  wire                when_FpUnit_l303;
+  wire                when_FpUnit_l304;
+  wire                _zz_flagUF_58;
+  wire       [55:0]   _zz_when_FpUnit_l88_24;
+  wire       [29:0]   _zz_when_FpUnit_l88_25;
+  wire       [57:0]   _zz_when_FpUnit_l88_26;
+  wire       [57:0]   _zz_when_FpUnit_l88_27;
+  wire                _zz_when_FpUnit_l88_28;
+  wire       [29:0]   _zz_when_FpUnit_l88_29;
+  wire       [57:0]   _zz_when_FpUnit_l88_30;
+  wire       [57:0]   _zz_when_FpUnit_l88_31;
+  wire                _zz_when_FpUnit_l88_32;
+  wire       [29:0]   _zz_when_FpUnit_l88_33;
+  wire       [57:0]   _zz_when_FpUnit_l88_34;
+  wire       [57:0]   _zz_when_FpUnit_l88_35;
+  wire                _zz_when_FpUnit_l88_36;
+  wire       [29:0]   _zz_when_FpUnit_l88_37;
+  wire       [57:0]   _zz_when_FpUnit_l88_38;
+  wire       [57:0]   _zz_when_FpUnit_l88_39;
+  wire                _zz_when_FpUnit_l88_40;
+  wire       [29:0]   _zz_when_FpUnit_l88_41;
+  wire       [57:0]   _zz_when_FpUnit_l88_42;
+  wire       [57:0]   _zz_when_FpUnit_l88_43;
+  wire                _zz_when_FpUnit_l88_44;
+  wire       [29:0]   _zz_when_FpUnit_l88_45;
+  wire       [57:0]   _zz_when_FpUnit_l88_46;
+  wire       [57:0]   _zz_when_FpUnit_l88_47;
+  wire                _zz_when_FpUnit_l88_48;
+  wire       [29:0]   _zz_when_FpUnit_l88_49;
+  wire       [57:0]   _zz_when_FpUnit_l88_50;
+  wire       [57:0]   _zz_when_FpUnit_l88_51;
+  wire                _zz_when_FpUnit_l88_52;
+  wire       [29:0]   _zz_when_FpUnit_l88_53;
+  wire       [57:0]   _zz_when_FpUnit_l88_54;
+  wire       [57:0]   _zz_when_FpUnit_l88_55;
+  wire                _zz_when_FpUnit_l88_56;
+  wire       [29:0]   _zz_when_FpUnit_l88_57;
+  wire       [57:0]   _zz_when_FpUnit_l88_58;
+  wire       [57:0]   _zz_when_FpUnit_l88_59;
+  wire                _zz_when_FpUnit_l88_60;
+  wire       [29:0]   _zz_when_FpUnit_l88_61;
+  wire       [57:0]   _zz_when_FpUnit_l88_62;
+  wire       [57:0]   _zz_when_FpUnit_l88_63;
+  wire                _zz_when_FpUnit_l88_64;
+  wire       [29:0]   _zz_when_FpUnit_l88_65;
+  wire       [57:0]   _zz_when_FpUnit_l88_66;
+  wire       [57:0]   _zz_when_FpUnit_l88_67;
+  wire                _zz_when_FpUnit_l88_68;
+  wire       [29:0]   _zz_when_FpUnit_l88_69;
+  wire       [57:0]   _zz_when_FpUnit_l88_70;
+  wire       [57:0]   _zz_when_FpUnit_l88_71;
+  wire                _zz_when_FpUnit_l88_72;
+  wire       [29:0]   _zz_when_FpUnit_l88_73;
+  wire       [57:0]   _zz_when_FpUnit_l88_74;
+  wire       [57:0]   _zz_when_FpUnit_l88_75;
+  wire                _zz_when_FpUnit_l88_76;
+  wire       [29:0]   _zz_when_FpUnit_l88_77;
+  wire       [57:0]   _zz_when_FpUnit_l88_78;
+  wire       [57:0]   _zz_when_FpUnit_l88_79;
+  wire                _zz_when_FpUnit_l88_80;
+  wire       [29:0]   _zz_when_FpUnit_l88_81;
+  wire       [57:0]   _zz_when_FpUnit_l88_82;
+  wire       [57:0]   _zz_when_FpUnit_l88_83;
+  wire                _zz_when_FpUnit_l88_84;
+  wire       [29:0]   _zz_when_FpUnit_l88_85;
+  wire       [57:0]   _zz_when_FpUnit_l88_86;
+  wire       [57:0]   _zz_when_FpUnit_l88_87;
+  wire                _zz_when_FpUnit_l88_88;
+  wire       [29:0]   _zz_when_FpUnit_l88_89;
+  wire       [57:0]   _zz_when_FpUnit_l88_90;
+  wire       [57:0]   _zz_when_FpUnit_l88_91;
+  wire                _zz_when_FpUnit_l88_92;
+  wire       [29:0]   _zz_when_FpUnit_l88_93;
+  wire       [57:0]   _zz_when_FpUnit_l88_94;
+  wire       [57:0]   _zz_when_FpUnit_l88_95;
+  wire                _zz_when_FpUnit_l88_96;
+  wire       [29:0]   _zz_when_FpUnit_l88_97;
+  wire       [57:0]   _zz_when_FpUnit_l88_98;
+  wire       [57:0]   _zz_when_FpUnit_l88_99;
+  wire                _zz_when_FpUnit_l88_100;
+  wire       [29:0]   _zz_when_FpUnit_l88_101;
+  wire       [57:0]   _zz_when_FpUnit_l88_102;
+  wire       [57:0]   _zz_when_FpUnit_l88_103;
+  wire                _zz_when_FpUnit_l88_104;
+  wire       [29:0]   _zz_when_FpUnit_l88_105;
+  wire       [57:0]   _zz_when_FpUnit_l88_106;
+  wire       [57:0]   _zz_when_FpUnit_l88_107;
+  wire                _zz_when_FpUnit_l88_108;
+  wire       [29:0]   _zz_when_FpUnit_l88_109;
+  wire       [57:0]   _zz_when_FpUnit_l88_110;
+  wire       [57:0]   _zz_when_FpUnit_l88_111;
+  wire                _zz_when_FpUnit_l88_112;
+  wire       [29:0]   _zz_when_FpUnit_l88_113;
+  wire       [57:0]   _zz_when_FpUnit_l88_114;
+  wire       [57:0]   _zz_when_FpUnit_l88_115;
+  wire                _zz_when_FpUnit_l88_116;
+  wire       [29:0]   _zz_when_FpUnit_l88_117;
+  wire       [57:0]   _zz_when_FpUnit_l88_118;
+  wire       [57:0]   _zz_when_FpUnit_l88_119;
+  wire                _zz_when_FpUnit_l88_120;
+  wire       [29:0]   _zz_when_FpUnit_l88_121;
+  wire       [57:0]   _zz_when_FpUnit_l88_122;
+  wire       [57:0]   _zz_when_FpUnit_l88_123;
+  wire                _zz_when_FpUnit_l88_124;
+  wire       [29:0]   _zz_when_FpUnit_l88_125;
+  wire       [57:0]   _zz_when_FpUnit_l88_126;
+  wire       [57:0]   _zz_when_FpUnit_l88_127;
+  wire                _zz_when_FpUnit_l88_128;
+  wire       [29:0]   _zz_when_FpUnit_l88_129;
+  wire       [57:0]   _zz_when_FpUnit_l88_130;
+  wire       [57:0]   _zz_when_FpUnit_l88_131;
+  wire                _zz_when_FpUnit_l88_132;
+  wire       [29:0]   _zz_when_FpUnit_l88_133;
+  wire       [57:0]   _zz_when_FpUnit_l88_134;
+  wire       [57:0]   _zz_when_FpUnit_l88_135;
+  wire                _zz_when_FpUnit_l88_136;
+  wire       [29:0]   _zz_when_FpUnit_l88_137;
   reg        [4:0]    _zz_when_FpUnit_l95_4;
   wire                when_FpUnit_l88_133;
   wire                when_FpUnit_l88_134;
@@ -23208,33 +23224,33 @@ module FpUnit (
   wire                when_FpUnit_l88_160;
   wire                when_FpUnit_l88_161;
   wire                when_FpUnit_l88_162;
-  reg        [26:0]   _zz_flagUF_57;
-  reg                 _zz_flagUF_58;
-  wire       [11:0]   _zz_flagUF_59;
+  reg        [26:0]   _zz_flagUF_59;
+  reg                 _zz_flagUF_60;
+  wire       [11:0]   _zz_flagUF_61;
   wire                when_FpUnit_l94_4;
   wire                when_FpUnit_l95_4;
-  wire       [4:0]    _zz_flagUF_60;
+  wire       [4:0]    _zz_flagUF_62;
   wire                _zz_res_21;
-  wire       [28:0]   _zz_flagUF_61;
-  wire       [28:0]   _zz_flagUF_62;
-  wire                _zz_flagUF_63;
-  wire                _zz_flagUF_64;
+  wire       [28:0]   _zz_flagUF_63;
+  wire       [28:0]   _zz_flagUF_64;
+  wire                _zz_flagUF_65;
+  wire                _zz_flagUF_66;
   wire       [11:0]   _zz_when_FpUnit_l147_4;
   wire       [11:0]   _zz_when_FpUnit_l150_4;
-  reg        [26:0]   _zz_flagUF_65;
-  reg                 _zz_flagUF_66;
+  reg        [26:0]   _zz_flagUF_67;
+  reg                 _zz_flagUF_68;
   wire                when_FpUnit_l147_4;
   wire                when_FpUnit_l150_4;
   wire       [11:0]   _zz_when_FpUnit_l186_12;
-  wire                _zz_flagUF_67;
-  wire                _zz_flagUF_68;
   wire                _zz_flagUF_69;
+  wire                _zz_flagUF_70;
+  wire                _zz_flagUF_71;
   wire       [23:0]   _zz_when_FpUnit_l190_12;
   wire       [24:0]   _zz_when_FpUnit_l190_13;
   wire                _zz_when_FpUnit_l186_13;
   wire       [23:0]   _zz_when_FpUnit_l190_14;
   wire       [11:0]   _zz_when_FpUnit_l186_14;
-  wire                _zz_flagUF_70;
+  wire                _zz_flagUF_72;
   wire                when_FpUnit_l186_4;
   wire       [31:0]   _zz_res_22;
   wire       [31:0]   _zz_res_23;
@@ -23242,47 +23258,50 @@ module FpUnit (
   wire                when_FpUnit_l190_4;
   wire                when_FpUnit_l192_4;
   reg        [31:0]   _zz_res_25;
-  wire                when_FpUnit_l343;
-  wire                when_FpUnit_l434;
-  wire                when_FpUnit_l432;
+  wire                when_FpUnit_l347;
+  wire                when_FpUnit_l438;
+  wire                when_FpUnit_l436;
   wire                _zz_res_26;
   wire                _zz_res_27;
   reg        [31:0]   _zz_res_28;
-  wire                when_FpUnit_l429;
-  wire                when_FpUnit_l434_1;
-  wire                when_FpUnit_l432_1;
+  wire                when_FpUnit_l433;
+  wire                when_FpUnit_l438_1;
+  wire                when_FpUnit_l436_1;
   wire                _zz_res_29;
   wire                _zz_res_30;
   reg        [31:0]   _zz_res_31;
-  wire                when_FpUnit_l429_1;
+  wire                when_FpUnit_l433_1;
   reg        [31:0]   _zz_res_32;
   wire                _zz_res_33;
   wire                _zz_res_34;
-  reg        [31:0]   _zz_res_35;
-  reg        [9:0]    _zz_res_36;
-  wire                _zz_when_FpUnit_l397_1;
-  wire                _zz_when_FpUnit_l397_2;
-  wire       [47:0]   _zz_when_FpUnit_l88_136;
-  wire       [11:0]   _zz_when_FpUnit_l367_2;
-  wire       [11:0]   _zz_when_FpUnit_l367_3;
-  wire       [11:0]   _zz_when_FpUnit_l367_4;
-  wire       [11:0]   _zz_when_FpUnit_l367_5;
-  wire       [11:0]   _zz_when_FpUnit_l368;
-  reg        [53:0]   _zz_when_FpUnit_l88_137;
-  reg                 _zz_flagUF_71;
-  wire                when_FpUnit_l367;
-  wire                when_FpUnit_l368;
-  wire       [11:0]   _zz_when_FpUnit_l367_6;
-  wire       [11:0]   _zz_when_FpUnit_l368_1;
-  reg        [53:0]   _zz_when_FpUnit_l88_138;
-  reg                 _zz_flagUF_72;
-  wire                when_FpUnit_l367_1;
-  wire                when_FpUnit_l368_1;
-  wire       [54:0]   _zz_when_FpUnit_l88_139;
-  wire       [54:0]   _zz_when_FpUnit_l88_140;
-  wire       [55:0]   _zz_when_FpUnit_l88_141;
-  wire                _zz_when_FpUnit_l88_142;
+  wire                _zz_res_35;
+  wire                _zz_res_36;
+  wire                _zz_res_37;
+  reg        [31:0]   _zz_res_38;
+  reg        [9:0]    _zz_res_39;
+  wire                _zz_when_FpUnit_l401_1;
+  wire                _zz_when_FpUnit_l401_2;
+  wire       [47:0]   _zz_when_FpUnit_l88_138;
+  wire       [11:0]   _zz_when_FpUnit_l371_2;
+  wire       [11:0]   _zz_when_FpUnit_l371_3;
+  wire       [11:0]   _zz_when_FpUnit_l371_4;
+  wire       [11:0]   _zz_when_FpUnit_l371_5;
+  wire       [11:0]   _zz_when_FpUnit_l372;
+  reg        [53:0]   _zz_when_FpUnit_l88_139;
+  reg                 _zz_flagUF_73;
+  wire                when_FpUnit_l371;
+  wire                when_FpUnit_l372;
+  wire       [11:0]   _zz_when_FpUnit_l371_6;
+  wire       [11:0]   _zz_when_FpUnit_l372_1;
+  reg        [53:0]   _zz_when_FpUnit_l88_140;
+  reg                 _zz_flagUF_74;
+  wire                when_FpUnit_l371_1;
+  wire                when_FpUnit_l372_1;
+  wire       [54:0]   _zz_when_FpUnit_l88_141;
+  wire       [54:0]   _zz_when_FpUnit_l88_142;
   wire       [55:0]   _zz_when_FpUnit_l88_143;
+  wire                _zz_when_FpUnit_l88_144;
+  wire       [55:0]   _zz_when_FpUnit_l88_145;
   reg        [5:0]    _zz_when_FpUnit_l95_5;
   wire                when_FpUnit_l88_163;
   wire                when_FpUnit_l88_164;
@@ -23340,66 +23359,66 @@ module FpUnit (
   wire                when_FpUnit_l88_216;
   wire                when_FpUnit_l88_217;
   wire                when_FpUnit_l88_218;
-  reg        [26:0]   _zz_flagUF_73;
-  reg                 _zz_flagUF_74;
-  wire       [11:0]   _zz_flagUF_75;
+  reg        [26:0]   _zz_flagUF_75;
+  reg                 _zz_flagUF_76;
+  wire       [11:0]   _zz_flagUF_77;
   wire                when_FpUnit_l94_5;
   wire                when_FpUnit_l95_5;
-  wire       [5:0]    _zz_flagUF_76;
-  wire       [28:0]   _zz_flagUF_77;
-  wire       [28:0]   _zz_flagUF_78;
-  wire                _zz_flagUF_79;
-  wire                _zz_flagUF_80;
+  wire       [5:0]    _zz_flagUF_78;
+  wire       [28:0]   _zz_flagUF_79;
+  wire       [28:0]   _zz_flagUF_80;
+  wire                _zz_flagUF_81;
+  wire                _zz_flagUF_82;
   wire       [11:0]   _zz_when_FpUnit_l147_5;
   wire       [11:0]   _zz_when_FpUnit_l150_5;
-  reg        [26:0]   _zz_flagUF_81;
-  reg                 _zz_flagUF_82;
+  reg        [26:0]   _zz_flagUF_83;
+  reg                 _zz_flagUF_84;
   wire                when_FpUnit_l147_5;
   wire                when_FpUnit_l150_5;
   wire       [11:0]   _zz_when_FpUnit_l186_15;
-  wire                _zz_flagUF_83;
-  wire                _zz_flagUF_84;
   wire                _zz_flagUF_85;
+  wire                _zz_flagUF_86;
+  wire                _zz_flagUF_87;
   wire       [23:0]   _zz_when_FpUnit_l190_15;
   wire       [24:0]   _zz_when_FpUnit_l190_16;
   wire                _zz_when_FpUnit_l186_16;
   wire       [23:0]   _zz_when_FpUnit_l190_17;
   wire       [11:0]   _zz_when_FpUnit_l186_17;
-  wire                _zz_flagUF_86;
+  wire                _zz_flagUF_88;
   wire                when_FpUnit_l186_5;
-  wire       [31:0]   _zz_res_37;
-  wire       [31:0]   _zz_res_38;
-  reg        [31:0]   _zz_res_39;
+  wire       [31:0]   _zz_res_40;
+  wire       [31:0]   _zz_res_41;
+  reg        [31:0]   _zz_res_42;
   wire                when_FpUnit_l190_5;
   wire                when_FpUnit_l192_5;
-  reg        [31:0]   _zz_res_40;
-  wire                when_FpUnit_l395;
-  wire                when_FpUnit_l396;
-  wire                when_FpUnit_l397;
-  wire                when_FpUnit_l398;
-  wire                _zz_when_FpUnit_l397_3;
-  wire                _zz_when_FpUnit_l397_4;
-  wire       [47:0]   _zz_when_FpUnit_l88_144;
-  wire       [11:0]   _zz_when_FpUnit_l367_7;
-  wire       [11:0]   _zz_when_FpUnit_l367_8;
-  wire       [11:0]   _zz_when_FpUnit_l367_9;
-  wire       [11:0]   _zz_when_FpUnit_l367_10;
-  wire       [11:0]   _zz_when_FpUnit_l368_2;
-  reg        [53:0]   _zz_when_FpUnit_l88_145;
-  reg                 _zz_flagUF_87;
-  wire                when_FpUnit_l367_2;
-  wire                when_FpUnit_l368_2;
-  wire       [11:0]   _zz_when_FpUnit_l367_11;
-  wire       [11:0]   _zz_when_FpUnit_l368_3;
-  reg        [53:0]   _zz_when_FpUnit_l88_146;
-  reg                 _zz_flagUF_88;
-  wire                when_FpUnit_l367_3;
-  wire                when_FpUnit_l368_3;
-  wire       [54:0]   _zz_when_FpUnit_l88_147;
-  wire       [54:0]   _zz_when_FpUnit_l88_148;
-  wire       [55:0]   _zz_when_FpUnit_l88_149;
-  wire                _zz_when_FpUnit_l88_150;
+  reg        [31:0]   _zz_res_43;
+  wire                when_FpUnit_l399;
+  wire                when_FpUnit_l400;
+  wire                when_FpUnit_l401;
+  wire                when_FpUnit_l402;
+  wire                _zz_when_FpUnit_l401_3;
+  wire                _zz_when_FpUnit_l401_4;
+  wire       [47:0]   _zz_when_FpUnit_l88_146;
+  wire       [11:0]   _zz_when_FpUnit_l371_7;
+  wire       [11:0]   _zz_when_FpUnit_l371_8;
+  wire       [11:0]   _zz_when_FpUnit_l371_9;
+  wire       [11:0]   _zz_when_FpUnit_l371_10;
+  wire       [11:0]   _zz_when_FpUnit_l372_2;
+  reg        [53:0]   _zz_when_FpUnit_l88_147;
+  reg                 _zz_flagUF_89;
+  wire                when_FpUnit_l371_2;
+  wire                when_FpUnit_l372_2;
+  wire       [11:0]   _zz_when_FpUnit_l371_11;
+  wire       [11:0]   _zz_when_FpUnit_l372_3;
+  reg        [53:0]   _zz_when_FpUnit_l88_148;
+  reg                 _zz_flagUF_90;
+  wire                when_FpUnit_l371_3;
+  wire                when_FpUnit_l372_3;
+  wire       [54:0]   _zz_when_FpUnit_l88_149;
+  wire       [54:0]   _zz_when_FpUnit_l88_150;
   wire       [55:0]   _zz_when_FpUnit_l88_151;
+  wire                _zz_when_FpUnit_l88_152;
+  wire       [55:0]   _zz_when_FpUnit_l88_153;
   reg        [5:0]    _zz_when_FpUnit_l95_6;
   wire                when_FpUnit_l88_219;
   wire                when_FpUnit_l88_220;
@@ -23457,66 +23476,66 @@ module FpUnit (
   wire                when_FpUnit_l88_272;
   wire                when_FpUnit_l88_273;
   wire                when_FpUnit_l88_274;
-  reg        [26:0]   _zz_flagUF_89;
-  reg                 _zz_flagUF_90;
-  wire       [11:0]   _zz_flagUF_91;
+  reg        [26:0]   _zz_flagUF_91;
+  reg                 _zz_flagUF_92;
+  wire       [11:0]   _zz_flagUF_93;
   wire                when_FpUnit_l94_6;
   wire                when_FpUnit_l95_6;
-  wire       [5:0]    _zz_flagUF_92;
-  wire       [28:0]   _zz_flagUF_93;
-  wire       [28:0]   _zz_flagUF_94;
-  wire                _zz_flagUF_95;
-  wire                _zz_flagUF_96;
+  wire       [5:0]    _zz_flagUF_94;
+  wire       [28:0]   _zz_flagUF_95;
+  wire       [28:0]   _zz_flagUF_96;
+  wire                _zz_flagUF_97;
+  wire                _zz_flagUF_98;
   wire       [11:0]   _zz_when_FpUnit_l147_6;
   wire       [11:0]   _zz_when_FpUnit_l150_6;
-  reg        [26:0]   _zz_flagUF_97;
-  reg                 _zz_flagUF_98;
+  reg        [26:0]   _zz_flagUF_99;
+  reg                 _zz_flagUF_100;
   wire                when_FpUnit_l147_6;
   wire                when_FpUnit_l150_6;
   wire       [11:0]   _zz_when_FpUnit_l186_18;
-  wire                _zz_flagUF_99;
-  wire                _zz_flagUF_100;
   wire                _zz_flagUF_101;
+  wire                _zz_flagUF_102;
+  wire                _zz_flagUF_103;
   wire       [23:0]   _zz_when_FpUnit_l190_18;
   wire       [24:0]   _zz_when_FpUnit_l190_19;
   wire                _zz_when_FpUnit_l186_19;
   wire       [23:0]   _zz_when_FpUnit_l190_20;
   wire       [11:0]   _zz_when_FpUnit_l186_20;
-  wire                _zz_flagUF_102;
+  wire                _zz_flagUF_104;
   wire                when_FpUnit_l186_6;
-  wire       [31:0]   _zz_res_41;
-  wire       [31:0]   _zz_res_42;
-  reg        [31:0]   _zz_res_43;
+  wire       [31:0]   _zz_res_44;
+  wire       [31:0]   _zz_res_45;
+  reg        [31:0]   _zz_res_46;
   wire                when_FpUnit_l190_6;
   wire                when_FpUnit_l192_6;
-  reg        [31:0]   _zz_res_44;
-  wire                when_FpUnit_l395_1;
-  wire                when_FpUnit_l396_1;
-  wire                when_FpUnit_l397_1;
-  wire                when_FpUnit_l398_1;
-  wire                _zz_when_FpUnit_l397_5;
-  wire                _zz_when_FpUnit_l397_6;
-  wire       [47:0]   _zz_when_FpUnit_l88_152;
-  wire       [11:0]   _zz_when_FpUnit_l367_12;
-  wire       [11:0]   _zz_when_FpUnit_l367_13;
-  wire       [11:0]   _zz_when_FpUnit_l367_14;
-  wire       [11:0]   _zz_when_FpUnit_l367_15;
-  wire       [11:0]   _zz_when_FpUnit_l368_4;
-  reg        [53:0]   _zz_when_FpUnit_l88_153;
-  reg                 _zz_flagUF_103;
-  wire                when_FpUnit_l367_4;
-  wire                when_FpUnit_l368_4;
-  wire       [11:0]   _zz_when_FpUnit_l367_16;
-  wire       [11:0]   _zz_when_FpUnit_l368_5;
-  reg        [53:0]   _zz_when_FpUnit_l88_154;
-  reg                 _zz_flagUF_104;
-  wire                when_FpUnit_l367_5;
-  wire                when_FpUnit_l368_5;
-  wire       [54:0]   _zz_when_FpUnit_l88_155;
-  wire       [54:0]   _zz_when_FpUnit_l88_156;
-  wire       [55:0]   _zz_when_FpUnit_l88_157;
-  wire                _zz_when_FpUnit_l88_158;
+  reg        [31:0]   _zz_res_47;
+  wire                when_FpUnit_l399_1;
+  wire                when_FpUnit_l400_1;
+  wire                when_FpUnit_l401_1;
+  wire                when_FpUnit_l402_1;
+  wire                _zz_when_FpUnit_l401_5;
+  wire                _zz_when_FpUnit_l401_6;
+  wire       [47:0]   _zz_when_FpUnit_l88_154;
+  wire       [11:0]   _zz_when_FpUnit_l371_12;
+  wire       [11:0]   _zz_when_FpUnit_l371_13;
+  wire       [11:0]   _zz_when_FpUnit_l371_14;
+  wire       [11:0]   _zz_when_FpUnit_l371_15;
+  wire       [11:0]   _zz_when_FpUnit_l372_4;
+  reg        [53:0]   _zz_when_FpUnit_l88_155;
+  reg                 _zz_flagUF_105;
+  wire                when_FpUnit_l371_4;
+  wire                when_FpUnit_l372_4;
+  wire       [11:0]   _zz_when_FpUnit_l371_16;
+  wire       [11:0]   _zz_when_FpUnit_l372_5;
+  reg        [53:0]   _zz_when_FpUnit_l88_156;
+  reg                 _zz_flagUF_106;
+  wire                when_FpUnit_l371_5;
+  wire                when_FpUnit_l372_5;
+  wire       [54:0]   _zz_when_FpUnit_l88_157;
+  wire       [54:0]   _zz_when_FpUnit_l88_158;
   wire       [55:0]   _zz_when_FpUnit_l88_159;
+  wire                _zz_when_FpUnit_l88_160;
+  wire       [55:0]   _zz_when_FpUnit_l88_161;
   reg        [5:0]    _zz_when_FpUnit_l95_7;
   wire                when_FpUnit_l88_275;
   wire                when_FpUnit_l88_276;
@@ -23574,66 +23593,66 @@ module FpUnit (
   wire                when_FpUnit_l88_328;
   wire                when_FpUnit_l88_329;
   wire                when_FpUnit_l88_330;
-  reg        [26:0]   _zz_flagUF_105;
-  reg                 _zz_flagUF_106;
-  wire       [11:0]   _zz_flagUF_107;
+  reg        [26:0]   _zz_flagUF_107;
+  reg                 _zz_flagUF_108;
+  wire       [11:0]   _zz_flagUF_109;
   wire                when_FpUnit_l94_7;
   wire                when_FpUnit_l95_7;
-  wire       [5:0]    _zz_flagUF_108;
-  wire       [28:0]   _zz_flagUF_109;
-  wire       [28:0]   _zz_flagUF_110;
-  wire                _zz_flagUF_111;
-  wire                _zz_flagUF_112;
+  wire       [5:0]    _zz_flagUF_110;
+  wire       [28:0]   _zz_flagUF_111;
+  wire       [28:0]   _zz_flagUF_112;
+  wire                _zz_flagUF_113;
+  wire                _zz_flagUF_114;
   wire       [11:0]   _zz_when_FpUnit_l147_7;
   wire       [11:0]   _zz_when_FpUnit_l150_7;
-  reg        [26:0]   _zz_flagUF_113;
-  reg                 _zz_flagUF_114;
+  reg        [26:0]   _zz_flagUF_115;
+  reg                 _zz_flagUF_116;
   wire                when_FpUnit_l147_7;
   wire                when_FpUnit_l150_7;
   wire       [11:0]   _zz_when_FpUnit_l186_21;
-  wire                _zz_flagUF_115;
-  wire                _zz_flagUF_116;
   wire                _zz_flagUF_117;
+  wire                _zz_flagUF_118;
+  wire                _zz_flagUF_119;
   wire       [23:0]   _zz_when_FpUnit_l190_21;
   wire       [24:0]   _zz_when_FpUnit_l190_22;
   wire                _zz_when_FpUnit_l186_22;
   wire       [23:0]   _zz_when_FpUnit_l190_23;
   wire       [11:0]   _zz_when_FpUnit_l186_23;
-  wire                _zz_flagUF_118;
+  wire                _zz_flagUF_120;
   wire                when_FpUnit_l186_7;
-  wire       [31:0]   _zz_res_45;
-  wire       [31:0]   _zz_res_46;
-  reg        [31:0]   _zz_res_47;
+  wire       [31:0]   _zz_res_48;
+  wire       [31:0]   _zz_res_49;
+  reg        [31:0]   _zz_res_50;
   wire                when_FpUnit_l190_7;
   wire                when_FpUnit_l192_7;
-  reg        [31:0]   _zz_res_48;
-  wire                when_FpUnit_l395_2;
-  wire                when_FpUnit_l396_2;
-  wire                when_FpUnit_l397_2;
-  wire                when_FpUnit_l398_2;
-  wire                _zz_when_FpUnit_l397_7;
-  wire                _zz_when_FpUnit_l397_8;
-  wire       [47:0]   _zz_when_FpUnit_l88_160;
-  wire       [11:0]   _zz_when_FpUnit_l367_17;
-  wire       [11:0]   _zz_when_FpUnit_l367_18;
-  wire       [11:0]   _zz_when_FpUnit_l367_19;
-  wire       [11:0]   _zz_when_FpUnit_l367_20;
-  wire       [11:0]   _zz_when_FpUnit_l368_6;
-  reg        [53:0]   _zz_when_FpUnit_l88_161;
-  reg                 _zz_flagUF_119;
-  wire                when_FpUnit_l367_6;
-  wire                when_FpUnit_l368_6;
-  wire       [11:0]   _zz_when_FpUnit_l367_21;
-  wire       [11:0]   _zz_when_FpUnit_l368_7;
-  reg        [53:0]   _zz_when_FpUnit_l88_162;
-  reg                 _zz_flagUF_120;
-  wire                when_FpUnit_l367_7;
-  wire                when_FpUnit_l368_7;
-  wire       [54:0]   _zz_when_FpUnit_l88_163;
-  wire       [54:0]   _zz_when_FpUnit_l88_164;
-  wire       [55:0]   _zz_when_FpUnit_l88_165;
-  wire                _zz_when_FpUnit_l88_166;
+  reg        [31:0]   _zz_res_51;
+  wire                when_FpUnit_l399_2;
+  wire                when_FpUnit_l400_2;
+  wire                when_FpUnit_l401_2;
+  wire                when_FpUnit_l402_2;
+  wire                _zz_when_FpUnit_l401_7;
+  wire                _zz_when_FpUnit_l401_8;
+  wire       [47:0]   _zz_when_FpUnit_l88_162;
+  wire       [11:0]   _zz_when_FpUnit_l371_17;
+  wire       [11:0]   _zz_when_FpUnit_l371_18;
+  wire       [11:0]   _zz_when_FpUnit_l371_19;
+  wire       [11:0]   _zz_when_FpUnit_l371_20;
+  wire       [11:0]   _zz_when_FpUnit_l372_6;
+  reg        [53:0]   _zz_when_FpUnit_l88_163;
+  reg                 _zz_flagUF_121;
+  wire                when_FpUnit_l371_6;
+  wire                when_FpUnit_l372_6;
+  wire       [11:0]   _zz_when_FpUnit_l371_21;
+  wire       [11:0]   _zz_when_FpUnit_l372_7;
+  reg        [53:0]   _zz_when_FpUnit_l88_164;
+  reg                 _zz_flagUF_122;
+  wire                when_FpUnit_l371_7;
+  wire                when_FpUnit_l372_7;
+  wire       [54:0]   _zz_when_FpUnit_l88_165;
+  wire       [54:0]   _zz_when_FpUnit_l88_166;
   wire       [55:0]   _zz_when_FpUnit_l88_167;
+  wire                _zz_when_FpUnit_l88_168;
+  wire       [55:0]   _zz_when_FpUnit_l88_169;
   reg        [5:0]    _zz_when_FpUnit_l95_8;
   wire                when_FpUnit_l88_331;
   wire                when_FpUnit_l88_332;
@@ -23691,90 +23710,90 @@ module FpUnit (
   wire                when_FpUnit_l88_384;
   wire                when_FpUnit_l88_385;
   wire                when_FpUnit_l88_386;
-  reg        [26:0]   _zz_flagUF_121;
-  reg                 _zz_flagUF_122;
-  wire       [11:0]   _zz_flagUF_123;
+  reg        [26:0]   _zz_flagUF_123;
+  reg                 _zz_flagUF_124;
+  wire       [11:0]   _zz_flagUF_125;
   wire                when_FpUnit_l94_8;
   wire                when_FpUnit_l95_8;
-  wire       [5:0]    _zz_flagUF_124;
-  wire       [28:0]   _zz_flagUF_125;
-  wire       [28:0]   _zz_flagUF_126;
-  wire                _zz_flagUF_127;
-  wire                _zz_flagUF_128;
+  wire       [5:0]    _zz_flagUF_126;
+  wire       [28:0]   _zz_flagUF_127;
+  wire       [28:0]   _zz_flagUF_128;
+  wire                _zz_flagUF_129;
+  wire                _zz_flagUF_130;
   wire       [11:0]   _zz_when_FpUnit_l147_8;
   wire       [11:0]   _zz_when_FpUnit_l150_8;
-  reg        [26:0]   _zz_flagUF_129;
-  reg                 _zz_flagUF_130;
+  reg        [26:0]   _zz_flagUF_131;
+  reg                 _zz_flagUF_132;
   wire                when_FpUnit_l147_8;
   wire                when_FpUnit_l150_8;
   wire       [11:0]   _zz_when_FpUnit_l186_24;
-  wire                _zz_flagUF_131;
-  wire                _zz_flagUF_132;
   wire                _zz_flagUF_133;
+  wire                _zz_flagUF_134;
+  wire                _zz_flagUF_135;
   wire       [23:0]   _zz_when_FpUnit_l190_24;
   wire       [24:0]   _zz_when_FpUnit_l190_25;
   wire                _zz_when_FpUnit_l186_25;
   wire       [23:0]   _zz_when_FpUnit_l190_26;
   wire       [11:0]   _zz_when_FpUnit_l186_26;
-  wire                _zz_flagUF_134;
+  wire                _zz_flagUF_136;
   wire                when_FpUnit_l186_8;
-  wire       [31:0]   _zz_res_49;
-  wire       [31:0]   _zz_res_50;
-  reg        [31:0]   _zz_res_51;
+  wire       [31:0]   _zz_res_52;
+  wire       [31:0]   _zz_res_53;
+  reg        [31:0]   _zz_res_54;
   wire                when_FpUnit_l190_8;
   wire                when_FpUnit_l192_8;
-  reg        [31:0]   _zz_res_52;
-  wire                when_FpUnit_l395_3;
-  wire                when_FpUnit_l396_3;
-  wire                when_FpUnit_l397_3;
-  wire                when_FpUnit_l398_3;
-  wire       [11:0]   _zz_when_FpUnit_l485;
-  reg        [33:0]   _zz_when_FpUnit_l512;
+  reg        [31:0]   _zz_res_55;
+  wire                when_FpUnit_l399_3;
+  wire                when_FpUnit_l400_3;
+  wire                when_FpUnit_l401_3;
+  wire                when_FpUnit_l402_3;
+  wire       [11:0]   _zz_when_FpUnit_l496;
+  reg        [33:0]   _zz_when_FpUnit_l523;
   reg                 _zz_flagNX;
-  wire                when_FpUnit_l485;
+  wire                when_FpUnit_l496;
   wire       [11:0]   _zz_flagNX_1;
-  wire                when_FpUnit_l488;
-  wire                when_FpUnit_l491;
-  wire       [33:0]   _zz_when_FpUnit_l512_1;
-  wire                when_FpUnit_l512;
-  reg        [31:0]   _zz_res_53;
-  wire                when_FpUnit_l517;
-  wire       [11:0]   _zz_when_FpUnit_l485_1;
-  reg        [33:0]   _zz_when_FpUnit_l512_2;
+  wire                when_FpUnit_l499;
+  wire                when_FpUnit_l502;
+  wire       [33:0]   _zz_when_FpUnit_l523_1;
+  wire                when_FpUnit_l523;
+  reg        [31:0]   _zz_res_56;
+  wire                when_FpUnit_l528;
+  wire       [11:0]   _zz_when_FpUnit_l496_1;
+  reg        [33:0]   _zz_when_FpUnit_l523_2;
   reg                 _zz_flagNX_2;
-  wire                when_FpUnit_l485_1;
+  wire                when_FpUnit_l496_1;
   wire       [11:0]   _zz_flagNX_3;
-  wire                when_FpUnit_l488_1;
-  wire                when_FpUnit_l491_1;
-  wire       [33:0]   _zz_when_FpUnit_l512_3;
-  wire                when_FpUnit_l512_1;
-  reg        [31:0]   _zz_res_54;
-  wire                when_FpUnit_l517_1;
-  wire       [11:0]   _zz_when_FpUnit_l485_2;
-  reg        [65:0]   _zz_when_FpUnit_l512_4;
+  wire                when_FpUnit_l499_1;
+  wire                when_FpUnit_l502_1;
+  wire       [33:0]   _zz_when_FpUnit_l523_3;
+  wire                when_FpUnit_l523_1;
+  reg        [31:0]   _zz_res_57;
+  wire                when_FpUnit_l528_1;
+  wire       [11:0]   _zz_when_FpUnit_l496_2;
+  reg        [65:0]   _zz_when_FpUnit_l523_4;
   reg                 _zz_flagNX_4;
-  wire                when_FpUnit_l485_2;
+  wire                when_FpUnit_l496_2;
   wire       [11:0]   _zz_flagNX_5;
-  wire                when_FpUnit_l488_2;
-  wire                when_FpUnit_l491_2;
-  wire       [65:0]   _zz_when_FpUnit_l512_5;
-  wire                when_FpUnit_l512_2;
-  reg        [63:0]   _zz_res_55;
-  wire                when_FpUnit_l517_2;
-  wire       [11:0]   _zz_when_FpUnit_l485_3;
-  reg        [65:0]   _zz_when_FpUnit_l512_6;
+  wire                when_FpUnit_l499_2;
+  wire                when_FpUnit_l502_2;
+  wire       [65:0]   _zz_when_FpUnit_l523_5;
+  wire                when_FpUnit_l523_2;
+  reg        [63:0]   _zz_res_58;
+  wire                when_FpUnit_l528_2;
+  wire       [11:0]   _zz_when_FpUnit_l496_3;
+  reg        [65:0]   _zz_when_FpUnit_l523_6;
   reg                 _zz_flagNX_6;
-  wire                when_FpUnit_l485_3;
+  wire                when_FpUnit_l496_3;
   wire       [11:0]   _zz_flagNX_7;
-  wire                when_FpUnit_l488_3;
-  wire                when_FpUnit_l491_3;
-  wire       [65:0]   _zz_when_FpUnit_l512_7;
-  wire                when_FpUnit_l512_3;
-  reg        [63:0]   _zz_res_56;
-  wire                when_FpUnit_l517_3;
-  wire                _zz_res_57;
-  wire       [31:0]   _zz_when_FpUnit_l88_168;
-  wire       [55:0]   _zz_when_FpUnit_l88_169;
+  wire                when_FpUnit_l499_3;
+  wire                when_FpUnit_l502_3;
+  wire       [65:0]   _zz_when_FpUnit_l523_7;
+  wire                when_FpUnit_l523_3;
+  reg        [63:0]   _zz_res_59;
+  wire                when_FpUnit_l528_3;
+  wire                _zz_res_60;
+  wire       [31:0]   _zz_when_FpUnit_l88_170;
+  wire       [55:0]   _zz_when_FpUnit_l88_171;
   reg        [5:0]    _zz_when_FpUnit_l95_9;
   wire                when_FpUnit_l88_387;
   wire                when_FpUnit_l88_388;
@@ -23858,16 +23877,16 @@ module FpUnit (
   wire       [23:0]   _zz_when_FpUnit_l190_30;
   wire       [11:0]   _zz_when_FpUnit_l186_29;
   wire                when_FpUnit_l186_9;
-  wire       [31:0]   _zz_res_58;
-  wire       [31:0]   _zz_res_59;
-  reg        [31:0]   _zz_res_60;
+  wire       [31:0]   _zz_res_61;
+  wire       [31:0]   _zz_res_62;
+  reg        [31:0]   _zz_res_63;
   wire                when_FpUnit_l190_9;
   wire                when_FpUnit_l192_9;
-  reg        [31:0]   _zz_res_61;
-  wire                when_FpUnit_l536;
-  wire                _zz_res_62;
-  wire       [31:0]   _zz_when_FpUnit_l88_170;
-  wire       [55:0]   _zz_when_FpUnit_l88_171;
+  reg        [31:0]   _zz_res_64;
+  wire                when_FpUnit_l547;
+  wire                _zz_res_65;
+  wire       [31:0]   _zz_when_FpUnit_l88_172;
+  wire       [55:0]   _zz_when_FpUnit_l88_173;
   reg        [5:0]    _zz_when_FpUnit_l95_10;
   wire                when_FpUnit_l88_443;
   wire                when_FpUnit_l88_444;
@@ -23951,16 +23970,16 @@ module FpUnit (
   wire       [23:0]   _zz_when_FpUnit_l190_34;
   wire       [11:0]   _zz_when_FpUnit_l186_32;
   wire                when_FpUnit_l186_10;
-  wire       [31:0]   _zz_res_63;
-  wire       [31:0]   _zz_res_64;
-  reg        [31:0]   _zz_res_65;
+  wire       [31:0]   _zz_res_66;
+  wire       [31:0]   _zz_res_67;
+  reg        [31:0]   _zz_res_68;
   wire                when_FpUnit_l190_10;
   wire                when_FpUnit_l192_10;
-  reg        [31:0]   _zz_res_66;
-  wire                when_FpUnit_l536_1;
-  wire                _zz_res_67;
-  wire       [63:0]   _zz_when_FpUnit_l88_172;
-  wire       [87:0]   _zz_when_FpUnit_l88_173;
+  reg        [31:0]   _zz_res_69;
+  wire                when_FpUnit_l547_1;
+  wire                _zz_res_70;
+  wire       [63:0]   _zz_when_FpUnit_l88_174;
+  wire       [87:0]   _zz_when_FpUnit_l88_175;
   reg        [6:0]    _zz_when_FpUnit_l95_11;
   wire                when_FpUnit_l88_499;
   wire                when_FpUnit_l88_500;
@@ -24076,16 +24095,16 @@ module FpUnit (
   wire       [23:0]   _zz_when_FpUnit_l190_38;
   wire       [11:0]   _zz_when_FpUnit_l186_35;
   wire                when_FpUnit_l186_11;
-  wire       [31:0]   _zz_res_68;
-  wire       [31:0]   _zz_res_69;
-  reg        [31:0]   _zz_res_70;
+  wire       [31:0]   _zz_res_71;
+  wire       [31:0]   _zz_res_72;
+  reg        [31:0]   _zz_res_73;
   wire                when_FpUnit_l190_11;
   wire                when_FpUnit_l192_11;
-  reg        [31:0]   _zz_res_71;
-  wire                when_FpUnit_l536_2;
-  wire                _zz_res_72;
-  wire       [63:0]   _zz_when_FpUnit_l88_174;
-  wire       [87:0]   _zz_when_FpUnit_l88_175;
+  reg        [31:0]   _zz_res_74;
+  wire                when_FpUnit_l547_2;
+  wire                _zz_res_75;
+  wire       [63:0]   _zz_when_FpUnit_l88_176;
+  wire       [87:0]   _zz_when_FpUnit_l88_177;
   reg        [6:0]    _zz_when_FpUnit_l95_12;
   wire                when_FpUnit_l88_587;
   wire                when_FpUnit_l88_588;
@@ -24201,13 +24220,13 @@ module FpUnit (
   wire       [23:0]   _zz_when_FpUnit_l190_42;
   wire       [11:0]   _zz_when_FpUnit_l186_38;
   wire                when_FpUnit_l186_12;
-  wire       [31:0]   _zz_res_73;
-  wire       [31:0]   _zz_res_74;
-  reg        [31:0]   _zz_res_75;
+  wire       [31:0]   _zz_res_76;
+  wire       [31:0]   _zz_res_77;
+  reg        [31:0]   _zz_res_78;
   wire                when_FpUnit_l190_12;
   wire                when_FpUnit_l192_12;
-  reg        [31:0]   _zz_res_76;
-  wire                when_FpUnit_l536_3;
+  reg        [31:0]   _zz_res_79;
+  wire                when_FpUnit_l547_3;
   reg        [4:0]    _zz_when_FpUnit_l95_13;
   wire                when_FpUnit_l88_675;
   wire                when_FpUnit_l88_676;
@@ -24233,47 +24252,47 @@ module FpUnit (
   wire                when_FpUnit_l88_696;
   wire                when_FpUnit_l88_697;
   wire                when_FpUnit_l88_698;
-  reg        [26:0]   _zz_flagUF_135;
-  reg                 _zz_flagUF_136;
-  wire       [11:0]   _zz_flagUF_137;
+  reg        [26:0]   _zz_flagUF_137;
+  reg                 _zz_flagUF_138;
+  wire       [11:0]   _zz_flagUF_139;
   wire                when_FpUnit_l94_13;
   wire                when_FpUnit_l95_13;
-  wire       [4:0]    _zz_flagUF_138;
-  wire       [28:0]   _zz_flagUF_139;
-  wire       [28:0]   _zz_flagUF_140;
-  wire                _zz_flagUF_141;
-  wire                _zz_flagUF_142;
+  wire       [4:0]    _zz_flagUF_140;
+  wire       [28:0]   _zz_flagUF_141;
+  wire       [28:0]   _zz_flagUF_142;
+  wire                _zz_flagUF_143;
+  wire                _zz_flagUF_144;
   wire       [11:0]   _zz_when_FpUnit_l147_17;
   wire       [11:0]   _zz_when_FpUnit_l150_13;
-  reg        [26:0]   _zz_flagUF_143;
-  reg                 _zz_flagUF_144;
+  reg        [26:0]   _zz_flagUF_145;
+  reg                 _zz_flagUF_146;
   wire                when_FpUnit_l147_13;
   wire                when_FpUnit_l150_13;
   wire       [11:0]   _zz_when_FpUnit_l186_39;
-  wire                _zz_flagUF_145;
-  wire                _zz_flagUF_146;
   wire                _zz_flagUF_147;
+  wire                _zz_flagUF_148;
+  wire                _zz_flagUF_149;
   wire       [23:0]   _zz_when_FpUnit_l190_43;
   wire       [24:0]   _zz_when_FpUnit_l190_44;
   wire                _zz_when_FpUnit_l186_40;
   wire       [23:0]   _zz_when_FpUnit_l190_45;
   wire       [11:0]   _zz_when_FpUnit_l186_41;
-  wire                _zz_flagUF_148;
+  wire                _zz_flagUF_150;
   wire                when_FpUnit_l186_13;
-  wire       [31:0]   _zz_res_77;
-  wire       [31:0]   _zz_res_78;
-  reg        [31:0]   _zz_res_79;
+  wire       [31:0]   _zz_res_80;
+  wire       [31:0]   _zz_res_81;
+  reg        [31:0]   _zz_res_82;
   wire                when_FpUnit_l190_13;
   wire                when_FpUnit_l192_13;
-  reg        [31:0]   _zz_res_80;
-  wire                _zz_res_81;
-  wire       [7:0]    _zz_when_FpUnit_l563;
+  reg        [31:0]   _zz_res_83;
+  wire                _zz_res_84;
+  wire       [7:0]    _zz_when_FpUnit_l574;
   wire       [22:0]   _zz_flagNV_3;
-  wire                when_FpUnit_l563;
-  wire                when_FpUnit_l562;
-  wire                when_FpUnit_l561;
-  wire                _zz_when_FpUnit_l88_176;
-  wire       [23:0]   _zz_when_FpUnit_l88_177;
+  wire                when_FpUnit_l574;
+  wire                when_FpUnit_l573;
+  wire                when_FpUnit_l572;
+  wire                _zz_when_FpUnit_l88_178;
+  wire       [23:0]   _zz_when_FpUnit_l88_179;
   reg        [4:0]    _zz_when_FpUnit_l95_14;
   wire                when_FpUnit_l88_699;
   wire                when_FpUnit_l88_700;
@@ -24325,68 +24344,71 @@ module FpUnit (
   wire       [23:0]   _zz_when_FpUnit_l190_60;
   wire       [11:0]   _zz_when_FpUnit_l186_44;
   wire                when_FpUnit_l186_14;
-  wire       [31:0]   _zz_res_82;
-  wire       [31:0]   _zz_res_83;
-  reg        [31:0]   _zz_res_84;
+  wire       [31:0]   _zz_res_85;
+  wire       [31:0]   _zz_res_86;
+  reg        [31:0]   _zz_res_87;
   wire                when_FpUnit_l190_14;
   wire                when_FpUnit_l192_14;
-  reg        [31:0]   _zz_res_85;
+  reg        [31:0]   _zz_res_88;
 
   assign _zz__zz_when_FpUnit_l218 = ($signed(_zz__zz_when_FpUnit_l218_1) - $signed(10'h07f));
   assign _zz__zz_when_FpUnit_l218_1 = _zz__zz_when_FpUnit_l218_2;
-  assign _zz__zz_when_FpUnit_l218_3 = _zz_when_FpUnit_l308;
+  assign _zz__zz_when_FpUnit_l218_3 = _zz_when_FpUnit_l312;
   assign _zz__zz_when_FpUnit_l218_2 = {2'd0, _zz__zz_when_FpUnit_l218_3};
-  assign _zz__zz_when_FpUnit_l88 = {1'd0, _zz_when_FpUnit_l308_1};
+  assign _zz__zz_when_FpUnit_l88 = {1'd0, _zz_when_FpUnit_l312_1};
   assign _zz__zz_when_FpUnit_l218_1_1 = ($signed(_zz__zz_when_FpUnit_l218_1_2) - $signed(10'h07f));
   assign _zz__zz_when_FpUnit_l218_1_2 = _zz__zz_when_FpUnit_l218_1_3;
-  assign _zz__zz_when_FpUnit_l218_1_4 = _zz_when_FpUnit_l305;
+  assign _zz__zz_when_FpUnit_l218_1_4 = _zz_when_FpUnit_l309;
   assign _zz__zz_when_FpUnit_l218_1_3 = {2'd0, _zz__zz_when_FpUnit_l218_1_4};
-  assign _zz__zz_when_FpUnit_l88_1 = {1'd0, _zz_when_FpUnit_l305_1};
-  assign _zz__zz_when_FpUnit_l367_1 = ($signed(_zz__zz_when_FpUnit_l367_1_1) - $signed(10'h07f));
-  assign _zz__zz_when_FpUnit_l367_1_1 = _zz__zz_when_FpUnit_l367_1_2;
-  assign _zz__zz_when_FpUnit_l367_1_3 = _zz_when_FpUnit_l399;
-  assign _zz__zz_when_FpUnit_l367_1_2 = {2'd0, _zz__zz_when_FpUnit_l367_1_3};
-  assign _zz__zz_when_FpUnit_l88_2 = {1'd0, _zz_when_FpUnit_l399_1};
-  assign _zz_res_86 = 32'h7fc00000;
+  assign _zz__zz_when_FpUnit_l88_1 = {1'd0, _zz_when_FpUnit_l309_1};
+  assign _zz__zz_when_FpUnit_l371_1 = ($signed(_zz__zz_when_FpUnit_l371_1_1) - $signed(10'h07f));
+  assign _zz__zz_when_FpUnit_l371_1_1 = _zz__zz_when_FpUnit_l371_1_2;
+  assign _zz__zz_when_FpUnit_l371_1_3 = _zz_when_FpUnit_l403;
+  assign _zz__zz_when_FpUnit_l371_1_2 = {2'd0, _zz__zz_when_FpUnit_l371_1_3};
+  assign _zz__zz_when_FpUnit_l88_2 = {1'd0, _zz_when_FpUnit_l403_1};
+  assign _zz_res_89 = 32'h7fc00000;
   assign _zz__zz_when_FpUnit_l88_5 = ({3'd0,_zz__zz_when_FpUnit_l88_5_1} <<< 2'd3);
   assign _zz__zz_when_FpUnit_l88_5_2 = (_zz_when_FpUnit_l218_2 ? _zz_when_FpUnit_l88_1 : _zz_when_FpUnit_l88);
   assign _zz__zz_when_FpUnit_l88_5_1 = {4'd0, _zz__zz_when_FpUnit_l88_5_2};
+  assign _zz__zz_when_FpUnit_l88_6 = ({3'd0,_zz__zz_when_FpUnit_l88_6_1} <<< 2'd3);
+  assign _zz__zz_when_FpUnit_l88_6_2 = (_zz_when_FpUnit_l218_2 ? _zz_when_FpUnit_l88 : _zz_when_FpUnit_l88_1);
+  assign _zz__zz_when_FpUnit_l88_6_1 = {4'd0, _zz__zz_when_FpUnit_l88_6_2};
   assign _zz__zz_when_FpUnit_l218_4 = ($signed(_zz_when_FpUnit_l218_3) - $signed(_zz__zz_when_FpUnit_l218_4_1));
   assign _zz__zz_when_FpUnit_l218_4_1 = (_zz_when_FpUnit_l218_2 ? _zz_when_FpUnit_l218 : _zz_when_FpUnit_l218_1);
-  assign _zz__zz_when_FpUnit_l88_6 = (_zz__zz_when_FpUnit_l88_6_1 >>> _zz_when_FpUnit_l218_4);
-  assign _zz__zz_when_FpUnit_l88_6_2 = ({3'd0,_zz__zz_when_FpUnit_l88_6_3} <<< 2'd3);
-  assign _zz__zz_when_FpUnit_l88_6_1 = _zz__zz_when_FpUnit_l88_6_2[27:0];
-  assign _zz__zz_when_FpUnit_l88_6_4 = (_zz_when_FpUnit_l218_2 ? _zz_when_FpUnit_l88 : _zz_when_FpUnit_l88_1);
-  assign _zz__zz_when_FpUnit_l88_6_3 = {4'd0, _zz__zz_when_FpUnit_l88_6_4};
-  assign _zz__zz_when_FpUnit_l88_10 = (_zz_when_FpUnit_l88_8 - _zz_when_FpUnit_l88_5);
-  assign _zz__zz_when_FpUnit_l88_10_1 = (_zz_when_FpUnit_l88_5 - _zz_when_FpUnit_l88_8);
-  assign _zz__zz_when_FpUnit_l88_10_2 = (_zz_when_FpUnit_l88_5 + _zz_when_FpUnit_l88_8);
-  assign _zz__zz_flagUF_2 = _zz__zz_flagUF_2_1;
-  assign _zz__zz_flagUF_2_1 = {7'd0, _zz_when_FpUnit_l95};
-  assign _zz__zz_flagUF_2_2 = ($signed(_zz__zz_flagUF_2_3) - $signed(12'h01a));
-  assign _zz__zz_flagUF_2_3 = {{2{_zz_when_FpUnit_l218_3[9]}}, _zz_when_FpUnit_l218_3};
-  assign _zz__zz_flagUF_1 = (_zz_when_FpUnit_l88_10 >>> _zz_flagUF_3);
-  assign _zz__zz_flagUF = _zz__zz_flagUF_1[26:0];
-  assign _zz__zz_flagUF_1_1 = (_zz__zz_flagUF_1_2 - 28'h0000001);
-  assign _zz__zz_flagUF_1_3 = ({31'd0,28'h0000001} <<< _zz_flagUF_3);
-  assign _zz__zz_flagUF_1_2 = _zz__zz_flagUF_1_3[27:0];
-  assign _zz__zz_flagUF_4 = ({31'd0,_zz_when_FpUnit_l88_10} <<< _zz__zz_flagUF_5);
-  assign _zz__zz_flagUF_3 = _zz__zz_flagUF_4[26:0];
-  assign _zz__zz_flagUF_5 = (5'h1a - _zz_when_FpUnit_l95);
-  assign _zz__zz_flagUF_4_1 = {2'd0, _zz_flagUF};
-  assign _zz__zz_flagUF_7 = ($signed(_zz_flagUF_2) + $signed(12'h07f));
-  assign _zz__zz_when_FpUnit_l147 = ($signed(12'hf82) - $signed(_zz_flagUF_2));
-  assign _zz__zz_flagUF_8 = _zz_flagUF_5[26:0];
-  assign _zz__zz_flagUF_8_2 = (_zz_flagUF_5 >>> _zz__zz_flagUF_8_3);
-  assign _zz__zz_flagUF_8_1 = _zz__zz_flagUF_8_2[26:0];
-  assign _zz__zz_flagUF_8_3 = _zz_when_FpUnit_l150[4:0];
-  assign _zz__zz_flagUF_9 = (_zz__zz_flagUF_9_1 - 29'h00000001);
-  assign _zz__zz_flagUF_9_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_9_3);
-  assign _zz__zz_flagUF_9_1 = _zz__zz_flagUF_9_2[28:0];
+  assign _zz__zz_when_FpUnit_l88_7 = (_zz_when_FpUnit_l88_6 >>> _zz_when_FpUnit_l218_4);
+  assign _zz__zz_flagUF = (_zz__zz_flagUF_1 - 28'h0000001);
+  assign _zz__zz_flagUF_2 = ({31'd0,28'h0000001} <<< _zz__zz_flagUF_3);
+  assign _zz__zz_flagUF_1 = _zz__zz_flagUF_2[27:0];
+  assign _zz__zz_flagUF_3 = _zz_when_FpUnit_l218_4[4:0];
+  assign _zz__zz_when_FpUnit_l88_11 = (_zz_when_FpUnit_l88_9 - _zz_when_FpUnit_l88_5);
+  assign _zz__zz_when_FpUnit_l88_11_1 = (_zz_when_FpUnit_l88_5 - _zz_when_FpUnit_l88_9);
+  assign _zz__zz_when_FpUnit_l88_11_2 = (_zz_when_FpUnit_l88_5 + _zz_when_FpUnit_l88_9);
+  assign _zz__zz_flagUF_3_1 = _zz__zz_flagUF_3_2;
+  assign _zz__zz_flagUF_3_2 = {7'd0, _zz_when_FpUnit_l95};
+  assign _zz__zz_flagUF_3_3 = ($signed(_zz__zz_flagUF_3_4) - $signed(12'h01a));
+  assign _zz__zz_flagUF_3_4 = {{2{_zz_when_FpUnit_l218_3[9]}}, _zz_when_FpUnit_l218_3};
+  assign _zz__zz_flagUF_1_2 = (_zz_when_FpUnit_l88_11 >>> _zz_flagUF_4);
+  assign _zz__zz_flagUF_1_1 = _zz__zz_flagUF_1_2[26:0];
+  assign _zz__zz_flagUF_2_1 = (_zz__zz_flagUF_2_2 - 28'h0000001);
+  assign _zz__zz_flagUF_2_3 = ({31'd0,28'h0000001} <<< _zz_flagUF_4);
+  assign _zz__zz_flagUF_2_2 = _zz__zz_flagUF_2_3[27:0];
+  assign _zz__zz_flagUF_1_4 = ({31'd0,_zz_when_FpUnit_l88_11} <<< _zz__zz_flagUF_1_5);
+  assign _zz__zz_flagUF_1_3 = _zz__zz_flagUF_1_4[26:0];
+  assign _zz__zz_flagUF_1_5 = (5'h1a - _zz_when_FpUnit_l95);
+  assign _zz__zz_flagUF_5 = {2'd0, _zz_flagUF_1};
+  assign _zz__zz_flagUF_8 = ($signed(_zz_flagUF_3) + $signed(12'h07f));
+  assign _zz__zz_when_FpUnit_l147 = ($signed(12'hf82) - $signed(_zz_flagUF_3));
+  assign _zz__zz_flagUF_9 = _zz_flagUF_6[26:0];
+  assign _zz__zz_flagUF_9_2 = (_zz_flagUF_6 >>> _zz__zz_flagUF_9_3);
+  assign _zz__zz_flagUF_9_1 = _zz__zz_flagUF_9_2[26:0];
   assign _zz__zz_flagUF_9_3 = _zz_when_FpUnit_l150[4:0];
+  assign _zz__zz_flagUF_10 = (_zz__zz_flagUF_10_1 - 29'h00000001);
+  assign _zz__zz_flagUF_10_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_10_3);
+  assign _zz__zz_flagUF_10_1 = _zz__zz_flagUF_10_2[28:0];
+  assign _zz__zz_flagUF_10_3 = _zz_when_FpUnit_l150[4:0];
   assign _zz__zz_when_FpUnit_l190_1_1 = _zz_when_FpUnit_l190;
   assign _zz__zz_when_FpUnit_l190_1 = {1'd0, _zz__zz_when_FpUnit_l190_1_1};
-  assign _zz__zz_when_FpUnit_l190_1_3 = ((io_rm == 3'b000) ? (_zz_flagUF_10 && ((_zz_flagUF_11 || _zz_flagUF_12) || _zz_when_FpUnit_l190[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_1 && (_zz__zz_when_FpUnit_l190_1_4 || _zz_flagUF_12)) : ((io_rm == _zz__zz_when_FpUnit_l190_1_5) ? (_zz__zz_when_FpUnit_l190_1_6 && _zz__zz_when_FpUnit_l190_1_7) : _zz_flagUF_10))));
+  assign _zz__zz_when_FpUnit_l190_1_3 = ((io_rm == 3'b000) ? (_zz_flagUF_11 && ((_zz_flagUF_12 || _zz_flagUF_13) || _zz_when_FpUnit_l190[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_1 && (_zz__zz_when_FpUnit_l190_1_4 || _zz_flagUF_13)) : ((io_rm == _zz__zz_when_FpUnit_l190_1_5) ? (_zz__zz_when_FpUnit_l190_1_6 && _zz__zz_when_FpUnit_l190_1_7) : _zz_flagUF_11))));
   assign _zz__zz_when_FpUnit_l190_1_2 = {24'd0, _zz__zz_when_FpUnit_l190_1_3};
   assign _zz__zz_when_FpUnit_l190_2 = (_zz_when_FpUnit_l190_1 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_2_1 = _zz_when_FpUnit_l190_1[23:0];
@@ -24394,45 +24416,48 @@ module FpUnit (
   assign _zz__zz_when_FpUnit_l186_2_1 = ($signed(_zz_when_FpUnit_l186) + $signed(12'h001));
   assign _zz__zz_res_4_1 = _zz_when_FpUnit_l186_2;
   assign _zz__zz_res_4 = _zz__zz_res_4_1[7:0];
-  assign _zz__zz_when_FpUnit_l88_13 = ({3'd0,_zz__zz_when_FpUnit_l88_13_1} <<< 2'd3);
-  assign _zz__zz_when_FpUnit_l88_13_2 = (_zz_when_FpUnit_l218_5 ? _zz_when_FpUnit_l88_1 : _zz_when_FpUnit_l88);
-  assign _zz__zz_when_FpUnit_l88_13_1 = {4'd0, _zz__zz_when_FpUnit_l88_13_2};
+  assign _zz__zz_when_FpUnit_l88_14 = ({3'd0,_zz__zz_when_FpUnit_l88_14_1} <<< 2'd3);
+  assign _zz__zz_when_FpUnit_l88_14_2 = (_zz_when_FpUnit_l218_5 ? _zz_when_FpUnit_l88_1 : _zz_when_FpUnit_l88);
+  assign _zz__zz_when_FpUnit_l88_14_1 = {4'd0, _zz__zz_when_FpUnit_l88_14_2};
+  assign _zz__zz_when_FpUnit_l88_15 = ({3'd0,_zz__zz_when_FpUnit_l88_15_1} <<< 2'd3);
+  assign _zz__zz_when_FpUnit_l88_15_2 = (_zz_when_FpUnit_l218_5 ? _zz_when_FpUnit_l88 : _zz_when_FpUnit_l88_1);
+  assign _zz__zz_when_FpUnit_l88_15_1 = {4'd0, _zz__zz_when_FpUnit_l88_15_2};
   assign _zz__zz_when_FpUnit_l218_7 = ($signed(_zz_when_FpUnit_l218_6) - $signed(_zz__zz_when_FpUnit_l218_7_1));
   assign _zz__zz_when_FpUnit_l218_7_1 = (_zz_when_FpUnit_l218_5 ? _zz_when_FpUnit_l218 : _zz_when_FpUnit_l218_1);
-  assign _zz__zz_when_FpUnit_l88_14 = (_zz__zz_when_FpUnit_l88_14_1 >>> _zz_when_FpUnit_l218_7);
-  assign _zz__zz_when_FpUnit_l88_14_2 = ({3'd0,_zz__zz_when_FpUnit_l88_14_3} <<< 2'd3);
-  assign _zz__zz_when_FpUnit_l88_14_1 = _zz__zz_when_FpUnit_l88_14_2[27:0];
-  assign _zz__zz_when_FpUnit_l88_14_4 = (_zz_when_FpUnit_l218_5 ? _zz_when_FpUnit_l88 : _zz_when_FpUnit_l88_1);
-  assign _zz__zz_when_FpUnit_l88_14_3 = {4'd0, _zz__zz_when_FpUnit_l88_14_4};
-  assign _zz__zz_when_FpUnit_l88_18 = (_zz_when_FpUnit_l88_16 - _zz_when_FpUnit_l88_13);
-  assign _zz__zz_when_FpUnit_l88_18_1 = (_zz_when_FpUnit_l88_13 - _zz_when_FpUnit_l88_16);
-  assign _zz__zz_when_FpUnit_l88_18_2 = (_zz_when_FpUnit_l88_13 + _zz_when_FpUnit_l88_16);
-  assign _zz__zz_flagUF_16 = _zz__zz_flagUF_16_1;
-  assign _zz__zz_flagUF_16_1 = {7'd0, _zz_when_FpUnit_l95_1};
-  assign _zz__zz_flagUF_16_2 = ($signed(_zz__zz_flagUF_16_3) - $signed(12'h01a));
-  assign _zz__zz_flagUF_16_3 = {{2{_zz_when_FpUnit_l218_6[9]}}, _zz_when_FpUnit_l218_6};
-  assign _zz__zz_flagUF_14_1 = (_zz_when_FpUnit_l88_18 >>> _zz_flagUF_17);
-  assign _zz__zz_flagUF_14 = _zz__zz_flagUF_14_1[26:0];
+  assign _zz__zz_when_FpUnit_l88_16 = (_zz_when_FpUnit_l88_15 >>> _zz_when_FpUnit_l218_7);
   assign _zz__zz_flagUF_15 = (_zz__zz_flagUF_15_1 - 28'h0000001);
-  assign _zz__zz_flagUF_15_2 = ({31'd0,28'h0000001} <<< _zz_flagUF_17);
+  assign _zz__zz_flagUF_15_2 = ({31'd0,28'h0000001} <<< _zz__zz_flagUF_15_3);
   assign _zz__zz_flagUF_15_1 = _zz__zz_flagUF_15_2[27:0];
-  assign _zz__zz_flagUF_14_3 = ({31'd0,_zz_when_FpUnit_l88_18} <<< _zz__zz_flagUF_14_4);
-  assign _zz__zz_flagUF_14_2 = _zz__zz_flagUF_14_3[26:0];
-  assign _zz__zz_flagUF_14_4 = (5'h1a - _zz_when_FpUnit_l95_1);
-  assign _zz__zz_flagUF_18 = {2'd0, _zz_flagUF_14};
-  assign _zz__zz_flagUF_21 = ($signed(_zz_flagUF_16) + $signed(12'h07f));
-  assign _zz__zz_when_FpUnit_l147_1 = ($signed(12'hf82) - $signed(_zz_flagUF_16));
-  assign _zz__zz_flagUF_22 = _zz_flagUF_19[26:0];
-  assign _zz__zz_flagUF_22_2 = (_zz_flagUF_19 >>> _zz__zz_flagUF_22_3);
-  assign _zz__zz_flagUF_22_1 = _zz__zz_flagUF_22_2[26:0];
-  assign _zz__zz_flagUF_22_3 = _zz_when_FpUnit_l150_1[4:0];
-  assign _zz__zz_flagUF_23 = (_zz__zz_flagUF_23_1 - 29'h00000001);
-  assign _zz__zz_flagUF_23_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_23_3);
-  assign _zz__zz_flagUF_23_1 = _zz__zz_flagUF_23_2[28:0];
-  assign _zz__zz_flagUF_23_3 = _zz_when_FpUnit_l150_1[4:0];
+  assign _zz__zz_flagUF_15_3 = _zz_when_FpUnit_l218_7[4:0];
+  assign _zz__zz_when_FpUnit_l88_20 = (_zz_when_FpUnit_l88_18 - _zz_when_FpUnit_l88_14);
+  assign _zz__zz_when_FpUnit_l88_20_1 = (_zz_when_FpUnit_l88_14 - _zz_when_FpUnit_l88_18);
+  assign _zz__zz_when_FpUnit_l88_20_2 = (_zz_when_FpUnit_l88_14 + _zz_when_FpUnit_l88_18);
+  assign _zz__zz_flagUF_18 = _zz__zz_flagUF_18_1;
+  assign _zz__zz_flagUF_18_1 = {7'd0, _zz_when_FpUnit_l95_1};
+  assign _zz__zz_flagUF_18_2 = ($signed(_zz__zz_flagUF_18_3) - $signed(12'h01a));
+  assign _zz__zz_flagUF_18_3 = {{2{_zz_when_FpUnit_l218_6[9]}}, _zz_when_FpUnit_l218_6};
+  assign _zz__zz_flagUF_16_1 = (_zz_when_FpUnit_l88_20 >>> _zz_flagUF_19);
+  assign _zz__zz_flagUF_16 = _zz__zz_flagUF_16_1[26:0];
+  assign _zz__zz_flagUF_17 = (_zz__zz_flagUF_17_1 - 28'h0000001);
+  assign _zz__zz_flagUF_17_2 = ({31'd0,28'h0000001} <<< _zz_flagUF_19);
+  assign _zz__zz_flagUF_17_1 = _zz__zz_flagUF_17_2[27:0];
+  assign _zz__zz_flagUF_16_3 = ({31'd0,_zz_when_FpUnit_l88_20} <<< _zz__zz_flagUF_16_4);
+  assign _zz__zz_flagUF_16_2 = _zz__zz_flagUF_16_3[26:0];
+  assign _zz__zz_flagUF_16_4 = (5'h1a - _zz_when_FpUnit_l95_1);
+  assign _zz__zz_flagUF_20 = {2'd0, _zz_flagUF_16};
+  assign _zz__zz_flagUF_23 = ($signed(_zz_flagUF_18) + $signed(12'h07f));
+  assign _zz__zz_when_FpUnit_l147_1 = ($signed(12'hf82) - $signed(_zz_flagUF_18));
+  assign _zz__zz_flagUF_24 = _zz_flagUF_21[26:0];
+  assign _zz__zz_flagUF_24_2 = (_zz_flagUF_21 >>> _zz__zz_flagUF_24_3);
+  assign _zz__zz_flagUF_24_1 = _zz__zz_flagUF_24_2[26:0];
+  assign _zz__zz_flagUF_24_3 = _zz_when_FpUnit_l150_1[4:0];
+  assign _zz__zz_flagUF_25 = (_zz__zz_flagUF_25_1 - 29'h00000001);
+  assign _zz__zz_flagUF_25_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_25_3);
+  assign _zz__zz_flagUF_25_1 = _zz__zz_flagUF_25_2[28:0];
+  assign _zz__zz_flagUF_25_3 = _zz_when_FpUnit_l150_1[4:0];
   assign _zz__zz_when_FpUnit_l190_4_1 = _zz_when_FpUnit_l190_3;
   assign _zz__zz_when_FpUnit_l190_4 = {1'd0, _zz__zz_when_FpUnit_l190_4_1};
-  assign _zz__zz_when_FpUnit_l190_4_3 = ((io_rm == 3'b000) ? (_zz_flagUF_24 && ((_zz_flagUF_25 || _zz_flagUF_26) || _zz_when_FpUnit_l190_3[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_6 && (_zz__zz_when_FpUnit_l190_4_4 || _zz_flagUF_26)) : ((io_rm == _zz__zz_when_FpUnit_l190_4_5) ? (_zz__zz_when_FpUnit_l190_4_6 && _zz__zz_when_FpUnit_l190_4_7) : _zz_flagUF_24))));
+  assign _zz__zz_when_FpUnit_l190_4_3 = ((io_rm == 3'b000) ? (_zz_flagUF_26 && ((_zz_flagUF_27 || _zz_flagUF_28) || _zz_when_FpUnit_l190_3[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_6 && (_zz__zz_when_FpUnit_l190_4_4 || _zz_flagUF_28)) : ((io_rm == _zz__zz_when_FpUnit_l190_4_5) ? (_zz__zz_when_FpUnit_l190_4_6 && _zz__zz_when_FpUnit_l190_4_7) : _zz_flagUF_26))));
   assign _zz__zz_when_FpUnit_l190_4_2 = {24'd0, _zz__zz_when_FpUnit_l190_4_3};
   assign _zz__zz_when_FpUnit_l190_5 = (_zz_when_FpUnit_l190_4 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_5_1 = _zz_when_FpUnit_l190_4[23:0];
@@ -24440,33 +24465,33 @@ module FpUnit (
   assign _zz__zz_when_FpUnit_l186_5_1 = ($signed(_zz_when_FpUnit_l186_3) + $signed(12'h001));
   assign _zz__zz_res_9_1 = _zz_when_FpUnit_l186_5;
   assign _zz__zz_res_9 = _zz__zz_res_9_1[7:0];
-  assign _zz__zz_flagUF_30 = _zz__zz_flagUF_30_1;
-  assign _zz__zz_flagUF_30_1 = {6'd0, _zz_when_FpUnit_l95_2};
-  assign _zz__zz_flagUF_30_2 = ($signed(_zz__zz_flagUF_30_3) - $signed(12'h02e));
-  assign _zz__zz_flagUF_30_4 = ($signed(_zz_when_FpUnit_l218) + $signed(_zz_when_FpUnit_l218_1));
-  assign _zz__zz_flagUF_30_3 = {{2{_zz__zz_flagUF_30_4[9]}}, _zz__zz_flagUF_30_4};
-  assign _zz__zz_flagUF_28_1 = (_zz_when_FpUnit_l88_19 >>> _zz_flagUF_31);
-  assign _zz__zz_flagUF_28 = _zz__zz_flagUF_28_1[26:0];
-  assign _zz__zz_flagUF_29 = (_zz__zz_flagUF_29_1 - 48'h000000000001);
-  assign _zz__zz_flagUF_29_2 = ({63'd0,48'h000000000001} <<< _zz_flagUF_31);
-  assign _zz__zz_flagUF_29_1 = _zz__zz_flagUF_29_2[47:0];
-  assign _zz__zz_flagUF_28_3 = ({63'd0,_zz_when_FpUnit_l88_19} <<< _zz__zz_flagUF_28_4);
-  assign _zz__zz_flagUF_28_2 = _zz__zz_flagUF_28_3[26:0];
-  assign _zz__zz_flagUF_28_4 = (6'h1a - _zz_when_FpUnit_l95_2);
-  assign _zz__zz_flagUF_32 = {2'd0, _zz_flagUF_28};
-  assign _zz__zz_flagUF_35 = ($signed(_zz_flagUF_30) + $signed(12'h07f));
-  assign _zz__zz_when_FpUnit_l147_2 = ($signed(12'hf82) - $signed(_zz_flagUF_30));
-  assign _zz__zz_flagUF_36 = _zz_flagUF_33[26:0];
-  assign _zz__zz_flagUF_36_2 = (_zz_flagUF_33 >>> _zz__zz_flagUF_36_3);
-  assign _zz__zz_flagUF_36_1 = _zz__zz_flagUF_36_2[26:0];
-  assign _zz__zz_flagUF_36_3 = _zz_when_FpUnit_l150_2[4:0];
-  assign _zz__zz_flagUF_37 = (_zz__zz_flagUF_37_1 - 29'h00000001);
-  assign _zz__zz_flagUF_37_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_37_3);
-  assign _zz__zz_flagUF_37_1 = _zz__zz_flagUF_37_2[28:0];
-  assign _zz__zz_flagUF_37_3 = _zz_when_FpUnit_l150_2[4:0];
+  assign _zz__zz_flagUF_32 = _zz__zz_flagUF_32_1;
+  assign _zz__zz_flagUF_32_1 = {6'd0, _zz_when_FpUnit_l95_2};
+  assign _zz__zz_flagUF_32_2 = ($signed(_zz__zz_flagUF_32_3) - $signed(12'h02e));
+  assign _zz__zz_flagUF_32_4 = ($signed(_zz_when_FpUnit_l218) + $signed(_zz_when_FpUnit_l218_1));
+  assign _zz__zz_flagUF_32_3 = {{2{_zz__zz_flagUF_32_4[9]}}, _zz__zz_flagUF_32_4};
+  assign _zz__zz_flagUF_30_1 = (_zz_when_FpUnit_l88_21 >>> _zz_flagUF_33);
+  assign _zz__zz_flagUF_30 = _zz__zz_flagUF_30_1[26:0];
+  assign _zz__zz_flagUF_31 = (_zz__zz_flagUF_31_1 - 48'h000000000001);
+  assign _zz__zz_flagUF_31_2 = ({63'd0,48'h000000000001} <<< _zz_flagUF_33);
+  assign _zz__zz_flagUF_31_1 = _zz__zz_flagUF_31_2[47:0];
+  assign _zz__zz_flagUF_30_3 = ({63'd0,_zz_when_FpUnit_l88_21} <<< _zz__zz_flagUF_30_4);
+  assign _zz__zz_flagUF_30_2 = _zz__zz_flagUF_30_3[26:0];
+  assign _zz__zz_flagUF_30_4 = (6'h1a - _zz_when_FpUnit_l95_2);
+  assign _zz__zz_flagUF_34 = {2'd0, _zz_flagUF_30};
+  assign _zz__zz_flagUF_37 = ($signed(_zz_flagUF_32) + $signed(12'h07f));
+  assign _zz__zz_when_FpUnit_l147_2 = ($signed(12'hf82) - $signed(_zz_flagUF_32));
+  assign _zz__zz_flagUF_38 = _zz_flagUF_35[26:0];
+  assign _zz__zz_flagUF_38_2 = (_zz_flagUF_35 >>> _zz__zz_flagUF_38_3);
+  assign _zz__zz_flagUF_38_1 = _zz__zz_flagUF_38_2[26:0];
+  assign _zz__zz_flagUF_38_3 = _zz_when_FpUnit_l150_2[4:0];
+  assign _zz__zz_flagUF_39 = (_zz__zz_flagUF_39_1 - 29'h00000001);
+  assign _zz__zz_flagUF_39_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_39_3);
+  assign _zz__zz_flagUF_39_1 = _zz__zz_flagUF_39_2[28:0];
+  assign _zz__zz_flagUF_39_3 = _zz_when_FpUnit_l150_2[4:0];
   assign _zz__zz_when_FpUnit_l190_7_1 = _zz_when_FpUnit_l190_6;
   assign _zz__zz_when_FpUnit_l190_7 = {1'd0, _zz__zz_when_FpUnit_l190_7_1};
-  assign _zz__zz_when_FpUnit_l190_7_3 = ((io_rm == 3'b000) ? (_zz_flagUF_38 && ((_zz_flagUF_39 || _zz_flagUF_40) || _zz_when_FpUnit_l190_6[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_11 && (_zz__zz_when_FpUnit_l190_7_4 || _zz_flagUF_40)) : ((io_rm == _zz__zz_when_FpUnit_l190_7_5) ? (_zz__zz_when_FpUnit_l190_7_6 && _zz__zz_when_FpUnit_l190_7_7) : _zz_flagUF_38))));
+  assign _zz__zz_when_FpUnit_l190_7_3 = ((io_rm == 3'b000) ? (_zz_flagUF_40 && ((_zz_flagUF_41 || _zz_flagUF_42) || _zz_when_FpUnit_l190_6[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_11 && (_zz__zz_when_FpUnit_l190_7_4 || _zz_flagUF_42)) : ((io_rm == _zz__zz_when_FpUnit_l190_7_5) ? (_zz__zz_when_FpUnit_l190_7_6 && _zz__zz_when_FpUnit_l190_7_7) : _zz_flagUF_40))));
   assign _zz__zz_when_FpUnit_l190_7_2 = {24'd0, _zz__zz_when_FpUnit_l190_7_3};
   assign _zz__zz_when_FpUnit_l190_8 = (_zz_when_FpUnit_l190_7 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_8_1 = _zz_when_FpUnit_l190_7[23:0];
@@ -24474,41 +24499,41 @@ module FpUnit (
   assign _zz__zz_when_FpUnit_l186_8_1 = ($signed(_zz_when_FpUnit_l186_6) + $signed(12'h001));
   assign _zz__zz_res_14_1 = _zz_when_FpUnit_l186_8;
   assign _zz__zz_res_14 = _zz__zz_res_14_1[7:0];
-  assign _zz__zz_when_FpUnit_l88_20 = {29'd0, _zz_when_FpUnit_l88};
-  assign _zz__zz_when_FpUnit_l88_21 = (_zz_when_FpUnit_l88_20 / _zz__zz_when_FpUnit_l88_21_1);
-  assign _zz__zz_when_FpUnit_l88_21_1 = {29'd0, _zz_when_FpUnit_l88_1};
-  assign _zz__zz_flagUF_44 = _zz__zz_flagUF_44_1;
-  assign _zz__zz_flagUF_44_1 = {7'd0, _zz_when_FpUnit_l95_3};
-  assign _zz__zz_flagUF_44_2 = ($signed(_zz__zz_flagUF_44_3) - $signed(12'h01b));
-  assign _zz__zz_flagUF_44_4 = ($signed(_zz_when_FpUnit_l218) - $signed(_zz_when_FpUnit_l218_1));
-  assign _zz__zz_flagUF_44_3 = {{2{_zz__zz_flagUF_44_4[9]}}, _zz__zz_flagUF_44_4};
-  assign _zz__zz_flagUF_42_1 = (_zz_when_FpUnit_l88_21 >>> _zz_flagUF_45);
-  assign _zz__zz_flagUF_42 = _zz__zz_flagUF_42_1[26:0];
-  assign _zz__zz_flagUF_43 = (_zz__zz_flagUF_43_1 - 29'h00000001);
-  assign _zz__zz_flagUF_43_2 = ({31'd0,29'h00000001} <<< _zz_flagUF_45);
-  assign _zz__zz_flagUF_43_1 = _zz__zz_flagUF_43_2[28:0];
-  assign _zz__zz_flagUF_42_3 = ({31'd0,_zz_when_FpUnit_l88_21} <<< _zz__zz_flagUF_42_4);
-  assign _zz__zz_flagUF_42_2 = _zz__zz_flagUF_42_3[26:0];
-  assign _zz__zz_flagUF_42_4 = (5'h1a - _zz_when_FpUnit_l95_3);
-  assign _zz__zz_flagUF_46 = {2'd0, _zz_flagUF_42};
-  assign _zz__zz_flagUF_48 = (_zz__zz_flagUF_48_1 - _zz__zz_flagUF_48_2);
-  assign _zz__zz_flagUF_48_1 = {26'd0, _zz_when_FpUnit_l88_20};
-  assign _zz__zz_flagUF_48_2 = (_zz__zz_flagUF_48_3 * _zz__zz_flagUF_48_4);
-  assign _zz__zz_flagUF_48_3 = {24'd0, _zz_when_FpUnit_l88_21};
-  assign _zz__zz_flagUF_48_4 = {29'd0, _zz_when_FpUnit_l88_1};
-  assign _zz__zz_flagUF_49 = ($signed(_zz_flagUF_44) + $signed(12'h07f));
-  assign _zz__zz_when_FpUnit_l147_3 = ($signed(12'hf82) - $signed(_zz_flagUF_44));
-  assign _zz__zz_flagUF_50 = _zz_flagUF_47[26:0];
-  assign _zz__zz_flagUF_50_2 = (_zz_flagUF_47 >>> _zz__zz_flagUF_50_3);
-  assign _zz__zz_flagUF_50_1 = _zz__zz_flagUF_50_2[26:0];
-  assign _zz__zz_flagUF_50_3 = _zz_when_FpUnit_l150_3[4:0];
-  assign _zz__zz_flagUF_51 = (_zz__zz_flagUF_51_1 - 29'h00000001);
-  assign _zz__zz_flagUF_51_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_51_3);
-  assign _zz__zz_flagUF_51_1 = _zz__zz_flagUF_51_2[28:0];
-  assign _zz__zz_flagUF_51_3 = _zz_when_FpUnit_l150_3[4:0];
+  assign _zz__zz_when_FpUnit_l88_22 = {29'd0, _zz_when_FpUnit_l88};
+  assign _zz__zz_when_FpUnit_l88_23 = (_zz_when_FpUnit_l88_22 / _zz__zz_when_FpUnit_l88_23_1);
+  assign _zz__zz_when_FpUnit_l88_23_1 = {29'd0, _zz_when_FpUnit_l88_1};
+  assign _zz__zz_flagUF_46 = _zz__zz_flagUF_46_1;
+  assign _zz__zz_flagUF_46_1 = {7'd0, _zz_when_FpUnit_l95_3};
+  assign _zz__zz_flagUF_46_2 = ($signed(_zz__zz_flagUF_46_3) - $signed(12'h01b));
+  assign _zz__zz_flagUF_46_4 = ($signed(_zz_when_FpUnit_l218) - $signed(_zz_when_FpUnit_l218_1));
+  assign _zz__zz_flagUF_46_3 = {{2{_zz__zz_flagUF_46_4[9]}}, _zz__zz_flagUF_46_4};
+  assign _zz__zz_flagUF_44_1 = (_zz_when_FpUnit_l88_23 >>> _zz_flagUF_47);
+  assign _zz__zz_flagUF_44 = _zz__zz_flagUF_44_1[26:0];
+  assign _zz__zz_flagUF_45 = (_zz__zz_flagUF_45_1 - 29'h00000001);
+  assign _zz__zz_flagUF_45_2 = ({31'd0,29'h00000001} <<< _zz_flagUF_47);
+  assign _zz__zz_flagUF_45_1 = _zz__zz_flagUF_45_2[28:0];
+  assign _zz__zz_flagUF_44_3 = ({31'd0,_zz_when_FpUnit_l88_23} <<< _zz__zz_flagUF_44_4);
+  assign _zz__zz_flagUF_44_2 = _zz__zz_flagUF_44_3[26:0];
+  assign _zz__zz_flagUF_44_4 = (5'h1a - _zz_when_FpUnit_l95_3);
+  assign _zz__zz_flagUF_48 = {2'd0, _zz_flagUF_44};
+  assign _zz__zz_flagUF_50 = (_zz__zz_flagUF_50_1 - _zz__zz_flagUF_50_2);
+  assign _zz__zz_flagUF_50_1 = {26'd0, _zz_when_FpUnit_l88_22};
+  assign _zz__zz_flagUF_50_2 = (_zz__zz_flagUF_50_3 * _zz__zz_flagUF_50_4);
+  assign _zz__zz_flagUF_50_3 = {24'd0, _zz_when_FpUnit_l88_23};
+  assign _zz__zz_flagUF_50_4 = {29'd0, _zz_when_FpUnit_l88_1};
+  assign _zz__zz_flagUF_51 = ($signed(_zz_flagUF_46) + $signed(12'h07f));
+  assign _zz__zz_when_FpUnit_l147_3 = ($signed(12'hf82) - $signed(_zz_flagUF_46));
+  assign _zz__zz_flagUF_52 = _zz_flagUF_49[26:0];
+  assign _zz__zz_flagUF_52_2 = (_zz_flagUF_49 >>> _zz__zz_flagUF_52_3);
+  assign _zz__zz_flagUF_52_1 = _zz__zz_flagUF_52_2[26:0];
+  assign _zz__zz_flagUF_52_3 = _zz_when_FpUnit_l150_3[4:0];
+  assign _zz__zz_flagUF_53 = (_zz__zz_flagUF_53_1 - 29'h00000001);
+  assign _zz__zz_flagUF_53_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_53_3);
+  assign _zz__zz_flagUF_53_1 = _zz__zz_flagUF_53_2[28:0];
+  assign _zz__zz_flagUF_53_3 = _zz_when_FpUnit_l150_3[4:0];
   assign _zz__zz_when_FpUnit_l190_10_1 = _zz_when_FpUnit_l190_9;
   assign _zz__zz_when_FpUnit_l190_10 = {1'd0, _zz__zz_when_FpUnit_l190_10_1};
-  assign _zz__zz_when_FpUnit_l190_10_3 = ((io_rm == 3'b000) ? (_zz_flagUF_52 && ((_zz_flagUF_53 || _zz_flagUF_54) || _zz_when_FpUnit_l190_9[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_16 && (_zz__zz_when_FpUnit_l190_10_4 || _zz_flagUF_54)) : ((io_rm == _zz__zz_when_FpUnit_l190_10_5) ? (_zz__zz_when_FpUnit_l190_10_6 && _zz__zz_when_FpUnit_l190_10_7) : _zz_flagUF_52))));
+  assign _zz__zz_when_FpUnit_l190_10_3 = ((io_rm == 3'b000) ? (_zz_flagUF_54 && ((_zz_flagUF_55 || _zz_flagUF_56) || _zz_when_FpUnit_l190_9[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_16 && (_zz__zz_when_FpUnit_l190_10_4 || _zz_flagUF_56)) : ((io_rm == _zz__zz_when_FpUnit_l190_10_5) ? (_zz__zz_when_FpUnit_l190_10_6 && _zz__zz_when_FpUnit_l190_10_7) : _zz_flagUF_54))));
   assign _zz__zz_when_FpUnit_l190_10_2 = {24'd0, _zz__zz_when_FpUnit_l190_10_3};
   assign _zz__zz_when_FpUnit_l190_11 = (_zz_when_FpUnit_l190_10 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_11_1 = _zz_when_FpUnit_l190_10[23:0];
@@ -24516,350 +24541,350 @@ module FpUnit (
   assign _zz__zz_when_FpUnit_l186_11_1 = ($signed(_zz_when_FpUnit_l186_9) + $signed(12'h001));
   assign _zz__zz_res_19_1 = _zz_when_FpUnit_l186_11;
   assign _zz__zz_res_19 = _zz__zz_res_19_1[7:0];
-  assign _zz__zz_when_FpUnit_l88_22 = ({29'd0,_zz__zz_when_FpUnit_l88_22_1} <<< 5'd29);
-  assign _zz__zz_when_FpUnit_l88_22_2 = (_zz_flagUF_56 ? _zz__zz_when_FpUnit_l88_22_3 : _zz__zz_when_FpUnit_l88_22_4);
-  assign _zz__zz_when_FpUnit_l88_22_1 = {31'd0, _zz__zz_when_FpUnit_l88_22_2};
-  assign _zz__zz_when_FpUnit_l88_22_3 = ({1'd0,_zz_when_FpUnit_l88} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_22_4 = {1'd0, _zz_when_FpUnit_l88};
-  assign _zz__zz_when_FpUnit_l88_24_1 = ({2'd0,58'h0} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_24 = _zz__zz_when_FpUnit_l88_24_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_24_3 = _zz_when_FpUnit_l88_22[55 : 54];
-  assign _zz__zz_when_FpUnit_l88_24_2 = {56'd0, _zz__zz_when_FpUnit_l88_24_3};
-  assign _zz__zz_when_FpUnit_l88_25_1 = ({2'd0,_zz_when_FpUnit_l88_23} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_25 = {26'd0, _zz__zz_when_FpUnit_l88_25_1};
-  assign _zz__zz_when_FpUnit_l88_27_1 = ({1'd0,_zz_when_FpUnit_l88_23} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_27 = _zz__zz_when_FpUnit_l88_27_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_27_3 = ({1'd0,_zz_when_FpUnit_l88_23} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_27_2 = _zz__zz_when_FpUnit_l88_27_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_28_1 = ({2'd0,(_zz_when_FpUnit_l88_26 ? _zz__zz_when_FpUnit_l88_28_2 : _zz_when_FpUnit_l88_24)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_28 = _zz__zz_when_FpUnit_l88_28_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_28_2 = (_zz_when_FpUnit_l88_24 - _zz_when_FpUnit_l88_25);
-  assign _zz__zz_when_FpUnit_l88_28_4 = _zz_when_FpUnit_l88_22[53 : 52];
-  assign _zz__zz_when_FpUnit_l88_28_3 = {56'd0, _zz__zz_when_FpUnit_l88_28_4};
-  assign _zz__zz_when_FpUnit_l88_29_1 = ({2'd0,_zz_when_FpUnit_l88_27} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_29 = {26'd0, _zz__zz_when_FpUnit_l88_29_1};
-  assign _zz__zz_when_FpUnit_l88_31_1 = ({1'd0,_zz_when_FpUnit_l88_27} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_31 = _zz__zz_when_FpUnit_l88_31_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_31_3 = ({1'd0,_zz_when_FpUnit_l88_27} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_31_2 = _zz__zz_when_FpUnit_l88_31_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_32_1 = ({2'd0,(_zz_when_FpUnit_l88_30 ? _zz__zz_when_FpUnit_l88_32_2 : _zz_when_FpUnit_l88_28)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_32 = _zz__zz_when_FpUnit_l88_32_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_32_2 = (_zz_when_FpUnit_l88_28 - _zz_when_FpUnit_l88_29);
-  assign _zz__zz_when_FpUnit_l88_32_4 = _zz_when_FpUnit_l88_22[51 : 50];
-  assign _zz__zz_when_FpUnit_l88_32_3 = {56'd0, _zz__zz_when_FpUnit_l88_32_4};
-  assign _zz__zz_when_FpUnit_l88_33_1 = ({2'd0,_zz_when_FpUnit_l88_31} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_33 = {26'd0, _zz__zz_when_FpUnit_l88_33_1};
-  assign _zz__zz_when_FpUnit_l88_35_1 = ({1'd0,_zz_when_FpUnit_l88_31} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_35 = _zz__zz_when_FpUnit_l88_35_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_35_3 = ({1'd0,_zz_when_FpUnit_l88_31} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_35_2 = _zz__zz_when_FpUnit_l88_35_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_36_1 = ({2'd0,(_zz_when_FpUnit_l88_34 ? _zz__zz_when_FpUnit_l88_36_2 : _zz_when_FpUnit_l88_32)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_36 = _zz__zz_when_FpUnit_l88_36_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_36_2 = (_zz_when_FpUnit_l88_32 - _zz_when_FpUnit_l88_33);
-  assign _zz__zz_when_FpUnit_l88_36_4 = _zz_when_FpUnit_l88_22[49 : 48];
-  assign _zz__zz_when_FpUnit_l88_36_3 = {56'd0, _zz__zz_when_FpUnit_l88_36_4};
-  assign _zz__zz_when_FpUnit_l88_37_1 = ({2'd0,_zz_when_FpUnit_l88_35} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_37 = {26'd0, _zz__zz_when_FpUnit_l88_37_1};
-  assign _zz__zz_when_FpUnit_l88_39_1 = ({1'd0,_zz_when_FpUnit_l88_35} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_39 = _zz__zz_when_FpUnit_l88_39_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_39_3 = ({1'd0,_zz_when_FpUnit_l88_35} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_39_2 = _zz__zz_when_FpUnit_l88_39_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_40_1 = ({2'd0,(_zz_when_FpUnit_l88_38 ? _zz__zz_when_FpUnit_l88_40_2 : _zz_when_FpUnit_l88_36)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_40 = _zz__zz_when_FpUnit_l88_40_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_40_2 = (_zz_when_FpUnit_l88_36 - _zz_when_FpUnit_l88_37);
-  assign _zz__zz_when_FpUnit_l88_40_4 = _zz_when_FpUnit_l88_22[47 : 46];
-  assign _zz__zz_when_FpUnit_l88_40_3 = {56'd0, _zz__zz_when_FpUnit_l88_40_4};
-  assign _zz__zz_when_FpUnit_l88_41_1 = ({2'd0,_zz_when_FpUnit_l88_39} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_41 = {26'd0, _zz__zz_when_FpUnit_l88_41_1};
-  assign _zz__zz_when_FpUnit_l88_43_1 = ({1'd0,_zz_when_FpUnit_l88_39} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_43 = _zz__zz_when_FpUnit_l88_43_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_43_3 = ({1'd0,_zz_when_FpUnit_l88_39} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_43_2 = _zz__zz_when_FpUnit_l88_43_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_44_1 = ({2'd0,(_zz_when_FpUnit_l88_42 ? _zz__zz_when_FpUnit_l88_44_2 : _zz_when_FpUnit_l88_40)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_44 = _zz__zz_when_FpUnit_l88_44_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_44_2 = (_zz_when_FpUnit_l88_40 - _zz_when_FpUnit_l88_41);
-  assign _zz__zz_when_FpUnit_l88_44_4 = _zz_when_FpUnit_l88_22[45 : 44];
-  assign _zz__zz_when_FpUnit_l88_44_3 = {56'd0, _zz__zz_when_FpUnit_l88_44_4};
-  assign _zz__zz_when_FpUnit_l88_45_1 = ({2'd0,_zz_when_FpUnit_l88_43} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_45 = {26'd0, _zz__zz_when_FpUnit_l88_45_1};
-  assign _zz__zz_when_FpUnit_l88_47_1 = ({1'd0,_zz_when_FpUnit_l88_43} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_47 = _zz__zz_when_FpUnit_l88_47_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_47_3 = ({1'd0,_zz_when_FpUnit_l88_43} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_47_2 = _zz__zz_when_FpUnit_l88_47_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_48_1 = ({2'd0,(_zz_when_FpUnit_l88_46 ? _zz__zz_when_FpUnit_l88_48_2 : _zz_when_FpUnit_l88_44)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_48 = _zz__zz_when_FpUnit_l88_48_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_48_2 = (_zz_when_FpUnit_l88_44 - _zz_when_FpUnit_l88_45);
-  assign _zz__zz_when_FpUnit_l88_48_4 = _zz_when_FpUnit_l88_22[43 : 42];
-  assign _zz__zz_when_FpUnit_l88_48_3 = {56'd0, _zz__zz_when_FpUnit_l88_48_4};
-  assign _zz__zz_when_FpUnit_l88_49_1 = ({2'd0,_zz_when_FpUnit_l88_47} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_49 = {26'd0, _zz__zz_when_FpUnit_l88_49_1};
-  assign _zz__zz_when_FpUnit_l88_51_1 = ({1'd0,_zz_when_FpUnit_l88_47} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_51 = _zz__zz_when_FpUnit_l88_51_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_51_3 = ({1'd0,_zz_when_FpUnit_l88_47} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_51_2 = _zz__zz_when_FpUnit_l88_51_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_52_1 = ({2'd0,(_zz_when_FpUnit_l88_50 ? _zz__zz_when_FpUnit_l88_52_2 : _zz_when_FpUnit_l88_48)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_52 = _zz__zz_when_FpUnit_l88_52_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_52_2 = (_zz_when_FpUnit_l88_48 - _zz_when_FpUnit_l88_49);
-  assign _zz__zz_when_FpUnit_l88_52_4 = _zz_when_FpUnit_l88_22[41 : 40];
-  assign _zz__zz_when_FpUnit_l88_52_3 = {56'd0, _zz__zz_when_FpUnit_l88_52_4};
-  assign _zz__zz_when_FpUnit_l88_53_1 = ({2'd0,_zz_when_FpUnit_l88_51} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_53 = {26'd0, _zz__zz_when_FpUnit_l88_53_1};
-  assign _zz__zz_when_FpUnit_l88_55_1 = ({1'd0,_zz_when_FpUnit_l88_51} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_55 = _zz__zz_when_FpUnit_l88_55_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_55_3 = ({1'd0,_zz_when_FpUnit_l88_51} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_55_2 = _zz__zz_when_FpUnit_l88_55_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_56_1 = ({2'd0,(_zz_when_FpUnit_l88_54 ? _zz__zz_when_FpUnit_l88_56_2 : _zz_when_FpUnit_l88_52)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_56 = _zz__zz_when_FpUnit_l88_56_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_56_2 = (_zz_when_FpUnit_l88_52 - _zz_when_FpUnit_l88_53);
-  assign _zz__zz_when_FpUnit_l88_56_4 = _zz_when_FpUnit_l88_22[39 : 38];
-  assign _zz__zz_when_FpUnit_l88_56_3 = {56'd0, _zz__zz_when_FpUnit_l88_56_4};
-  assign _zz__zz_when_FpUnit_l88_57_1 = ({2'd0,_zz_when_FpUnit_l88_55} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_57 = {26'd0, _zz__zz_when_FpUnit_l88_57_1};
-  assign _zz__zz_when_FpUnit_l88_59_1 = ({1'd0,_zz_when_FpUnit_l88_55} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_59 = _zz__zz_when_FpUnit_l88_59_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_59_3 = ({1'd0,_zz_when_FpUnit_l88_55} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_59_2 = _zz__zz_when_FpUnit_l88_59_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_60_1 = ({2'd0,(_zz_when_FpUnit_l88_58 ? _zz__zz_when_FpUnit_l88_60_2 : _zz_when_FpUnit_l88_56)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_60 = _zz__zz_when_FpUnit_l88_60_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_60_2 = (_zz_when_FpUnit_l88_56 - _zz_when_FpUnit_l88_57);
-  assign _zz__zz_when_FpUnit_l88_60_4 = _zz_when_FpUnit_l88_22[37 : 36];
-  assign _zz__zz_when_FpUnit_l88_60_3 = {56'd0, _zz__zz_when_FpUnit_l88_60_4};
-  assign _zz__zz_when_FpUnit_l88_61_1 = ({2'd0,_zz_when_FpUnit_l88_59} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_61 = {26'd0, _zz__zz_when_FpUnit_l88_61_1};
-  assign _zz__zz_when_FpUnit_l88_63_1 = ({1'd0,_zz_when_FpUnit_l88_59} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_63 = _zz__zz_when_FpUnit_l88_63_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_63_3 = ({1'd0,_zz_when_FpUnit_l88_59} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_63_2 = _zz__zz_when_FpUnit_l88_63_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_64_1 = ({2'd0,(_zz_when_FpUnit_l88_62 ? _zz__zz_when_FpUnit_l88_64_2 : _zz_when_FpUnit_l88_60)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_64 = _zz__zz_when_FpUnit_l88_64_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_64_2 = (_zz_when_FpUnit_l88_60 - _zz_when_FpUnit_l88_61);
-  assign _zz__zz_when_FpUnit_l88_64_4 = _zz_when_FpUnit_l88_22[35 : 34];
-  assign _zz__zz_when_FpUnit_l88_64_3 = {56'd0, _zz__zz_when_FpUnit_l88_64_4};
-  assign _zz__zz_when_FpUnit_l88_65_1 = ({2'd0,_zz_when_FpUnit_l88_63} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_65 = {26'd0, _zz__zz_when_FpUnit_l88_65_1};
-  assign _zz__zz_when_FpUnit_l88_67_1 = ({1'd0,_zz_when_FpUnit_l88_63} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_67 = _zz__zz_when_FpUnit_l88_67_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_67_3 = ({1'd0,_zz_when_FpUnit_l88_63} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_67_2 = _zz__zz_when_FpUnit_l88_67_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_68_1 = ({2'd0,(_zz_when_FpUnit_l88_66 ? _zz__zz_when_FpUnit_l88_68_2 : _zz_when_FpUnit_l88_64)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_68 = _zz__zz_when_FpUnit_l88_68_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_68_2 = (_zz_when_FpUnit_l88_64 - _zz_when_FpUnit_l88_65);
-  assign _zz__zz_when_FpUnit_l88_68_4 = _zz_when_FpUnit_l88_22[33 : 32];
-  assign _zz__zz_when_FpUnit_l88_68_3 = {56'd0, _zz__zz_when_FpUnit_l88_68_4};
-  assign _zz__zz_when_FpUnit_l88_69_1 = ({2'd0,_zz_when_FpUnit_l88_67} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_69 = {26'd0, _zz__zz_when_FpUnit_l88_69_1};
-  assign _zz__zz_when_FpUnit_l88_71_1 = ({1'd0,_zz_when_FpUnit_l88_67} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_71 = _zz__zz_when_FpUnit_l88_71_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_71_3 = ({1'd0,_zz_when_FpUnit_l88_67} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_71_2 = _zz__zz_when_FpUnit_l88_71_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_72_1 = ({2'd0,(_zz_when_FpUnit_l88_70 ? _zz__zz_when_FpUnit_l88_72_2 : _zz_when_FpUnit_l88_68)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_72 = _zz__zz_when_FpUnit_l88_72_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_72_2 = (_zz_when_FpUnit_l88_68 - _zz_when_FpUnit_l88_69);
-  assign _zz__zz_when_FpUnit_l88_72_4 = _zz_when_FpUnit_l88_22[31 : 30];
-  assign _zz__zz_when_FpUnit_l88_72_3 = {56'd0, _zz__zz_when_FpUnit_l88_72_4};
-  assign _zz__zz_when_FpUnit_l88_73_1 = ({2'd0,_zz_when_FpUnit_l88_71} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_73 = {26'd0, _zz__zz_when_FpUnit_l88_73_1};
-  assign _zz__zz_when_FpUnit_l88_75_1 = ({1'd0,_zz_when_FpUnit_l88_71} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_75 = _zz__zz_when_FpUnit_l88_75_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_75_3 = ({1'd0,_zz_when_FpUnit_l88_71} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_75_2 = _zz__zz_when_FpUnit_l88_75_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_76_1 = ({2'd0,(_zz_when_FpUnit_l88_74 ? _zz__zz_when_FpUnit_l88_76_2 : _zz_when_FpUnit_l88_72)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_76 = _zz__zz_when_FpUnit_l88_76_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_76_2 = (_zz_when_FpUnit_l88_72 - _zz_when_FpUnit_l88_73);
-  assign _zz__zz_when_FpUnit_l88_76_4 = _zz_when_FpUnit_l88_22[29 : 28];
-  assign _zz__zz_when_FpUnit_l88_76_3 = {56'd0, _zz__zz_when_FpUnit_l88_76_4};
-  assign _zz__zz_when_FpUnit_l88_77_1 = ({2'd0,_zz_when_FpUnit_l88_75} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_77 = {26'd0, _zz__zz_when_FpUnit_l88_77_1};
-  assign _zz__zz_when_FpUnit_l88_79_1 = ({1'd0,_zz_when_FpUnit_l88_75} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_79 = _zz__zz_when_FpUnit_l88_79_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_79_3 = ({1'd0,_zz_when_FpUnit_l88_75} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_79_2 = _zz__zz_when_FpUnit_l88_79_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_80_1 = ({2'd0,(_zz_when_FpUnit_l88_78 ? _zz__zz_when_FpUnit_l88_80_2 : _zz_when_FpUnit_l88_76)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_80 = _zz__zz_when_FpUnit_l88_80_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_80_2 = (_zz_when_FpUnit_l88_76 - _zz_when_FpUnit_l88_77);
-  assign _zz__zz_when_FpUnit_l88_80_4 = _zz_when_FpUnit_l88_22[27 : 26];
-  assign _zz__zz_when_FpUnit_l88_80_3 = {56'd0, _zz__zz_when_FpUnit_l88_80_4};
-  assign _zz__zz_when_FpUnit_l88_81_1 = ({2'd0,_zz_when_FpUnit_l88_79} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_81 = {26'd0, _zz__zz_when_FpUnit_l88_81_1};
-  assign _zz__zz_when_FpUnit_l88_83_1 = ({1'd0,_zz_when_FpUnit_l88_79} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_83 = _zz__zz_when_FpUnit_l88_83_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_83_3 = ({1'd0,_zz_when_FpUnit_l88_79} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_83_2 = _zz__zz_when_FpUnit_l88_83_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_84_1 = ({2'd0,(_zz_when_FpUnit_l88_82 ? _zz__zz_when_FpUnit_l88_84_2 : _zz_when_FpUnit_l88_80)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_84 = _zz__zz_when_FpUnit_l88_84_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_84_2 = (_zz_when_FpUnit_l88_80 - _zz_when_FpUnit_l88_81);
-  assign _zz__zz_when_FpUnit_l88_84_4 = _zz_when_FpUnit_l88_22[25 : 24];
-  assign _zz__zz_when_FpUnit_l88_84_3 = {56'd0, _zz__zz_when_FpUnit_l88_84_4};
-  assign _zz__zz_when_FpUnit_l88_85_1 = ({2'd0,_zz_when_FpUnit_l88_83} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_85 = {26'd0, _zz__zz_when_FpUnit_l88_85_1};
-  assign _zz__zz_when_FpUnit_l88_87_1 = ({1'd0,_zz_when_FpUnit_l88_83} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_87 = _zz__zz_when_FpUnit_l88_87_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_87_3 = ({1'd0,_zz_when_FpUnit_l88_83} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_87_2 = _zz__zz_when_FpUnit_l88_87_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_88_1 = ({2'd0,(_zz_when_FpUnit_l88_86 ? _zz__zz_when_FpUnit_l88_88_2 : _zz_when_FpUnit_l88_84)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_88 = _zz__zz_when_FpUnit_l88_88_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_88_2 = (_zz_when_FpUnit_l88_84 - _zz_when_FpUnit_l88_85);
-  assign _zz__zz_when_FpUnit_l88_88_4 = _zz_when_FpUnit_l88_22[23 : 22];
-  assign _zz__zz_when_FpUnit_l88_88_3 = {56'd0, _zz__zz_when_FpUnit_l88_88_4};
-  assign _zz__zz_when_FpUnit_l88_89_1 = ({2'd0,_zz_when_FpUnit_l88_87} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_89 = {26'd0, _zz__zz_when_FpUnit_l88_89_1};
-  assign _zz__zz_when_FpUnit_l88_91_1 = ({1'd0,_zz_when_FpUnit_l88_87} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_91 = _zz__zz_when_FpUnit_l88_91_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_91_3 = ({1'd0,_zz_when_FpUnit_l88_87} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_91_2 = _zz__zz_when_FpUnit_l88_91_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_92_1 = ({2'd0,(_zz_when_FpUnit_l88_90 ? _zz__zz_when_FpUnit_l88_92_2 : _zz_when_FpUnit_l88_88)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_92 = _zz__zz_when_FpUnit_l88_92_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_92_2 = (_zz_when_FpUnit_l88_88 - _zz_when_FpUnit_l88_89);
-  assign _zz__zz_when_FpUnit_l88_92_4 = _zz_when_FpUnit_l88_22[21 : 20];
-  assign _zz__zz_when_FpUnit_l88_92_3 = {56'd0, _zz__zz_when_FpUnit_l88_92_4};
-  assign _zz__zz_when_FpUnit_l88_93_1 = ({2'd0,_zz_when_FpUnit_l88_91} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_93 = {26'd0, _zz__zz_when_FpUnit_l88_93_1};
-  assign _zz__zz_when_FpUnit_l88_95_1 = ({1'd0,_zz_when_FpUnit_l88_91} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_95 = _zz__zz_when_FpUnit_l88_95_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_95_3 = ({1'd0,_zz_when_FpUnit_l88_91} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_95_2 = _zz__zz_when_FpUnit_l88_95_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_96_1 = ({2'd0,(_zz_when_FpUnit_l88_94 ? _zz__zz_when_FpUnit_l88_96_2 : _zz_when_FpUnit_l88_92)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_96 = _zz__zz_when_FpUnit_l88_96_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_96_2 = (_zz_when_FpUnit_l88_92 - _zz_when_FpUnit_l88_93);
-  assign _zz__zz_when_FpUnit_l88_96_4 = _zz_when_FpUnit_l88_22[19 : 18];
-  assign _zz__zz_when_FpUnit_l88_96_3 = {56'd0, _zz__zz_when_FpUnit_l88_96_4};
-  assign _zz__zz_when_FpUnit_l88_97_1 = ({2'd0,_zz_when_FpUnit_l88_95} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_97 = {26'd0, _zz__zz_when_FpUnit_l88_97_1};
-  assign _zz__zz_when_FpUnit_l88_99_1 = ({1'd0,_zz_when_FpUnit_l88_95} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_99 = _zz__zz_when_FpUnit_l88_99_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_99_3 = ({1'd0,_zz_when_FpUnit_l88_95} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_99_2 = _zz__zz_when_FpUnit_l88_99_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_100_1 = ({2'd0,(_zz_when_FpUnit_l88_98 ? _zz__zz_when_FpUnit_l88_100_2 : _zz_when_FpUnit_l88_96)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_100 = _zz__zz_when_FpUnit_l88_100_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_100_2 = (_zz_when_FpUnit_l88_96 - _zz_when_FpUnit_l88_97);
-  assign _zz__zz_when_FpUnit_l88_100_4 = _zz_when_FpUnit_l88_22[17 : 16];
-  assign _zz__zz_when_FpUnit_l88_100_3 = {56'd0, _zz__zz_when_FpUnit_l88_100_4};
-  assign _zz__zz_when_FpUnit_l88_101_1 = ({2'd0,_zz_when_FpUnit_l88_99} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_101 = {26'd0, _zz__zz_when_FpUnit_l88_101_1};
-  assign _zz__zz_when_FpUnit_l88_103_1 = ({1'd0,_zz_when_FpUnit_l88_99} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_103 = _zz__zz_when_FpUnit_l88_103_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_103_3 = ({1'd0,_zz_when_FpUnit_l88_99} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_103_2 = _zz__zz_when_FpUnit_l88_103_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_104_1 = ({2'd0,(_zz_when_FpUnit_l88_102 ? _zz__zz_when_FpUnit_l88_104_2 : _zz_when_FpUnit_l88_100)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_104 = _zz__zz_when_FpUnit_l88_104_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_104_2 = (_zz_when_FpUnit_l88_100 - _zz_when_FpUnit_l88_101);
-  assign _zz__zz_when_FpUnit_l88_104_4 = _zz_when_FpUnit_l88_22[15 : 14];
-  assign _zz__zz_when_FpUnit_l88_104_3 = {56'd0, _zz__zz_when_FpUnit_l88_104_4};
-  assign _zz__zz_when_FpUnit_l88_105_1 = ({2'd0,_zz_when_FpUnit_l88_103} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_105 = {26'd0, _zz__zz_when_FpUnit_l88_105_1};
-  assign _zz__zz_when_FpUnit_l88_107_1 = ({1'd0,_zz_when_FpUnit_l88_103} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_107 = _zz__zz_when_FpUnit_l88_107_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_107_3 = ({1'd0,_zz_when_FpUnit_l88_103} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_107_2 = _zz__zz_when_FpUnit_l88_107_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_108_1 = ({2'd0,(_zz_when_FpUnit_l88_106 ? _zz__zz_when_FpUnit_l88_108_2 : _zz_when_FpUnit_l88_104)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_108 = _zz__zz_when_FpUnit_l88_108_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_108_2 = (_zz_when_FpUnit_l88_104 - _zz_when_FpUnit_l88_105);
-  assign _zz__zz_when_FpUnit_l88_108_4 = _zz_when_FpUnit_l88_22[13 : 12];
-  assign _zz__zz_when_FpUnit_l88_108_3 = {56'd0, _zz__zz_when_FpUnit_l88_108_4};
-  assign _zz__zz_when_FpUnit_l88_109_1 = ({2'd0,_zz_when_FpUnit_l88_107} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_109 = {26'd0, _zz__zz_when_FpUnit_l88_109_1};
-  assign _zz__zz_when_FpUnit_l88_111_1 = ({1'd0,_zz_when_FpUnit_l88_107} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_111 = _zz__zz_when_FpUnit_l88_111_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_111_3 = ({1'd0,_zz_when_FpUnit_l88_107} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_111_2 = _zz__zz_when_FpUnit_l88_111_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_112_1 = ({2'd0,(_zz_when_FpUnit_l88_110 ? _zz__zz_when_FpUnit_l88_112_2 : _zz_when_FpUnit_l88_108)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_112 = _zz__zz_when_FpUnit_l88_112_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_112_2 = (_zz_when_FpUnit_l88_108 - _zz_when_FpUnit_l88_109);
-  assign _zz__zz_when_FpUnit_l88_112_4 = _zz_when_FpUnit_l88_22[11 : 10];
-  assign _zz__zz_when_FpUnit_l88_112_3 = {56'd0, _zz__zz_when_FpUnit_l88_112_4};
-  assign _zz__zz_when_FpUnit_l88_113_1 = ({2'd0,_zz_when_FpUnit_l88_111} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_113 = {26'd0, _zz__zz_when_FpUnit_l88_113_1};
-  assign _zz__zz_when_FpUnit_l88_115_1 = ({1'd0,_zz_when_FpUnit_l88_111} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_115 = _zz__zz_when_FpUnit_l88_115_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_115_3 = ({1'd0,_zz_when_FpUnit_l88_111} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_115_2 = _zz__zz_when_FpUnit_l88_115_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_116_1 = ({2'd0,(_zz_when_FpUnit_l88_114 ? _zz__zz_when_FpUnit_l88_116_2 : _zz_when_FpUnit_l88_112)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_116 = _zz__zz_when_FpUnit_l88_116_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_116_2 = (_zz_when_FpUnit_l88_112 - _zz_when_FpUnit_l88_113);
-  assign _zz__zz_when_FpUnit_l88_116_4 = _zz_when_FpUnit_l88_22[9 : 8];
-  assign _zz__zz_when_FpUnit_l88_116_3 = {56'd0, _zz__zz_when_FpUnit_l88_116_4};
-  assign _zz__zz_when_FpUnit_l88_117_1 = ({2'd0,_zz_when_FpUnit_l88_115} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_117 = {26'd0, _zz__zz_when_FpUnit_l88_117_1};
-  assign _zz__zz_when_FpUnit_l88_119_1 = ({1'd0,_zz_when_FpUnit_l88_115} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_119 = _zz__zz_when_FpUnit_l88_119_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_119_3 = ({1'd0,_zz_when_FpUnit_l88_115} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_119_2 = _zz__zz_when_FpUnit_l88_119_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_120_1 = ({2'd0,(_zz_when_FpUnit_l88_118 ? _zz__zz_when_FpUnit_l88_120_2 : _zz_when_FpUnit_l88_116)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_120 = _zz__zz_when_FpUnit_l88_120_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_120_2 = (_zz_when_FpUnit_l88_116 - _zz_when_FpUnit_l88_117);
-  assign _zz__zz_when_FpUnit_l88_120_4 = _zz_when_FpUnit_l88_22[7 : 6];
-  assign _zz__zz_when_FpUnit_l88_120_3 = {56'd0, _zz__zz_when_FpUnit_l88_120_4};
-  assign _zz__zz_when_FpUnit_l88_121_1 = ({2'd0,_zz_when_FpUnit_l88_119} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_121 = {26'd0, _zz__zz_when_FpUnit_l88_121_1};
-  assign _zz__zz_when_FpUnit_l88_123_1 = ({1'd0,_zz_when_FpUnit_l88_119} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_123 = _zz__zz_when_FpUnit_l88_123_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_123_3 = ({1'd0,_zz_when_FpUnit_l88_119} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_123_2 = _zz__zz_when_FpUnit_l88_123_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_124_1 = ({2'd0,(_zz_when_FpUnit_l88_122 ? _zz__zz_when_FpUnit_l88_124_2 : _zz_when_FpUnit_l88_120)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_124 = _zz__zz_when_FpUnit_l88_124_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_124_2 = (_zz_when_FpUnit_l88_120 - _zz_when_FpUnit_l88_121);
-  assign _zz__zz_when_FpUnit_l88_124_4 = _zz_when_FpUnit_l88_22[5 : 4];
-  assign _zz__zz_when_FpUnit_l88_124_3 = {56'd0, _zz__zz_when_FpUnit_l88_124_4};
-  assign _zz__zz_when_FpUnit_l88_125_1 = ({2'd0,_zz_when_FpUnit_l88_123} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_125 = {26'd0, _zz__zz_when_FpUnit_l88_125_1};
-  assign _zz__zz_when_FpUnit_l88_127_1 = ({1'd0,_zz_when_FpUnit_l88_123} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_127 = _zz__zz_when_FpUnit_l88_127_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_127_3 = ({1'd0,_zz_when_FpUnit_l88_123} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_127_2 = _zz__zz_when_FpUnit_l88_127_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_128_1 = ({2'd0,(_zz_when_FpUnit_l88_126 ? _zz__zz_when_FpUnit_l88_128_2 : _zz_when_FpUnit_l88_124)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_128 = _zz__zz_when_FpUnit_l88_128_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_128_2 = (_zz_when_FpUnit_l88_124 - _zz_when_FpUnit_l88_125);
-  assign _zz__zz_when_FpUnit_l88_128_4 = _zz_when_FpUnit_l88_22[3 : 2];
-  assign _zz__zz_when_FpUnit_l88_128_3 = {56'd0, _zz__zz_when_FpUnit_l88_128_4};
-  assign _zz__zz_when_FpUnit_l88_129_1 = ({2'd0,_zz_when_FpUnit_l88_127} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_129 = {26'd0, _zz__zz_when_FpUnit_l88_129_1};
-  assign _zz__zz_when_FpUnit_l88_131_1 = ({1'd0,_zz_when_FpUnit_l88_127} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_131 = _zz__zz_when_FpUnit_l88_131_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_131_3 = ({1'd0,_zz_when_FpUnit_l88_127} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_131_2 = _zz__zz_when_FpUnit_l88_131_3[29:0];
-  assign _zz__zz_when_FpUnit_l88_132_1 = ({2'd0,(_zz_when_FpUnit_l88_130 ? _zz__zz_when_FpUnit_l88_132_2 : _zz_when_FpUnit_l88_128)} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_132 = _zz__zz_when_FpUnit_l88_132_1[57:0];
-  assign _zz__zz_when_FpUnit_l88_132_2 = (_zz_when_FpUnit_l88_128 - _zz_when_FpUnit_l88_129);
-  assign _zz__zz_when_FpUnit_l88_132_4 = _zz_when_FpUnit_l88_22[1 : 0];
-  assign _zz__zz_when_FpUnit_l88_132_3 = {56'd0, _zz__zz_when_FpUnit_l88_132_4};
-  assign _zz__zz_when_FpUnit_l88_133_1 = ({2'd0,_zz_when_FpUnit_l88_131} <<< 2'd2);
-  assign _zz__zz_when_FpUnit_l88_133 = {26'd0, _zz__zz_when_FpUnit_l88_133_1};
-  assign _zz__zz_when_FpUnit_l88_135_1 = ({1'd0,_zz_when_FpUnit_l88_131} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_135 = _zz__zz_when_FpUnit_l88_135_1[29:0];
-  assign _zz__zz_when_FpUnit_l88_135_3 = ({1'd0,_zz_when_FpUnit_l88_131} <<< 1'd1);
-  assign _zz__zz_when_FpUnit_l88_135_2 = _zz__zz_when_FpUnit_l88_135_3[29:0];
-  assign _zz__zz_flagUF_59 = _zz__zz_flagUF_59_1;
-  assign _zz__zz_flagUF_59_1 = {7'd0, _zz_when_FpUnit_l95_4};
-  assign _zz__zz_flagUF_59_2 = ($signed(_zz__zz_flagUF_59_3) - $signed(12'h01a));
-  assign _zz__zz_flagUF_59_4 = (_zz__zz_flagUF_59_5 >>> 1'd1);
-  assign _zz__zz_flagUF_59_3 = {{1{_zz__zz_flagUF_59_4[10]}}, _zz__zz_flagUF_59_4};
-  assign _zz__zz_flagUF_59_5 = (_zz_flagUF_56 ? _zz__zz_flagUF_59_6 : _zz__zz_flagUF_59_8);
-  assign _zz__zz_flagUF_59_6 = ($signed(_zz__zz_flagUF_59_7) - $signed(12'h001));
-  assign _zz__zz_flagUF_59_7 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
-  assign _zz__zz_flagUF_59_8 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
-  assign _zz__zz_flagUF_57_1 = (_zz_when_FpUnit_l88_135 >>> _zz_flagUF_60);
-  assign _zz__zz_flagUF_57 = _zz__zz_flagUF_57_1[26:0];
-  assign _zz__zz_flagUF_58 = (_zz__zz_flagUF_58_1 - 30'h00000001);
-  assign _zz__zz_flagUF_58_2 = ({31'd0,30'h00000001} <<< _zz_flagUF_60);
-  assign _zz__zz_flagUF_58_1 = _zz__zz_flagUF_58_2[29:0];
-  assign _zz__zz_flagUF_57_3 = ({31'd0,_zz_when_FpUnit_l88_135} <<< _zz__zz_flagUF_57_4);
-  assign _zz__zz_flagUF_57_2 = _zz__zz_flagUF_57_3[26:0];
-  assign _zz__zz_flagUF_57_4 = (5'h1a - _zz_when_FpUnit_l95_4);
-  assign _zz__zz_flagUF_61 = {2'd0, _zz_flagUF_57};
-  assign _zz__zz_flagUF_63 = (_zz_when_FpUnit_l88_132 - _zz_when_FpUnit_l88_133);
-  assign _zz__zz_flagUF_64 = ($signed(_zz_flagUF_59) + $signed(12'h07f));
-  assign _zz__zz_when_FpUnit_l147_4 = ($signed(12'hf82) - $signed(_zz_flagUF_59));
-  assign _zz__zz_flagUF_65 = _zz_flagUF_62[26:0];
-  assign _zz__zz_flagUF_65_2 = (_zz_flagUF_62 >>> _zz__zz_flagUF_65_3);
-  assign _zz__zz_flagUF_65_1 = _zz__zz_flagUF_65_2[26:0];
-  assign _zz__zz_flagUF_65_3 = _zz_when_FpUnit_l150_4[4:0];
-  assign _zz__zz_flagUF_66 = (_zz__zz_flagUF_66_1 - 29'h00000001);
-  assign _zz__zz_flagUF_66_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_66_3);
-  assign _zz__zz_flagUF_66_1 = _zz__zz_flagUF_66_2[28:0];
-  assign _zz__zz_flagUF_66_3 = _zz_when_FpUnit_l150_4[4:0];
+  assign _zz__zz_when_FpUnit_l88_24 = ({29'd0,_zz__zz_when_FpUnit_l88_24_1} <<< 5'd29);
+  assign _zz__zz_when_FpUnit_l88_24_2 = (_zz_flagUF_58 ? _zz__zz_when_FpUnit_l88_24_3 : _zz__zz_when_FpUnit_l88_24_4);
+  assign _zz__zz_when_FpUnit_l88_24_1 = {31'd0, _zz__zz_when_FpUnit_l88_24_2};
+  assign _zz__zz_when_FpUnit_l88_24_3 = ({1'd0,_zz_when_FpUnit_l88} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_24_4 = {1'd0, _zz_when_FpUnit_l88};
+  assign _zz__zz_when_FpUnit_l88_26_1 = ({2'd0,58'h0} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_26 = _zz__zz_when_FpUnit_l88_26_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_26_3 = _zz_when_FpUnit_l88_24[55 : 54];
+  assign _zz__zz_when_FpUnit_l88_26_2 = {56'd0, _zz__zz_when_FpUnit_l88_26_3};
+  assign _zz__zz_when_FpUnit_l88_27_1 = ({2'd0,_zz_when_FpUnit_l88_25} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_27 = {26'd0, _zz__zz_when_FpUnit_l88_27_1};
+  assign _zz__zz_when_FpUnit_l88_29_1 = ({1'd0,_zz_when_FpUnit_l88_25} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_29 = _zz__zz_when_FpUnit_l88_29_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_29_3 = ({1'd0,_zz_when_FpUnit_l88_25} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_29_2 = _zz__zz_when_FpUnit_l88_29_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_30_1 = ({2'd0,(_zz_when_FpUnit_l88_28 ? _zz__zz_when_FpUnit_l88_30_2 : _zz_when_FpUnit_l88_26)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_30 = _zz__zz_when_FpUnit_l88_30_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_30_2 = (_zz_when_FpUnit_l88_26 - _zz_when_FpUnit_l88_27);
+  assign _zz__zz_when_FpUnit_l88_30_4 = _zz_when_FpUnit_l88_24[53 : 52];
+  assign _zz__zz_when_FpUnit_l88_30_3 = {56'd0, _zz__zz_when_FpUnit_l88_30_4};
+  assign _zz__zz_when_FpUnit_l88_31_1 = ({2'd0,_zz_when_FpUnit_l88_29} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_31 = {26'd0, _zz__zz_when_FpUnit_l88_31_1};
+  assign _zz__zz_when_FpUnit_l88_33_1 = ({1'd0,_zz_when_FpUnit_l88_29} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_33 = _zz__zz_when_FpUnit_l88_33_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_33_3 = ({1'd0,_zz_when_FpUnit_l88_29} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_33_2 = _zz__zz_when_FpUnit_l88_33_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_34_1 = ({2'd0,(_zz_when_FpUnit_l88_32 ? _zz__zz_when_FpUnit_l88_34_2 : _zz_when_FpUnit_l88_30)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_34 = _zz__zz_when_FpUnit_l88_34_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_34_2 = (_zz_when_FpUnit_l88_30 - _zz_when_FpUnit_l88_31);
+  assign _zz__zz_when_FpUnit_l88_34_4 = _zz_when_FpUnit_l88_24[51 : 50];
+  assign _zz__zz_when_FpUnit_l88_34_3 = {56'd0, _zz__zz_when_FpUnit_l88_34_4};
+  assign _zz__zz_when_FpUnit_l88_35_1 = ({2'd0,_zz_when_FpUnit_l88_33} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_35 = {26'd0, _zz__zz_when_FpUnit_l88_35_1};
+  assign _zz__zz_when_FpUnit_l88_37_1 = ({1'd0,_zz_when_FpUnit_l88_33} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_37 = _zz__zz_when_FpUnit_l88_37_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_37_3 = ({1'd0,_zz_when_FpUnit_l88_33} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_37_2 = _zz__zz_when_FpUnit_l88_37_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_38_1 = ({2'd0,(_zz_when_FpUnit_l88_36 ? _zz__zz_when_FpUnit_l88_38_2 : _zz_when_FpUnit_l88_34)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_38 = _zz__zz_when_FpUnit_l88_38_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_38_2 = (_zz_when_FpUnit_l88_34 - _zz_when_FpUnit_l88_35);
+  assign _zz__zz_when_FpUnit_l88_38_4 = _zz_when_FpUnit_l88_24[49 : 48];
+  assign _zz__zz_when_FpUnit_l88_38_3 = {56'd0, _zz__zz_when_FpUnit_l88_38_4};
+  assign _zz__zz_when_FpUnit_l88_39_1 = ({2'd0,_zz_when_FpUnit_l88_37} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_39 = {26'd0, _zz__zz_when_FpUnit_l88_39_1};
+  assign _zz__zz_when_FpUnit_l88_41_1 = ({1'd0,_zz_when_FpUnit_l88_37} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_41 = _zz__zz_when_FpUnit_l88_41_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_41_3 = ({1'd0,_zz_when_FpUnit_l88_37} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_41_2 = _zz__zz_when_FpUnit_l88_41_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_42_1 = ({2'd0,(_zz_when_FpUnit_l88_40 ? _zz__zz_when_FpUnit_l88_42_2 : _zz_when_FpUnit_l88_38)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_42 = _zz__zz_when_FpUnit_l88_42_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_42_2 = (_zz_when_FpUnit_l88_38 - _zz_when_FpUnit_l88_39);
+  assign _zz__zz_when_FpUnit_l88_42_4 = _zz_when_FpUnit_l88_24[47 : 46];
+  assign _zz__zz_when_FpUnit_l88_42_3 = {56'd0, _zz__zz_when_FpUnit_l88_42_4};
+  assign _zz__zz_when_FpUnit_l88_43_1 = ({2'd0,_zz_when_FpUnit_l88_41} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_43 = {26'd0, _zz__zz_when_FpUnit_l88_43_1};
+  assign _zz__zz_when_FpUnit_l88_45_1 = ({1'd0,_zz_when_FpUnit_l88_41} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_45 = _zz__zz_when_FpUnit_l88_45_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_45_3 = ({1'd0,_zz_when_FpUnit_l88_41} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_45_2 = _zz__zz_when_FpUnit_l88_45_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_46_1 = ({2'd0,(_zz_when_FpUnit_l88_44 ? _zz__zz_when_FpUnit_l88_46_2 : _zz_when_FpUnit_l88_42)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_46 = _zz__zz_when_FpUnit_l88_46_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_46_2 = (_zz_when_FpUnit_l88_42 - _zz_when_FpUnit_l88_43);
+  assign _zz__zz_when_FpUnit_l88_46_4 = _zz_when_FpUnit_l88_24[45 : 44];
+  assign _zz__zz_when_FpUnit_l88_46_3 = {56'd0, _zz__zz_when_FpUnit_l88_46_4};
+  assign _zz__zz_when_FpUnit_l88_47_1 = ({2'd0,_zz_when_FpUnit_l88_45} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_47 = {26'd0, _zz__zz_when_FpUnit_l88_47_1};
+  assign _zz__zz_when_FpUnit_l88_49_1 = ({1'd0,_zz_when_FpUnit_l88_45} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_49 = _zz__zz_when_FpUnit_l88_49_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_49_3 = ({1'd0,_zz_when_FpUnit_l88_45} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_49_2 = _zz__zz_when_FpUnit_l88_49_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_50_1 = ({2'd0,(_zz_when_FpUnit_l88_48 ? _zz__zz_when_FpUnit_l88_50_2 : _zz_when_FpUnit_l88_46)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_50 = _zz__zz_when_FpUnit_l88_50_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_50_2 = (_zz_when_FpUnit_l88_46 - _zz_when_FpUnit_l88_47);
+  assign _zz__zz_when_FpUnit_l88_50_4 = _zz_when_FpUnit_l88_24[43 : 42];
+  assign _zz__zz_when_FpUnit_l88_50_3 = {56'd0, _zz__zz_when_FpUnit_l88_50_4};
+  assign _zz__zz_when_FpUnit_l88_51_1 = ({2'd0,_zz_when_FpUnit_l88_49} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_51 = {26'd0, _zz__zz_when_FpUnit_l88_51_1};
+  assign _zz__zz_when_FpUnit_l88_53_1 = ({1'd0,_zz_when_FpUnit_l88_49} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_53 = _zz__zz_when_FpUnit_l88_53_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_53_3 = ({1'd0,_zz_when_FpUnit_l88_49} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_53_2 = _zz__zz_when_FpUnit_l88_53_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_54_1 = ({2'd0,(_zz_when_FpUnit_l88_52 ? _zz__zz_when_FpUnit_l88_54_2 : _zz_when_FpUnit_l88_50)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_54 = _zz__zz_when_FpUnit_l88_54_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_54_2 = (_zz_when_FpUnit_l88_50 - _zz_when_FpUnit_l88_51);
+  assign _zz__zz_when_FpUnit_l88_54_4 = _zz_when_FpUnit_l88_24[41 : 40];
+  assign _zz__zz_when_FpUnit_l88_54_3 = {56'd0, _zz__zz_when_FpUnit_l88_54_4};
+  assign _zz__zz_when_FpUnit_l88_55_1 = ({2'd0,_zz_when_FpUnit_l88_53} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_55 = {26'd0, _zz__zz_when_FpUnit_l88_55_1};
+  assign _zz__zz_when_FpUnit_l88_57_1 = ({1'd0,_zz_when_FpUnit_l88_53} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_57 = _zz__zz_when_FpUnit_l88_57_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_57_3 = ({1'd0,_zz_when_FpUnit_l88_53} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_57_2 = _zz__zz_when_FpUnit_l88_57_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_58_1 = ({2'd0,(_zz_when_FpUnit_l88_56 ? _zz__zz_when_FpUnit_l88_58_2 : _zz_when_FpUnit_l88_54)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_58 = _zz__zz_when_FpUnit_l88_58_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_58_2 = (_zz_when_FpUnit_l88_54 - _zz_when_FpUnit_l88_55);
+  assign _zz__zz_when_FpUnit_l88_58_4 = _zz_when_FpUnit_l88_24[39 : 38];
+  assign _zz__zz_when_FpUnit_l88_58_3 = {56'd0, _zz__zz_when_FpUnit_l88_58_4};
+  assign _zz__zz_when_FpUnit_l88_59_1 = ({2'd0,_zz_when_FpUnit_l88_57} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_59 = {26'd0, _zz__zz_when_FpUnit_l88_59_1};
+  assign _zz__zz_when_FpUnit_l88_61_1 = ({1'd0,_zz_when_FpUnit_l88_57} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_61 = _zz__zz_when_FpUnit_l88_61_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_61_3 = ({1'd0,_zz_when_FpUnit_l88_57} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_61_2 = _zz__zz_when_FpUnit_l88_61_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_62_1 = ({2'd0,(_zz_when_FpUnit_l88_60 ? _zz__zz_when_FpUnit_l88_62_2 : _zz_when_FpUnit_l88_58)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_62 = _zz__zz_when_FpUnit_l88_62_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_62_2 = (_zz_when_FpUnit_l88_58 - _zz_when_FpUnit_l88_59);
+  assign _zz__zz_when_FpUnit_l88_62_4 = _zz_when_FpUnit_l88_24[37 : 36];
+  assign _zz__zz_when_FpUnit_l88_62_3 = {56'd0, _zz__zz_when_FpUnit_l88_62_4};
+  assign _zz__zz_when_FpUnit_l88_63_1 = ({2'd0,_zz_when_FpUnit_l88_61} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_63 = {26'd0, _zz__zz_when_FpUnit_l88_63_1};
+  assign _zz__zz_when_FpUnit_l88_65_1 = ({1'd0,_zz_when_FpUnit_l88_61} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_65 = _zz__zz_when_FpUnit_l88_65_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_65_3 = ({1'd0,_zz_when_FpUnit_l88_61} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_65_2 = _zz__zz_when_FpUnit_l88_65_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_66_1 = ({2'd0,(_zz_when_FpUnit_l88_64 ? _zz__zz_when_FpUnit_l88_66_2 : _zz_when_FpUnit_l88_62)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_66 = _zz__zz_when_FpUnit_l88_66_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_66_2 = (_zz_when_FpUnit_l88_62 - _zz_when_FpUnit_l88_63);
+  assign _zz__zz_when_FpUnit_l88_66_4 = _zz_when_FpUnit_l88_24[35 : 34];
+  assign _zz__zz_when_FpUnit_l88_66_3 = {56'd0, _zz__zz_when_FpUnit_l88_66_4};
+  assign _zz__zz_when_FpUnit_l88_67_1 = ({2'd0,_zz_when_FpUnit_l88_65} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_67 = {26'd0, _zz__zz_when_FpUnit_l88_67_1};
+  assign _zz__zz_when_FpUnit_l88_69_1 = ({1'd0,_zz_when_FpUnit_l88_65} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_69 = _zz__zz_when_FpUnit_l88_69_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_69_3 = ({1'd0,_zz_when_FpUnit_l88_65} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_69_2 = _zz__zz_when_FpUnit_l88_69_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_70_1 = ({2'd0,(_zz_when_FpUnit_l88_68 ? _zz__zz_when_FpUnit_l88_70_2 : _zz_when_FpUnit_l88_66)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_70 = _zz__zz_when_FpUnit_l88_70_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_70_2 = (_zz_when_FpUnit_l88_66 - _zz_when_FpUnit_l88_67);
+  assign _zz__zz_when_FpUnit_l88_70_4 = _zz_when_FpUnit_l88_24[33 : 32];
+  assign _zz__zz_when_FpUnit_l88_70_3 = {56'd0, _zz__zz_when_FpUnit_l88_70_4};
+  assign _zz__zz_when_FpUnit_l88_71_1 = ({2'd0,_zz_when_FpUnit_l88_69} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_71 = {26'd0, _zz__zz_when_FpUnit_l88_71_1};
+  assign _zz__zz_when_FpUnit_l88_73_1 = ({1'd0,_zz_when_FpUnit_l88_69} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_73 = _zz__zz_when_FpUnit_l88_73_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_73_3 = ({1'd0,_zz_when_FpUnit_l88_69} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_73_2 = _zz__zz_when_FpUnit_l88_73_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_74_1 = ({2'd0,(_zz_when_FpUnit_l88_72 ? _zz__zz_when_FpUnit_l88_74_2 : _zz_when_FpUnit_l88_70)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_74 = _zz__zz_when_FpUnit_l88_74_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_74_2 = (_zz_when_FpUnit_l88_70 - _zz_when_FpUnit_l88_71);
+  assign _zz__zz_when_FpUnit_l88_74_4 = _zz_when_FpUnit_l88_24[31 : 30];
+  assign _zz__zz_when_FpUnit_l88_74_3 = {56'd0, _zz__zz_when_FpUnit_l88_74_4};
+  assign _zz__zz_when_FpUnit_l88_75_1 = ({2'd0,_zz_when_FpUnit_l88_73} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_75 = {26'd0, _zz__zz_when_FpUnit_l88_75_1};
+  assign _zz__zz_when_FpUnit_l88_77_1 = ({1'd0,_zz_when_FpUnit_l88_73} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_77 = _zz__zz_when_FpUnit_l88_77_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_77_3 = ({1'd0,_zz_when_FpUnit_l88_73} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_77_2 = _zz__zz_when_FpUnit_l88_77_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_78_1 = ({2'd0,(_zz_when_FpUnit_l88_76 ? _zz__zz_when_FpUnit_l88_78_2 : _zz_when_FpUnit_l88_74)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_78 = _zz__zz_when_FpUnit_l88_78_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_78_2 = (_zz_when_FpUnit_l88_74 - _zz_when_FpUnit_l88_75);
+  assign _zz__zz_when_FpUnit_l88_78_4 = _zz_when_FpUnit_l88_24[29 : 28];
+  assign _zz__zz_when_FpUnit_l88_78_3 = {56'd0, _zz__zz_when_FpUnit_l88_78_4};
+  assign _zz__zz_when_FpUnit_l88_79_1 = ({2'd0,_zz_when_FpUnit_l88_77} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_79 = {26'd0, _zz__zz_when_FpUnit_l88_79_1};
+  assign _zz__zz_when_FpUnit_l88_81_1 = ({1'd0,_zz_when_FpUnit_l88_77} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_81 = _zz__zz_when_FpUnit_l88_81_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_81_3 = ({1'd0,_zz_when_FpUnit_l88_77} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_81_2 = _zz__zz_when_FpUnit_l88_81_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_82_1 = ({2'd0,(_zz_when_FpUnit_l88_80 ? _zz__zz_when_FpUnit_l88_82_2 : _zz_when_FpUnit_l88_78)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_82 = _zz__zz_when_FpUnit_l88_82_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_82_2 = (_zz_when_FpUnit_l88_78 - _zz_when_FpUnit_l88_79);
+  assign _zz__zz_when_FpUnit_l88_82_4 = _zz_when_FpUnit_l88_24[27 : 26];
+  assign _zz__zz_when_FpUnit_l88_82_3 = {56'd0, _zz__zz_when_FpUnit_l88_82_4};
+  assign _zz__zz_when_FpUnit_l88_83_1 = ({2'd0,_zz_when_FpUnit_l88_81} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_83 = {26'd0, _zz__zz_when_FpUnit_l88_83_1};
+  assign _zz__zz_when_FpUnit_l88_85_1 = ({1'd0,_zz_when_FpUnit_l88_81} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_85 = _zz__zz_when_FpUnit_l88_85_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_85_3 = ({1'd0,_zz_when_FpUnit_l88_81} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_85_2 = _zz__zz_when_FpUnit_l88_85_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_86_1 = ({2'd0,(_zz_when_FpUnit_l88_84 ? _zz__zz_when_FpUnit_l88_86_2 : _zz_when_FpUnit_l88_82)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_86 = _zz__zz_when_FpUnit_l88_86_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_86_2 = (_zz_when_FpUnit_l88_82 - _zz_when_FpUnit_l88_83);
+  assign _zz__zz_when_FpUnit_l88_86_4 = _zz_when_FpUnit_l88_24[25 : 24];
+  assign _zz__zz_when_FpUnit_l88_86_3 = {56'd0, _zz__zz_when_FpUnit_l88_86_4};
+  assign _zz__zz_when_FpUnit_l88_87_1 = ({2'd0,_zz_when_FpUnit_l88_85} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_87 = {26'd0, _zz__zz_when_FpUnit_l88_87_1};
+  assign _zz__zz_when_FpUnit_l88_89_1 = ({1'd0,_zz_when_FpUnit_l88_85} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_89 = _zz__zz_when_FpUnit_l88_89_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_89_3 = ({1'd0,_zz_when_FpUnit_l88_85} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_89_2 = _zz__zz_when_FpUnit_l88_89_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_90_1 = ({2'd0,(_zz_when_FpUnit_l88_88 ? _zz__zz_when_FpUnit_l88_90_2 : _zz_when_FpUnit_l88_86)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_90 = _zz__zz_when_FpUnit_l88_90_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_90_2 = (_zz_when_FpUnit_l88_86 - _zz_when_FpUnit_l88_87);
+  assign _zz__zz_when_FpUnit_l88_90_4 = _zz_when_FpUnit_l88_24[23 : 22];
+  assign _zz__zz_when_FpUnit_l88_90_3 = {56'd0, _zz__zz_when_FpUnit_l88_90_4};
+  assign _zz__zz_when_FpUnit_l88_91_1 = ({2'd0,_zz_when_FpUnit_l88_89} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_91 = {26'd0, _zz__zz_when_FpUnit_l88_91_1};
+  assign _zz__zz_when_FpUnit_l88_93_1 = ({1'd0,_zz_when_FpUnit_l88_89} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_93 = _zz__zz_when_FpUnit_l88_93_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_93_3 = ({1'd0,_zz_when_FpUnit_l88_89} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_93_2 = _zz__zz_when_FpUnit_l88_93_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_94_1 = ({2'd0,(_zz_when_FpUnit_l88_92 ? _zz__zz_when_FpUnit_l88_94_2 : _zz_when_FpUnit_l88_90)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_94 = _zz__zz_when_FpUnit_l88_94_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_94_2 = (_zz_when_FpUnit_l88_90 - _zz_when_FpUnit_l88_91);
+  assign _zz__zz_when_FpUnit_l88_94_4 = _zz_when_FpUnit_l88_24[21 : 20];
+  assign _zz__zz_when_FpUnit_l88_94_3 = {56'd0, _zz__zz_when_FpUnit_l88_94_4};
+  assign _zz__zz_when_FpUnit_l88_95_1 = ({2'd0,_zz_when_FpUnit_l88_93} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_95 = {26'd0, _zz__zz_when_FpUnit_l88_95_1};
+  assign _zz__zz_when_FpUnit_l88_97_1 = ({1'd0,_zz_when_FpUnit_l88_93} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_97 = _zz__zz_when_FpUnit_l88_97_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_97_3 = ({1'd0,_zz_when_FpUnit_l88_93} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_97_2 = _zz__zz_when_FpUnit_l88_97_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_98_1 = ({2'd0,(_zz_when_FpUnit_l88_96 ? _zz__zz_when_FpUnit_l88_98_2 : _zz_when_FpUnit_l88_94)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_98 = _zz__zz_when_FpUnit_l88_98_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_98_2 = (_zz_when_FpUnit_l88_94 - _zz_when_FpUnit_l88_95);
+  assign _zz__zz_when_FpUnit_l88_98_4 = _zz_when_FpUnit_l88_24[19 : 18];
+  assign _zz__zz_when_FpUnit_l88_98_3 = {56'd0, _zz__zz_when_FpUnit_l88_98_4};
+  assign _zz__zz_when_FpUnit_l88_99_1 = ({2'd0,_zz_when_FpUnit_l88_97} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_99 = {26'd0, _zz__zz_when_FpUnit_l88_99_1};
+  assign _zz__zz_when_FpUnit_l88_101_1 = ({1'd0,_zz_when_FpUnit_l88_97} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_101 = _zz__zz_when_FpUnit_l88_101_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_101_3 = ({1'd0,_zz_when_FpUnit_l88_97} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_101_2 = _zz__zz_when_FpUnit_l88_101_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_102_1 = ({2'd0,(_zz_when_FpUnit_l88_100 ? _zz__zz_when_FpUnit_l88_102_2 : _zz_when_FpUnit_l88_98)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_102 = _zz__zz_when_FpUnit_l88_102_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_102_2 = (_zz_when_FpUnit_l88_98 - _zz_when_FpUnit_l88_99);
+  assign _zz__zz_when_FpUnit_l88_102_4 = _zz_when_FpUnit_l88_24[17 : 16];
+  assign _zz__zz_when_FpUnit_l88_102_3 = {56'd0, _zz__zz_when_FpUnit_l88_102_4};
+  assign _zz__zz_when_FpUnit_l88_103_1 = ({2'd0,_zz_when_FpUnit_l88_101} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_103 = {26'd0, _zz__zz_when_FpUnit_l88_103_1};
+  assign _zz__zz_when_FpUnit_l88_105_1 = ({1'd0,_zz_when_FpUnit_l88_101} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_105 = _zz__zz_when_FpUnit_l88_105_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_105_3 = ({1'd0,_zz_when_FpUnit_l88_101} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_105_2 = _zz__zz_when_FpUnit_l88_105_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_106_1 = ({2'd0,(_zz_when_FpUnit_l88_104 ? _zz__zz_when_FpUnit_l88_106_2 : _zz_when_FpUnit_l88_102)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_106 = _zz__zz_when_FpUnit_l88_106_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_106_2 = (_zz_when_FpUnit_l88_102 - _zz_when_FpUnit_l88_103);
+  assign _zz__zz_when_FpUnit_l88_106_4 = _zz_when_FpUnit_l88_24[15 : 14];
+  assign _zz__zz_when_FpUnit_l88_106_3 = {56'd0, _zz__zz_when_FpUnit_l88_106_4};
+  assign _zz__zz_when_FpUnit_l88_107_1 = ({2'd0,_zz_when_FpUnit_l88_105} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_107 = {26'd0, _zz__zz_when_FpUnit_l88_107_1};
+  assign _zz__zz_when_FpUnit_l88_109_1 = ({1'd0,_zz_when_FpUnit_l88_105} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_109 = _zz__zz_when_FpUnit_l88_109_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_109_3 = ({1'd0,_zz_when_FpUnit_l88_105} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_109_2 = _zz__zz_when_FpUnit_l88_109_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_110_1 = ({2'd0,(_zz_when_FpUnit_l88_108 ? _zz__zz_when_FpUnit_l88_110_2 : _zz_when_FpUnit_l88_106)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_110 = _zz__zz_when_FpUnit_l88_110_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_110_2 = (_zz_when_FpUnit_l88_106 - _zz_when_FpUnit_l88_107);
+  assign _zz__zz_when_FpUnit_l88_110_4 = _zz_when_FpUnit_l88_24[13 : 12];
+  assign _zz__zz_when_FpUnit_l88_110_3 = {56'd0, _zz__zz_when_FpUnit_l88_110_4};
+  assign _zz__zz_when_FpUnit_l88_111_1 = ({2'd0,_zz_when_FpUnit_l88_109} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_111 = {26'd0, _zz__zz_when_FpUnit_l88_111_1};
+  assign _zz__zz_when_FpUnit_l88_113_1 = ({1'd0,_zz_when_FpUnit_l88_109} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_113 = _zz__zz_when_FpUnit_l88_113_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_113_3 = ({1'd0,_zz_when_FpUnit_l88_109} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_113_2 = _zz__zz_when_FpUnit_l88_113_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_114_1 = ({2'd0,(_zz_when_FpUnit_l88_112 ? _zz__zz_when_FpUnit_l88_114_2 : _zz_when_FpUnit_l88_110)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_114 = _zz__zz_when_FpUnit_l88_114_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_114_2 = (_zz_when_FpUnit_l88_110 - _zz_when_FpUnit_l88_111);
+  assign _zz__zz_when_FpUnit_l88_114_4 = _zz_when_FpUnit_l88_24[11 : 10];
+  assign _zz__zz_when_FpUnit_l88_114_3 = {56'd0, _zz__zz_when_FpUnit_l88_114_4};
+  assign _zz__zz_when_FpUnit_l88_115_1 = ({2'd0,_zz_when_FpUnit_l88_113} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_115 = {26'd0, _zz__zz_when_FpUnit_l88_115_1};
+  assign _zz__zz_when_FpUnit_l88_117_1 = ({1'd0,_zz_when_FpUnit_l88_113} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_117 = _zz__zz_when_FpUnit_l88_117_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_117_3 = ({1'd0,_zz_when_FpUnit_l88_113} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_117_2 = _zz__zz_when_FpUnit_l88_117_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_118_1 = ({2'd0,(_zz_when_FpUnit_l88_116 ? _zz__zz_when_FpUnit_l88_118_2 : _zz_when_FpUnit_l88_114)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_118 = _zz__zz_when_FpUnit_l88_118_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_118_2 = (_zz_when_FpUnit_l88_114 - _zz_when_FpUnit_l88_115);
+  assign _zz__zz_when_FpUnit_l88_118_4 = _zz_when_FpUnit_l88_24[9 : 8];
+  assign _zz__zz_when_FpUnit_l88_118_3 = {56'd0, _zz__zz_when_FpUnit_l88_118_4};
+  assign _zz__zz_when_FpUnit_l88_119_1 = ({2'd0,_zz_when_FpUnit_l88_117} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_119 = {26'd0, _zz__zz_when_FpUnit_l88_119_1};
+  assign _zz__zz_when_FpUnit_l88_121_1 = ({1'd0,_zz_when_FpUnit_l88_117} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_121 = _zz__zz_when_FpUnit_l88_121_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_121_3 = ({1'd0,_zz_when_FpUnit_l88_117} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_121_2 = _zz__zz_when_FpUnit_l88_121_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_122_1 = ({2'd0,(_zz_when_FpUnit_l88_120 ? _zz__zz_when_FpUnit_l88_122_2 : _zz_when_FpUnit_l88_118)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_122 = _zz__zz_when_FpUnit_l88_122_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_122_2 = (_zz_when_FpUnit_l88_118 - _zz_when_FpUnit_l88_119);
+  assign _zz__zz_when_FpUnit_l88_122_4 = _zz_when_FpUnit_l88_24[7 : 6];
+  assign _zz__zz_when_FpUnit_l88_122_3 = {56'd0, _zz__zz_when_FpUnit_l88_122_4};
+  assign _zz__zz_when_FpUnit_l88_123_1 = ({2'd0,_zz_when_FpUnit_l88_121} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_123 = {26'd0, _zz__zz_when_FpUnit_l88_123_1};
+  assign _zz__zz_when_FpUnit_l88_125_1 = ({1'd0,_zz_when_FpUnit_l88_121} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_125 = _zz__zz_when_FpUnit_l88_125_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_125_3 = ({1'd0,_zz_when_FpUnit_l88_121} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_125_2 = _zz__zz_when_FpUnit_l88_125_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_126_1 = ({2'd0,(_zz_when_FpUnit_l88_124 ? _zz__zz_when_FpUnit_l88_126_2 : _zz_when_FpUnit_l88_122)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_126 = _zz__zz_when_FpUnit_l88_126_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_126_2 = (_zz_when_FpUnit_l88_122 - _zz_when_FpUnit_l88_123);
+  assign _zz__zz_when_FpUnit_l88_126_4 = _zz_when_FpUnit_l88_24[5 : 4];
+  assign _zz__zz_when_FpUnit_l88_126_3 = {56'd0, _zz__zz_when_FpUnit_l88_126_4};
+  assign _zz__zz_when_FpUnit_l88_127_1 = ({2'd0,_zz_when_FpUnit_l88_125} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_127 = {26'd0, _zz__zz_when_FpUnit_l88_127_1};
+  assign _zz__zz_when_FpUnit_l88_129_1 = ({1'd0,_zz_when_FpUnit_l88_125} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_129 = _zz__zz_when_FpUnit_l88_129_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_129_3 = ({1'd0,_zz_when_FpUnit_l88_125} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_129_2 = _zz__zz_when_FpUnit_l88_129_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_130_1 = ({2'd0,(_zz_when_FpUnit_l88_128 ? _zz__zz_when_FpUnit_l88_130_2 : _zz_when_FpUnit_l88_126)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_130 = _zz__zz_when_FpUnit_l88_130_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_130_2 = (_zz_when_FpUnit_l88_126 - _zz_when_FpUnit_l88_127);
+  assign _zz__zz_when_FpUnit_l88_130_4 = _zz_when_FpUnit_l88_24[3 : 2];
+  assign _zz__zz_when_FpUnit_l88_130_3 = {56'd0, _zz__zz_when_FpUnit_l88_130_4};
+  assign _zz__zz_when_FpUnit_l88_131_1 = ({2'd0,_zz_when_FpUnit_l88_129} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_131 = {26'd0, _zz__zz_when_FpUnit_l88_131_1};
+  assign _zz__zz_when_FpUnit_l88_133_1 = ({1'd0,_zz_when_FpUnit_l88_129} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_133 = _zz__zz_when_FpUnit_l88_133_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_133_3 = ({1'd0,_zz_when_FpUnit_l88_129} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_133_2 = _zz__zz_when_FpUnit_l88_133_3[29:0];
+  assign _zz__zz_when_FpUnit_l88_134_1 = ({2'd0,(_zz_when_FpUnit_l88_132 ? _zz__zz_when_FpUnit_l88_134_2 : _zz_when_FpUnit_l88_130)} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_134 = _zz__zz_when_FpUnit_l88_134_1[57:0];
+  assign _zz__zz_when_FpUnit_l88_134_2 = (_zz_when_FpUnit_l88_130 - _zz_when_FpUnit_l88_131);
+  assign _zz__zz_when_FpUnit_l88_134_4 = _zz_when_FpUnit_l88_24[1 : 0];
+  assign _zz__zz_when_FpUnit_l88_134_3 = {56'd0, _zz__zz_when_FpUnit_l88_134_4};
+  assign _zz__zz_when_FpUnit_l88_135_1 = ({2'd0,_zz_when_FpUnit_l88_133} <<< 2'd2);
+  assign _zz__zz_when_FpUnit_l88_135 = {26'd0, _zz__zz_when_FpUnit_l88_135_1};
+  assign _zz__zz_when_FpUnit_l88_137_1 = ({1'd0,_zz_when_FpUnit_l88_133} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_137 = _zz__zz_when_FpUnit_l88_137_1[29:0];
+  assign _zz__zz_when_FpUnit_l88_137_3 = ({1'd0,_zz_when_FpUnit_l88_133} <<< 1'd1);
+  assign _zz__zz_when_FpUnit_l88_137_2 = _zz__zz_when_FpUnit_l88_137_3[29:0];
+  assign _zz__zz_flagUF_61 = _zz__zz_flagUF_61_1;
+  assign _zz__zz_flagUF_61_1 = {7'd0, _zz_when_FpUnit_l95_4};
+  assign _zz__zz_flagUF_61_2 = ($signed(_zz__zz_flagUF_61_3) - $signed(12'h01a));
+  assign _zz__zz_flagUF_61_4 = (_zz__zz_flagUF_61_5 >>> 1'd1);
+  assign _zz__zz_flagUF_61_3 = {{1{_zz__zz_flagUF_61_4[10]}}, _zz__zz_flagUF_61_4};
+  assign _zz__zz_flagUF_61_5 = (_zz_flagUF_58 ? _zz__zz_flagUF_61_6 : _zz__zz_flagUF_61_8);
+  assign _zz__zz_flagUF_61_6 = ($signed(_zz__zz_flagUF_61_7) - $signed(12'h001));
+  assign _zz__zz_flagUF_61_7 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
+  assign _zz__zz_flagUF_61_8 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
+  assign _zz__zz_flagUF_59_1 = (_zz_when_FpUnit_l88_137 >>> _zz_flagUF_62);
+  assign _zz__zz_flagUF_59 = _zz__zz_flagUF_59_1[26:0];
+  assign _zz__zz_flagUF_60 = (_zz__zz_flagUF_60_1 - 30'h00000001);
+  assign _zz__zz_flagUF_60_2 = ({31'd0,30'h00000001} <<< _zz_flagUF_62);
+  assign _zz__zz_flagUF_60_1 = _zz__zz_flagUF_60_2[29:0];
+  assign _zz__zz_flagUF_59_3 = ({31'd0,_zz_when_FpUnit_l88_137} <<< _zz__zz_flagUF_59_4);
+  assign _zz__zz_flagUF_59_2 = _zz__zz_flagUF_59_3[26:0];
+  assign _zz__zz_flagUF_59_4 = (5'h1a - _zz_when_FpUnit_l95_4);
+  assign _zz__zz_flagUF_63 = {2'd0, _zz_flagUF_59};
+  assign _zz__zz_flagUF_65 = (_zz_when_FpUnit_l88_134 - _zz_when_FpUnit_l88_135);
+  assign _zz__zz_flagUF_66 = ($signed(_zz_flagUF_61) + $signed(12'h07f));
+  assign _zz__zz_when_FpUnit_l147_4 = ($signed(12'hf82) - $signed(_zz_flagUF_61));
+  assign _zz__zz_flagUF_67 = _zz_flagUF_64[26:0];
+  assign _zz__zz_flagUF_67_2 = (_zz_flagUF_64 >>> _zz__zz_flagUF_67_3);
+  assign _zz__zz_flagUF_67_1 = _zz__zz_flagUF_67_2[26:0];
+  assign _zz__zz_flagUF_67_3 = _zz_when_FpUnit_l150_4[4:0];
+  assign _zz__zz_flagUF_68 = (_zz__zz_flagUF_68_1 - 29'h00000001);
+  assign _zz__zz_flagUF_68_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_68_3);
+  assign _zz__zz_flagUF_68_1 = _zz__zz_flagUF_68_2[28:0];
+  assign _zz__zz_flagUF_68_3 = _zz_when_FpUnit_l150_4[4:0];
   assign _zz__zz_when_FpUnit_l190_13_1 = _zz_when_FpUnit_l190_12;
   assign _zz__zz_when_FpUnit_l190_13 = {1'd0, _zz__zz_when_FpUnit_l190_13_1};
-  assign _zz__zz_when_FpUnit_l190_13_3 = ((io_rm == 3'b000) ? (_zz_flagUF_67 && ((_zz_flagUF_68 || _zz_flagUF_69) || _zz_when_FpUnit_l190_12[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_21 && (_zz__zz_when_FpUnit_l190_13_4 || _zz_flagUF_69)) : ((io_rm == _zz__zz_when_FpUnit_l190_13_5) ? (_zz__zz_when_FpUnit_l190_13_6 && _zz__zz_when_FpUnit_l190_13_7) : _zz_flagUF_67))));
+  assign _zz__zz_when_FpUnit_l190_13_3 = ((io_rm == 3'b000) ? (_zz_flagUF_69 && ((_zz_flagUF_70 || _zz_flagUF_71) || _zz_when_FpUnit_l190_12[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_21 && (_zz__zz_when_FpUnit_l190_13_4 || _zz_flagUF_71)) : ((io_rm == _zz__zz_when_FpUnit_l190_13_5) ? (_zz__zz_when_FpUnit_l190_13_6 && _zz__zz_when_FpUnit_l190_13_7) : _zz_flagUF_69))));
   assign _zz__zz_when_FpUnit_l190_13_2 = {24'd0, _zz__zz_when_FpUnit_l190_13_3};
   assign _zz__zz_when_FpUnit_l190_14 = (_zz_when_FpUnit_l190_13 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_14_1 = _zz_when_FpUnit_l190_13[23:0];
@@ -24867,322 +24892,322 @@ module FpUnit (
   assign _zz__zz_when_FpUnit_l186_14_1 = ($signed(_zz_when_FpUnit_l186_12) + $signed(12'h001));
   assign _zz__zz_res_24_1 = _zz_when_FpUnit_l186_14;
   assign _zz__zz_res_24 = _zz__zz_res_24_1[7:0];
-  assign _zz_res_87 = {22'd0, _zz_res_36};
-  assign _zz__zz_when_FpUnit_l367_2_1 = ($signed(_zz_when_FpUnit_l218) + $signed(_zz_when_FpUnit_l218_1));
-  assign _zz__zz_when_FpUnit_l367_2 = {{2{_zz__zz_when_FpUnit_l367_2_1[9]}}, _zz__zz_when_FpUnit_l367_2_1};
-  assign _zz__zz_when_FpUnit_l367_3 = {{2{_zz_when_FpUnit_l367_1[9]}}, _zz_when_FpUnit_l367_1};
-  assign _zz__zz_when_FpUnit_l88_137 = {6'd0, _zz_when_FpUnit_l88_136};
-  assign _zz__zz_when_FpUnit_l88_137_1 = (_zz__zz_when_FpUnit_l88_137_2 >>> _zz_when_FpUnit_l368);
-  assign _zz__zz_when_FpUnit_l88_137_2 = {6'd0, _zz_when_FpUnit_l88_136};
-  assign _zz__zz_flagUF_71 = {6'd0, _zz_when_FpUnit_l88_136};
-  assign _zz__zz_flagUF_71_1 = (_zz__zz_flagUF_71_2 - 54'h00000000000001);
-  assign _zz__zz_flagUF_71_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_71_4);
-  assign _zz__zz_flagUF_71_2 = _zz__zz_flagUF_71_3[53:0];
-  assign _zz__zz_flagUF_71_4 = _zz_when_FpUnit_l368[5:0];
-  assign _zz__zz_when_FpUnit_l88_138 = {30'd0, _zz_when_FpUnit_l88_2};
-  assign _zz__zz_when_FpUnit_l88_138_1 = (_zz__zz_when_FpUnit_l88_138_2 >>> _zz_when_FpUnit_l368_1);
-  assign _zz__zz_when_FpUnit_l88_138_2 = {30'd0, _zz_when_FpUnit_l88_2};
-  assign _zz__zz_flagUF_72 = {30'd0, _zz_when_FpUnit_l88_2};
-  assign _zz__zz_flagUF_72_1 = (_zz__zz_flagUF_72_2 - 54'h00000000000001);
-  assign _zz__zz_flagUF_72_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_72_4);
-  assign _zz__zz_flagUF_72_2 = _zz__zz_flagUF_72_3[53:0];
-  assign _zz__zz_flagUF_72_4 = _zz_when_FpUnit_l368_1[5:0];
-  assign _zz__zz_when_FpUnit_l88_139_1 = _zz_when_FpUnit_l88_137;
-  assign _zz__zz_when_FpUnit_l88_139 = {1'd0, _zz__zz_when_FpUnit_l88_139_1};
-  assign _zz__zz_when_FpUnit_l88_140_1 = _zz_when_FpUnit_l88_138;
-  assign _zz__zz_when_FpUnit_l88_140 = {1'd0, _zz__zz_when_FpUnit_l88_140_1};
-  assign _zz__zz_when_FpUnit_l88_141_1 = (_zz_when_FpUnit_l397_1 ? _zz__zz_when_FpUnit_l88_141_2 : _zz_when_FpUnit_l88_139);
-  assign _zz__zz_when_FpUnit_l88_141 = {{1{_zz__zz_when_FpUnit_l88_141_1[54]}}, _zz__zz_when_FpUnit_l88_141_1};
-  assign _zz__zz_when_FpUnit_l88_141_2 = (- _zz_when_FpUnit_l88_139);
-  assign _zz__zz_when_FpUnit_l88_141_4 = (_zz_when_FpUnit_l397_2 ? _zz__zz_when_FpUnit_l88_141_5 : _zz_when_FpUnit_l88_140);
-  assign _zz__zz_when_FpUnit_l88_141_3 = {{1{_zz__zz_when_FpUnit_l88_141_4[54]}}, _zz__zz_when_FpUnit_l88_141_4};
-  assign _zz__zz_when_FpUnit_l88_141_5 = (- _zz_when_FpUnit_l88_140);
-  assign _zz__zz_when_FpUnit_l88_143 = (- _zz_when_FpUnit_l88_141);
-  assign _zz__zz_flagUF_75 = _zz__zz_flagUF_75_1;
-  assign _zz__zz_flagUF_75_1 = {6'd0, _zz_when_FpUnit_l95_5};
-  assign _zz__zz_flagUF_73_1 = (_zz_when_FpUnit_l88_143 >>> _zz_flagUF_76);
-  assign _zz__zz_flagUF_73 = _zz__zz_flagUF_73_1[26:0];
-  assign _zz__zz_flagUF_74 = (_zz__zz_flagUF_74_1 - 56'h00000000000001);
-  assign _zz__zz_flagUF_74_2 = ({63'd0,56'h00000000000001} <<< _zz_flagUF_76);
-  assign _zz__zz_flagUF_74_1 = _zz__zz_flagUF_74_2[55:0];
-  assign _zz__zz_flagUF_73_3 = ({63'd0,_zz_when_FpUnit_l88_143} <<< _zz__zz_flagUF_73_4);
-  assign _zz__zz_flagUF_73_2 = _zz__zz_flagUF_73_3[26:0];
-  assign _zz__zz_flagUF_73_4 = (6'h1a - _zz_when_FpUnit_l95_5);
-  assign _zz__zz_flagUF_77 = {2'd0, _zz_flagUF_73};
-  assign _zz__zz_flagUF_80 = ($signed(_zz_flagUF_75) + $signed(12'h07f));
-  assign _zz__zz_when_FpUnit_l147_5 = ($signed(12'hf82) - $signed(_zz_flagUF_75));
-  assign _zz__zz_flagUF_81 = _zz_flagUF_78[26:0];
-  assign _zz__zz_flagUF_81_2 = (_zz_flagUF_78 >>> _zz__zz_flagUF_81_3);
-  assign _zz__zz_flagUF_81_1 = _zz__zz_flagUF_81_2[26:0];
-  assign _zz__zz_flagUF_81_3 = _zz_when_FpUnit_l150_5[4:0];
-  assign _zz__zz_flagUF_82 = (_zz__zz_flagUF_82_1 - 29'h00000001);
-  assign _zz__zz_flagUF_82_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_82_3);
-  assign _zz__zz_flagUF_82_1 = _zz__zz_flagUF_82_2[28:0];
-  assign _zz__zz_flagUF_82_3 = _zz_when_FpUnit_l150_5[4:0];
+  assign _zz_res_90 = {22'd0, _zz_res_39};
+  assign _zz__zz_when_FpUnit_l371_2_1 = ($signed(_zz_when_FpUnit_l218) + $signed(_zz_when_FpUnit_l218_1));
+  assign _zz__zz_when_FpUnit_l371_2 = {{2{_zz__zz_when_FpUnit_l371_2_1[9]}}, _zz__zz_when_FpUnit_l371_2_1};
+  assign _zz__zz_when_FpUnit_l371_3 = {{2{_zz_when_FpUnit_l371_1[9]}}, _zz_when_FpUnit_l371_1};
+  assign _zz__zz_when_FpUnit_l88_139 = {6'd0, _zz_when_FpUnit_l88_138};
+  assign _zz__zz_when_FpUnit_l88_139_1 = (_zz__zz_when_FpUnit_l88_139_2 >>> _zz_when_FpUnit_l372);
+  assign _zz__zz_when_FpUnit_l88_139_2 = {6'd0, _zz_when_FpUnit_l88_138};
+  assign _zz__zz_flagUF_73 = {6'd0, _zz_when_FpUnit_l88_138};
+  assign _zz__zz_flagUF_73_1 = (_zz__zz_flagUF_73_2 - 54'h00000000000001);
+  assign _zz__zz_flagUF_73_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_73_4);
+  assign _zz__zz_flagUF_73_2 = _zz__zz_flagUF_73_3[53:0];
+  assign _zz__zz_flagUF_73_4 = _zz_when_FpUnit_l372[5:0];
+  assign _zz__zz_when_FpUnit_l88_140 = {30'd0, _zz_when_FpUnit_l88_2};
+  assign _zz__zz_when_FpUnit_l88_140_1 = (_zz__zz_when_FpUnit_l88_140_2 >>> _zz_when_FpUnit_l372_1);
+  assign _zz__zz_when_FpUnit_l88_140_2 = {30'd0, _zz_when_FpUnit_l88_2};
+  assign _zz__zz_flagUF_74 = {30'd0, _zz_when_FpUnit_l88_2};
+  assign _zz__zz_flagUF_74_1 = (_zz__zz_flagUF_74_2 - 54'h00000000000001);
+  assign _zz__zz_flagUF_74_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_74_4);
+  assign _zz__zz_flagUF_74_2 = _zz__zz_flagUF_74_3[53:0];
+  assign _zz__zz_flagUF_74_4 = _zz_when_FpUnit_l372_1[5:0];
+  assign _zz__zz_when_FpUnit_l88_141_1 = _zz_when_FpUnit_l88_139;
+  assign _zz__zz_when_FpUnit_l88_141 = {1'd0, _zz__zz_when_FpUnit_l88_141_1};
+  assign _zz__zz_when_FpUnit_l88_142_1 = _zz_when_FpUnit_l88_140;
+  assign _zz__zz_when_FpUnit_l88_142 = {1'd0, _zz__zz_when_FpUnit_l88_142_1};
+  assign _zz__zz_when_FpUnit_l88_143_1 = (_zz_when_FpUnit_l401_1 ? _zz__zz_when_FpUnit_l88_143_2 : _zz_when_FpUnit_l88_141);
+  assign _zz__zz_when_FpUnit_l88_143 = {{1{_zz__zz_when_FpUnit_l88_143_1[54]}}, _zz__zz_when_FpUnit_l88_143_1};
+  assign _zz__zz_when_FpUnit_l88_143_2 = (- _zz_when_FpUnit_l88_141);
+  assign _zz__zz_when_FpUnit_l88_143_4 = (_zz_when_FpUnit_l401_2 ? _zz__zz_when_FpUnit_l88_143_5 : _zz_when_FpUnit_l88_142);
+  assign _zz__zz_when_FpUnit_l88_143_3 = {{1{_zz__zz_when_FpUnit_l88_143_4[54]}}, _zz__zz_when_FpUnit_l88_143_4};
+  assign _zz__zz_when_FpUnit_l88_143_5 = (- _zz_when_FpUnit_l88_142);
+  assign _zz__zz_when_FpUnit_l88_145 = (- _zz_when_FpUnit_l88_143);
+  assign _zz__zz_flagUF_77 = _zz__zz_flagUF_77_1;
+  assign _zz__zz_flagUF_77_1 = {6'd0, _zz_when_FpUnit_l95_5};
+  assign _zz__zz_flagUF_75_1 = (_zz_when_FpUnit_l88_145 >>> _zz_flagUF_78);
+  assign _zz__zz_flagUF_75 = _zz__zz_flagUF_75_1[26:0];
+  assign _zz__zz_flagUF_76 = (_zz__zz_flagUF_76_1 - 56'h00000000000001);
+  assign _zz__zz_flagUF_76_2 = ({63'd0,56'h00000000000001} <<< _zz_flagUF_78);
+  assign _zz__zz_flagUF_76_1 = _zz__zz_flagUF_76_2[55:0];
+  assign _zz__zz_flagUF_75_3 = ({63'd0,_zz_when_FpUnit_l88_145} <<< _zz__zz_flagUF_75_4);
+  assign _zz__zz_flagUF_75_2 = _zz__zz_flagUF_75_3[26:0];
+  assign _zz__zz_flagUF_75_4 = (6'h1a - _zz_when_FpUnit_l95_5);
+  assign _zz__zz_flagUF_79 = {2'd0, _zz_flagUF_75};
+  assign _zz__zz_flagUF_82 = ($signed(_zz_flagUF_77) + $signed(12'h07f));
+  assign _zz__zz_when_FpUnit_l147_5 = ($signed(12'hf82) - $signed(_zz_flagUF_77));
+  assign _zz__zz_flagUF_83 = _zz_flagUF_80[26:0];
+  assign _zz__zz_flagUF_83_2 = (_zz_flagUF_80 >>> _zz__zz_flagUF_83_3);
+  assign _zz__zz_flagUF_83_1 = _zz__zz_flagUF_83_2[26:0];
+  assign _zz__zz_flagUF_83_3 = _zz_when_FpUnit_l150_5[4:0];
+  assign _zz__zz_flagUF_84 = (_zz__zz_flagUF_84_1 - 29'h00000001);
+  assign _zz__zz_flagUF_84_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_84_3);
+  assign _zz__zz_flagUF_84_1 = _zz__zz_flagUF_84_2[28:0];
+  assign _zz__zz_flagUF_84_3 = _zz_when_FpUnit_l150_5[4:0];
   assign _zz__zz_when_FpUnit_l190_16_1 = _zz_when_FpUnit_l190_15;
   assign _zz__zz_when_FpUnit_l190_16 = {1'd0, _zz__zz_when_FpUnit_l190_16_1};
-  assign _zz__zz_when_FpUnit_l190_16_3 = ((io_rm == 3'b000) ? (_zz_flagUF_83 && ((_zz_flagUF_84 || _zz_flagUF_85) || _zz_when_FpUnit_l190_15[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_142 && (_zz__zz_when_FpUnit_l190_16_4 || _zz_flagUF_85)) : ((io_rm == _zz__zz_when_FpUnit_l190_16_5) ? (_zz__zz_when_FpUnit_l190_16_6 && _zz__zz_when_FpUnit_l190_16_7) : _zz_flagUF_83))));
+  assign _zz__zz_when_FpUnit_l190_16_3 = ((io_rm == 3'b000) ? (_zz_flagUF_85 && ((_zz_flagUF_86 || _zz_flagUF_87) || _zz_when_FpUnit_l190_15[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_144 && (_zz__zz_when_FpUnit_l190_16_4 || _zz_flagUF_87)) : ((io_rm == _zz__zz_when_FpUnit_l190_16_5) ? (_zz__zz_when_FpUnit_l190_16_6 && _zz__zz_when_FpUnit_l190_16_7) : _zz_flagUF_85))));
   assign _zz__zz_when_FpUnit_l190_16_2 = {24'd0, _zz__zz_when_FpUnit_l190_16_3};
   assign _zz__zz_when_FpUnit_l190_17 = (_zz_when_FpUnit_l190_16 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_17_1 = _zz_when_FpUnit_l190_16[23:0];
   assign _zz__zz_when_FpUnit_l186_17 = (_zz_when_FpUnit_l186_16 ? _zz__zz_when_FpUnit_l186_17_1 : _zz_when_FpUnit_l186_15);
   assign _zz__zz_when_FpUnit_l186_17_1 = ($signed(_zz_when_FpUnit_l186_15) + $signed(12'h001));
-  assign _zz__zz_res_39_1 = _zz_when_FpUnit_l186_17;
-  assign _zz__zz_res_39 = _zz__zz_res_39_1[7:0];
-  assign _zz__zz_when_FpUnit_l367_7_1 = ($signed(_zz_when_FpUnit_l218) + $signed(_zz_when_FpUnit_l218_1));
-  assign _zz__zz_when_FpUnit_l367_7 = {{2{_zz__zz_when_FpUnit_l367_7_1[9]}}, _zz__zz_when_FpUnit_l367_7_1};
-  assign _zz__zz_when_FpUnit_l367_8 = {{2{_zz_when_FpUnit_l367_1[9]}}, _zz_when_FpUnit_l367_1};
-  assign _zz__zz_when_FpUnit_l88_145 = {6'd0, _zz_when_FpUnit_l88_144};
-  assign _zz__zz_when_FpUnit_l88_145_1 = (_zz__zz_when_FpUnit_l88_145_2 >>> _zz_when_FpUnit_l368_2);
-  assign _zz__zz_when_FpUnit_l88_145_2 = {6'd0, _zz_when_FpUnit_l88_144};
-  assign _zz__zz_flagUF_87 = {6'd0, _zz_when_FpUnit_l88_144};
-  assign _zz__zz_flagUF_87_1 = (_zz__zz_flagUF_87_2 - 54'h00000000000001);
-  assign _zz__zz_flagUF_87_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_87_4);
-  assign _zz__zz_flagUF_87_2 = _zz__zz_flagUF_87_3[53:0];
-  assign _zz__zz_flagUF_87_4 = _zz_when_FpUnit_l368_2[5:0];
-  assign _zz__zz_when_FpUnit_l88_146 = {30'd0, _zz_when_FpUnit_l88_2};
-  assign _zz__zz_when_FpUnit_l88_146_1 = (_zz__zz_when_FpUnit_l88_146_2 >>> _zz_when_FpUnit_l368_3);
-  assign _zz__zz_when_FpUnit_l88_146_2 = {30'd0, _zz_when_FpUnit_l88_2};
-  assign _zz__zz_flagUF_88 = {30'd0, _zz_when_FpUnit_l88_2};
-  assign _zz__zz_flagUF_88_1 = (_zz__zz_flagUF_88_2 - 54'h00000000000001);
-  assign _zz__zz_flagUF_88_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_88_4);
-  assign _zz__zz_flagUF_88_2 = _zz__zz_flagUF_88_3[53:0];
-  assign _zz__zz_flagUF_88_4 = _zz_when_FpUnit_l368_3[5:0];
-  assign _zz__zz_when_FpUnit_l88_147_1 = _zz_when_FpUnit_l88_145;
-  assign _zz__zz_when_FpUnit_l88_147 = {1'd0, _zz__zz_when_FpUnit_l88_147_1};
-  assign _zz__zz_when_FpUnit_l88_148_1 = _zz_when_FpUnit_l88_146;
-  assign _zz__zz_when_FpUnit_l88_148 = {1'd0, _zz__zz_when_FpUnit_l88_148_1};
-  assign _zz__zz_when_FpUnit_l88_149_1 = (_zz_when_FpUnit_l397_3 ? _zz__zz_when_FpUnit_l88_149_2 : _zz_when_FpUnit_l88_147);
-  assign _zz__zz_when_FpUnit_l88_149 = {{1{_zz__zz_when_FpUnit_l88_149_1[54]}}, _zz__zz_when_FpUnit_l88_149_1};
-  assign _zz__zz_when_FpUnit_l88_149_2 = (- _zz_when_FpUnit_l88_147);
-  assign _zz__zz_when_FpUnit_l88_149_4 = (_zz_when_FpUnit_l397_4 ? _zz__zz_when_FpUnit_l88_149_5 : _zz_when_FpUnit_l88_148);
-  assign _zz__zz_when_FpUnit_l88_149_3 = {{1{_zz__zz_when_FpUnit_l88_149_4[54]}}, _zz__zz_when_FpUnit_l88_149_4};
-  assign _zz__zz_when_FpUnit_l88_149_5 = (- _zz_when_FpUnit_l88_148);
-  assign _zz__zz_when_FpUnit_l88_151 = (- _zz_when_FpUnit_l88_149);
-  assign _zz__zz_flagUF_91 = _zz__zz_flagUF_91_1;
-  assign _zz__zz_flagUF_91_1 = {6'd0, _zz_when_FpUnit_l95_6};
-  assign _zz__zz_flagUF_89_1 = (_zz_when_FpUnit_l88_151 >>> _zz_flagUF_92);
-  assign _zz__zz_flagUF_89 = _zz__zz_flagUF_89_1[26:0];
-  assign _zz__zz_flagUF_90 = (_zz__zz_flagUF_90_1 - 56'h00000000000001);
-  assign _zz__zz_flagUF_90_2 = ({63'd0,56'h00000000000001} <<< _zz_flagUF_92);
-  assign _zz__zz_flagUF_90_1 = _zz__zz_flagUF_90_2[55:0];
-  assign _zz__zz_flagUF_89_3 = ({63'd0,_zz_when_FpUnit_l88_151} <<< _zz__zz_flagUF_89_4);
-  assign _zz__zz_flagUF_89_2 = _zz__zz_flagUF_89_3[26:0];
-  assign _zz__zz_flagUF_89_4 = (6'h1a - _zz_when_FpUnit_l95_6);
-  assign _zz__zz_flagUF_93 = {2'd0, _zz_flagUF_89};
-  assign _zz__zz_flagUF_96 = ($signed(_zz_flagUF_91) + $signed(12'h07f));
-  assign _zz__zz_when_FpUnit_l147_6 = ($signed(12'hf82) - $signed(_zz_flagUF_91));
-  assign _zz__zz_flagUF_97 = _zz_flagUF_94[26:0];
-  assign _zz__zz_flagUF_97_2 = (_zz_flagUF_94 >>> _zz__zz_flagUF_97_3);
-  assign _zz__zz_flagUF_97_1 = _zz__zz_flagUF_97_2[26:0];
-  assign _zz__zz_flagUF_97_3 = _zz_when_FpUnit_l150_6[4:0];
-  assign _zz__zz_flagUF_98 = (_zz__zz_flagUF_98_1 - 29'h00000001);
-  assign _zz__zz_flagUF_98_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_98_3);
-  assign _zz__zz_flagUF_98_1 = _zz__zz_flagUF_98_2[28:0];
-  assign _zz__zz_flagUF_98_3 = _zz_when_FpUnit_l150_6[4:0];
+  assign _zz__zz_res_42_1 = _zz_when_FpUnit_l186_17;
+  assign _zz__zz_res_42 = _zz__zz_res_42_1[7:0];
+  assign _zz__zz_when_FpUnit_l371_7_1 = ($signed(_zz_when_FpUnit_l218) + $signed(_zz_when_FpUnit_l218_1));
+  assign _zz__zz_when_FpUnit_l371_7 = {{2{_zz__zz_when_FpUnit_l371_7_1[9]}}, _zz__zz_when_FpUnit_l371_7_1};
+  assign _zz__zz_when_FpUnit_l371_8 = {{2{_zz_when_FpUnit_l371_1[9]}}, _zz_when_FpUnit_l371_1};
+  assign _zz__zz_when_FpUnit_l88_147 = {6'd0, _zz_when_FpUnit_l88_146};
+  assign _zz__zz_when_FpUnit_l88_147_1 = (_zz__zz_when_FpUnit_l88_147_2 >>> _zz_when_FpUnit_l372_2);
+  assign _zz__zz_when_FpUnit_l88_147_2 = {6'd0, _zz_when_FpUnit_l88_146};
+  assign _zz__zz_flagUF_89 = {6'd0, _zz_when_FpUnit_l88_146};
+  assign _zz__zz_flagUF_89_1 = (_zz__zz_flagUF_89_2 - 54'h00000000000001);
+  assign _zz__zz_flagUF_89_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_89_4);
+  assign _zz__zz_flagUF_89_2 = _zz__zz_flagUF_89_3[53:0];
+  assign _zz__zz_flagUF_89_4 = _zz_when_FpUnit_l372_2[5:0];
+  assign _zz__zz_when_FpUnit_l88_148 = {30'd0, _zz_when_FpUnit_l88_2};
+  assign _zz__zz_when_FpUnit_l88_148_1 = (_zz__zz_when_FpUnit_l88_148_2 >>> _zz_when_FpUnit_l372_3);
+  assign _zz__zz_when_FpUnit_l88_148_2 = {30'd0, _zz_when_FpUnit_l88_2};
+  assign _zz__zz_flagUF_90 = {30'd0, _zz_when_FpUnit_l88_2};
+  assign _zz__zz_flagUF_90_1 = (_zz__zz_flagUF_90_2 - 54'h00000000000001);
+  assign _zz__zz_flagUF_90_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_90_4);
+  assign _zz__zz_flagUF_90_2 = _zz__zz_flagUF_90_3[53:0];
+  assign _zz__zz_flagUF_90_4 = _zz_when_FpUnit_l372_3[5:0];
+  assign _zz__zz_when_FpUnit_l88_149_1 = _zz_when_FpUnit_l88_147;
+  assign _zz__zz_when_FpUnit_l88_149 = {1'd0, _zz__zz_when_FpUnit_l88_149_1};
+  assign _zz__zz_when_FpUnit_l88_150_1 = _zz_when_FpUnit_l88_148;
+  assign _zz__zz_when_FpUnit_l88_150 = {1'd0, _zz__zz_when_FpUnit_l88_150_1};
+  assign _zz__zz_when_FpUnit_l88_151_1 = (_zz_when_FpUnit_l401_3 ? _zz__zz_when_FpUnit_l88_151_2 : _zz_when_FpUnit_l88_149);
+  assign _zz__zz_when_FpUnit_l88_151 = {{1{_zz__zz_when_FpUnit_l88_151_1[54]}}, _zz__zz_when_FpUnit_l88_151_1};
+  assign _zz__zz_when_FpUnit_l88_151_2 = (- _zz_when_FpUnit_l88_149);
+  assign _zz__zz_when_FpUnit_l88_151_4 = (_zz_when_FpUnit_l401_4 ? _zz__zz_when_FpUnit_l88_151_5 : _zz_when_FpUnit_l88_150);
+  assign _zz__zz_when_FpUnit_l88_151_3 = {{1{_zz__zz_when_FpUnit_l88_151_4[54]}}, _zz__zz_when_FpUnit_l88_151_4};
+  assign _zz__zz_when_FpUnit_l88_151_5 = (- _zz_when_FpUnit_l88_150);
+  assign _zz__zz_when_FpUnit_l88_153 = (- _zz_when_FpUnit_l88_151);
+  assign _zz__zz_flagUF_93 = _zz__zz_flagUF_93_1;
+  assign _zz__zz_flagUF_93_1 = {6'd0, _zz_when_FpUnit_l95_6};
+  assign _zz__zz_flagUF_91_1 = (_zz_when_FpUnit_l88_153 >>> _zz_flagUF_94);
+  assign _zz__zz_flagUF_91 = _zz__zz_flagUF_91_1[26:0];
+  assign _zz__zz_flagUF_92 = (_zz__zz_flagUF_92_1 - 56'h00000000000001);
+  assign _zz__zz_flagUF_92_2 = ({63'd0,56'h00000000000001} <<< _zz_flagUF_94);
+  assign _zz__zz_flagUF_92_1 = _zz__zz_flagUF_92_2[55:0];
+  assign _zz__zz_flagUF_91_3 = ({63'd0,_zz_when_FpUnit_l88_153} <<< _zz__zz_flagUF_91_4);
+  assign _zz__zz_flagUF_91_2 = _zz__zz_flagUF_91_3[26:0];
+  assign _zz__zz_flagUF_91_4 = (6'h1a - _zz_when_FpUnit_l95_6);
+  assign _zz__zz_flagUF_95 = {2'd0, _zz_flagUF_91};
+  assign _zz__zz_flagUF_98 = ($signed(_zz_flagUF_93) + $signed(12'h07f));
+  assign _zz__zz_when_FpUnit_l147_6 = ($signed(12'hf82) - $signed(_zz_flagUF_93));
+  assign _zz__zz_flagUF_99 = _zz_flagUF_96[26:0];
+  assign _zz__zz_flagUF_99_2 = (_zz_flagUF_96 >>> _zz__zz_flagUF_99_3);
+  assign _zz__zz_flagUF_99_1 = _zz__zz_flagUF_99_2[26:0];
+  assign _zz__zz_flagUF_99_3 = _zz_when_FpUnit_l150_6[4:0];
+  assign _zz__zz_flagUF_100 = (_zz__zz_flagUF_100_1 - 29'h00000001);
+  assign _zz__zz_flagUF_100_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_100_3);
+  assign _zz__zz_flagUF_100_1 = _zz__zz_flagUF_100_2[28:0];
+  assign _zz__zz_flagUF_100_3 = _zz_when_FpUnit_l150_6[4:0];
   assign _zz__zz_when_FpUnit_l190_19_1 = _zz_when_FpUnit_l190_18;
   assign _zz__zz_when_FpUnit_l190_19 = {1'd0, _zz__zz_when_FpUnit_l190_19_1};
-  assign _zz__zz_when_FpUnit_l190_19_3 = ((io_rm == 3'b000) ? (_zz_flagUF_99 && ((_zz_flagUF_100 || _zz_flagUF_101) || _zz_when_FpUnit_l190_18[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_150 && (_zz__zz_when_FpUnit_l190_19_4 || _zz_flagUF_101)) : ((io_rm == _zz__zz_when_FpUnit_l190_19_5) ? (_zz__zz_when_FpUnit_l190_19_6 && _zz__zz_when_FpUnit_l190_19_7) : _zz_flagUF_99))));
+  assign _zz__zz_when_FpUnit_l190_19_3 = ((io_rm == 3'b000) ? (_zz_flagUF_101 && ((_zz_flagUF_102 || _zz_flagUF_103) || _zz_when_FpUnit_l190_18[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_152 && (_zz__zz_when_FpUnit_l190_19_4 || _zz_flagUF_103)) : ((io_rm == _zz__zz_when_FpUnit_l190_19_5) ? (_zz__zz_when_FpUnit_l190_19_6 && _zz__zz_when_FpUnit_l190_19_7) : _zz_flagUF_101))));
   assign _zz__zz_when_FpUnit_l190_19_2 = {24'd0, _zz__zz_when_FpUnit_l190_19_3};
   assign _zz__zz_when_FpUnit_l190_20 = (_zz_when_FpUnit_l190_19 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_20_1 = _zz_when_FpUnit_l190_19[23:0];
   assign _zz__zz_when_FpUnit_l186_20 = (_zz_when_FpUnit_l186_19 ? _zz__zz_when_FpUnit_l186_20_1 : _zz_when_FpUnit_l186_18);
   assign _zz__zz_when_FpUnit_l186_20_1 = ($signed(_zz_when_FpUnit_l186_18) + $signed(12'h001));
-  assign _zz__zz_res_43_1 = _zz_when_FpUnit_l186_20;
-  assign _zz__zz_res_43 = _zz__zz_res_43_1[7:0];
-  assign _zz__zz_when_FpUnit_l367_12_1 = ($signed(_zz_when_FpUnit_l218) + $signed(_zz_when_FpUnit_l218_1));
-  assign _zz__zz_when_FpUnit_l367_12 = {{2{_zz__zz_when_FpUnit_l367_12_1[9]}}, _zz__zz_when_FpUnit_l367_12_1};
-  assign _zz__zz_when_FpUnit_l367_13 = {{2{_zz_when_FpUnit_l367_1[9]}}, _zz_when_FpUnit_l367_1};
-  assign _zz__zz_when_FpUnit_l88_153 = {6'd0, _zz_when_FpUnit_l88_152};
-  assign _zz__zz_when_FpUnit_l88_153_1 = (_zz__zz_when_FpUnit_l88_153_2 >>> _zz_when_FpUnit_l368_4);
-  assign _zz__zz_when_FpUnit_l88_153_2 = {6'd0, _zz_when_FpUnit_l88_152};
-  assign _zz__zz_flagUF_103 = {6'd0, _zz_when_FpUnit_l88_152};
-  assign _zz__zz_flagUF_103_1 = (_zz__zz_flagUF_103_2 - 54'h00000000000001);
-  assign _zz__zz_flagUF_103_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_103_4);
-  assign _zz__zz_flagUF_103_2 = _zz__zz_flagUF_103_3[53:0];
-  assign _zz__zz_flagUF_103_4 = _zz_when_FpUnit_l368_4[5:0];
-  assign _zz__zz_when_FpUnit_l88_154 = {30'd0, _zz_when_FpUnit_l88_2};
-  assign _zz__zz_when_FpUnit_l88_154_1 = (_zz__zz_when_FpUnit_l88_154_2 >>> _zz_when_FpUnit_l368_5);
-  assign _zz__zz_when_FpUnit_l88_154_2 = {30'd0, _zz_when_FpUnit_l88_2};
-  assign _zz__zz_flagUF_104 = {30'd0, _zz_when_FpUnit_l88_2};
-  assign _zz__zz_flagUF_104_1 = (_zz__zz_flagUF_104_2 - 54'h00000000000001);
-  assign _zz__zz_flagUF_104_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_104_4);
-  assign _zz__zz_flagUF_104_2 = _zz__zz_flagUF_104_3[53:0];
-  assign _zz__zz_flagUF_104_4 = _zz_when_FpUnit_l368_5[5:0];
-  assign _zz__zz_when_FpUnit_l88_155_1 = _zz_when_FpUnit_l88_153;
-  assign _zz__zz_when_FpUnit_l88_155 = {1'd0, _zz__zz_when_FpUnit_l88_155_1};
-  assign _zz__zz_when_FpUnit_l88_156_1 = _zz_when_FpUnit_l88_154;
-  assign _zz__zz_when_FpUnit_l88_156 = {1'd0, _zz__zz_when_FpUnit_l88_156_1};
-  assign _zz__zz_when_FpUnit_l88_157_1 = (_zz_when_FpUnit_l397_5 ? _zz__zz_when_FpUnit_l88_157_2 : _zz_when_FpUnit_l88_155);
-  assign _zz__zz_when_FpUnit_l88_157 = {{1{_zz__zz_when_FpUnit_l88_157_1[54]}}, _zz__zz_when_FpUnit_l88_157_1};
-  assign _zz__zz_when_FpUnit_l88_157_2 = (- _zz_when_FpUnit_l88_155);
-  assign _zz__zz_when_FpUnit_l88_157_4 = (_zz_when_FpUnit_l397_6 ? _zz__zz_when_FpUnit_l88_157_5 : _zz_when_FpUnit_l88_156);
-  assign _zz__zz_when_FpUnit_l88_157_3 = {{1{_zz__zz_when_FpUnit_l88_157_4[54]}}, _zz__zz_when_FpUnit_l88_157_4};
-  assign _zz__zz_when_FpUnit_l88_157_5 = (- _zz_when_FpUnit_l88_156);
-  assign _zz__zz_when_FpUnit_l88_159 = (- _zz_when_FpUnit_l88_157);
-  assign _zz__zz_flagUF_107 = _zz__zz_flagUF_107_1;
-  assign _zz__zz_flagUF_107_1 = {6'd0, _zz_when_FpUnit_l95_7};
-  assign _zz__zz_flagUF_105_1 = (_zz_when_FpUnit_l88_159 >>> _zz_flagUF_108);
-  assign _zz__zz_flagUF_105 = _zz__zz_flagUF_105_1[26:0];
-  assign _zz__zz_flagUF_106 = (_zz__zz_flagUF_106_1 - 56'h00000000000001);
-  assign _zz__zz_flagUF_106_2 = ({63'd0,56'h00000000000001} <<< _zz_flagUF_108);
-  assign _zz__zz_flagUF_106_1 = _zz__zz_flagUF_106_2[55:0];
-  assign _zz__zz_flagUF_105_3 = ({63'd0,_zz_when_FpUnit_l88_159} <<< _zz__zz_flagUF_105_4);
-  assign _zz__zz_flagUF_105_2 = _zz__zz_flagUF_105_3[26:0];
-  assign _zz__zz_flagUF_105_4 = (6'h1a - _zz_when_FpUnit_l95_7);
-  assign _zz__zz_flagUF_109 = {2'd0, _zz_flagUF_105};
-  assign _zz__zz_flagUF_112 = ($signed(_zz_flagUF_107) + $signed(12'h07f));
-  assign _zz__zz_when_FpUnit_l147_7 = ($signed(12'hf82) - $signed(_zz_flagUF_107));
-  assign _zz__zz_flagUF_113 = _zz_flagUF_110[26:0];
-  assign _zz__zz_flagUF_113_2 = (_zz_flagUF_110 >>> _zz__zz_flagUF_113_3);
-  assign _zz__zz_flagUF_113_1 = _zz__zz_flagUF_113_2[26:0];
-  assign _zz__zz_flagUF_113_3 = _zz_when_FpUnit_l150_7[4:0];
-  assign _zz__zz_flagUF_114 = (_zz__zz_flagUF_114_1 - 29'h00000001);
-  assign _zz__zz_flagUF_114_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_114_3);
-  assign _zz__zz_flagUF_114_1 = _zz__zz_flagUF_114_2[28:0];
-  assign _zz__zz_flagUF_114_3 = _zz_when_FpUnit_l150_7[4:0];
+  assign _zz__zz_res_46_1 = _zz_when_FpUnit_l186_20;
+  assign _zz__zz_res_46 = _zz__zz_res_46_1[7:0];
+  assign _zz__zz_when_FpUnit_l371_12_1 = ($signed(_zz_when_FpUnit_l218) + $signed(_zz_when_FpUnit_l218_1));
+  assign _zz__zz_when_FpUnit_l371_12 = {{2{_zz__zz_when_FpUnit_l371_12_1[9]}}, _zz__zz_when_FpUnit_l371_12_1};
+  assign _zz__zz_when_FpUnit_l371_13 = {{2{_zz_when_FpUnit_l371_1[9]}}, _zz_when_FpUnit_l371_1};
+  assign _zz__zz_when_FpUnit_l88_155 = {6'd0, _zz_when_FpUnit_l88_154};
+  assign _zz__zz_when_FpUnit_l88_155_1 = (_zz__zz_when_FpUnit_l88_155_2 >>> _zz_when_FpUnit_l372_4);
+  assign _zz__zz_when_FpUnit_l88_155_2 = {6'd0, _zz_when_FpUnit_l88_154};
+  assign _zz__zz_flagUF_105 = {6'd0, _zz_when_FpUnit_l88_154};
+  assign _zz__zz_flagUF_105_1 = (_zz__zz_flagUF_105_2 - 54'h00000000000001);
+  assign _zz__zz_flagUF_105_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_105_4);
+  assign _zz__zz_flagUF_105_2 = _zz__zz_flagUF_105_3[53:0];
+  assign _zz__zz_flagUF_105_4 = _zz_when_FpUnit_l372_4[5:0];
+  assign _zz__zz_when_FpUnit_l88_156 = {30'd0, _zz_when_FpUnit_l88_2};
+  assign _zz__zz_when_FpUnit_l88_156_1 = (_zz__zz_when_FpUnit_l88_156_2 >>> _zz_when_FpUnit_l372_5);
+  assign _zz__zz_when_FpUnit_l88_156_2 = {30'd0, _zz_when_FpUnit_l88_2};
+  assign _zz__zz_flagUF_106 = {30'd0, _zz_when_FpUnit_l88_2};
+  assign _zz__zz_flagUF_106_1 = (_zz__zz_flagUF_106_2 - 54'h00000000000001);
+  assign _zz__zz_flagUF_106_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_106_4);
+  assign _zz__zz_flagUF_106_2 = _zz__zz_flagUF_106_3[53:0];
+  assign _zz__zz_flagUF_106_4 = _zz_when_FpUnit_l372_5[5:0];
+  assign _zz__zz_when_FpUnit_l88_157_1 = _zz_when_FpUnit_l88_155;
+  assign _zz__zz_when_FpUnit_l88_157 = {1'd0, _zz__zz_when_FpUnit_l88_157_1};
+  assign _zz__zz_when_FpUnit_l88_158_1 = _zz_when_FpUnit_l88_156;
+  assign _zz__zz_when_FpUnit_l88_158 = {1'd0, _zz__zz_when_FpUnit_l88_158_1};
+  assign _zz__zz_when_FpUnit_l88_159_1 = (_zz_when_FpUnit_l401_5 ? _zz__zz_when_FpUnit_l88_159_2 : _zz_when_FpUnit_l88_157);
+  assign _zz__zz_when_FpUnit_l88_159 = {{1{_zz__zz_when_FpUnit_l88_159_1[54]}}, _zz__zz_when_FpUnit_l88_159_1};
+  assign _zz__zz_when_FpUnit_l88_159_2 = (- _zz_when_FpUnit_l88_157);
+  assign _zz__zz_when_FpUnit_l88_159_4 = (_zz_when_FpUnit_l401_6 ? _zz__zz_when_FpUnit_l88_159_5 : _zz_when_FpUnit_l88_158);
+  assign _zz__zz_when_FpUnit_l88_159_3 = {{1{_zz__zz_when_FpUnit_l88_159_4[54]}}, _zz__zz_when_FpUnit_l88_159_4};
+  assign _zz__zz_when_FpUnit_l88_159_5 = (- _zz_when_FpUnit_l88_158);
+  assign _zz__zz_when_FpUnit_l88_161 = (- _zz_when_FpUnit_l88_159);
+  assign _zz__zz_flagUF_109 = _zz__zz_flagUF_109_1;
+  assign _zz__zz_flagUF_109_1 = {6'd0, _zz_when_FpUnit_l95_7};
+  assign _zz__zz_flagUF_107_1 = (_zz_when_FpUnit_l88_161 >>> _zz_flagUF_110);
+  assign _zz__zz_flagUF_107 = _zz__zz_flagUF_107_1[26:0];
+  assign _zz__zz_flagUF_108 = (_zz__zz_flagUF_108_1 - 56'h00000000000001);
+  assign _zz__zz_flagUF_108_2 = ({63'd0,56'h00000000000001} <<< _zz_flagUF_110);
+  assign _zz__zz_flagUF_108_1 = _zz__zz_flagUF_108_2[55:0];
+  assign _zz__zz_flagUF_107_3 = ({63'd0,_zz_when_FpUnit_l88_161} <<< _zz__zz_flagUF_107_4);
+  assign _zz__zz_flagUF_107_2 = _zz__zz_flagUF_107_3[26:0];
+  assign _zz__zz_flagUF_107_4 = (6'h1a - _zz_when_FpUnit_l95_7);
+  assign _zz__zz_flagUF_111 = {2'd0, _zz_flagUF_107};
+  assign _zz__zz_flagUF_114 = ($signed(_zz_flagUF_109) + $signed(12'h07f));
+  assign _zz__zz_when_FpUnit_l147_7 = ($signed(12'hf82) - $signed(_zz_flagUF_109));
+  assign _zz__zz_flagUF_115 = _zz_flagUF_112[26:0];
+  assign _zz__zz_flagUF_115_2 = (_zz_flagUF_112 >>> _zz__zz_flagUF_115_3);
+  assign _zz__zz_flagUF_115_1 = _zz__zz_flagUF_115_2[26:0];
+  assign _zz__zz_flagUF_115_3 = _zz_when_FpUnit_l150_7[4:0];
+  assign _zz__zz_flagUF_116 = (_zz__zz_flagUF_116_1 - 29'h00000001);
+  assign _zz__zz_flagUF_116_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_116_3);
+  assign _zz__zz_flagUF_116_1 = _zz__zz_flagUF_116_2[28:0];
+  assign _zz__zz_flagUF_116_3 = _zz_when_FpUnit_l150_7[4:0];
   assign _zz__zz_when_FpUnit_l190_22_1 = _zz_when_FpUnit_l190_21;
   assign _zz__zz_when_FpUnit_l190_22 = {1'd0, _zz__zz_when_FpUnit_l190_22_1};
-  assign _zz__zz_when_FpUnit_l190_22_3 = ((io_rm == 3'b000) ? (_zz_flagUF_115 && ((_zz_flagUF_116 || _zz_flagUF_117) || _zz_when_FpUnit_l190_21[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_158 && (_zz__zz_when_FpUnit_l190_22_4 || _zz_flagUF_117)) : ((io_rm == _zz__zz_when_FpUnit_l190_22_5) ? (_zz__zz_when_FpUnit_l190_22_6 && _zz__zz_when_FpUnit_l190_22_7) : _zz_flagUF_115))));
+  assign _zz__zz_when_FpUnit_l190_22_3 = ((io_rm == 3'b000) ? (_zz_flagUF_117 && ((_zz_flagUF_118 || _zz_flagUF_119) || _zz_when_FpUnit_l190_21[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_160 && (_zz__zz_when_FpUnit_l190_22_4 || _zz_flagUF_119)) : ((io_rm == _zz__zz_when_FpUnit_l190_22_5) ? (_zz__zz_when_FpUnit_l190_22_6 && _zz__zz_when_FpUnit_l190_22_7) : _zz_flagUF_117))));
   assign _zz__zz_when_FpUnit_l190_22_2 = {24'd0, _zz__zz_when_FpUnit_l190_22_3};
   assign _zz__zz_when_FpUnit_l190_23 = (_zz_when_FpUnit_l190_22 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_23_1 = _zz_when_FpUnit_l190_22[23:0];
   assign _zz__zz_when_FpUnit_l186_23 = (_zz_when_FpUnit_l186_22 ? _zz__zz_when_FpUnit_l186_23_1 : _zz_when_FpUnit_l186_21);
   assign _zz__zz_when_FpUnit_l186_23_1 = ($signed(_zz_when_FpUnit_l186_21) + $signed(12'h001));
-  assign _zz__zz_res_47_1 = _zz_when_FpUnit_l186_23;
-  assign _zz__zz_res_47 = _zz__zz_res_47_1[7:0];
-  assign _zz__zz_when_FpUnit_l367_17_1 = ($signed(_zz_when_FpUnit_l218) + $signed(_zz_when_FpUnit_l218_1));
-  assign _zz__zz_when_FpUnit_l367_17 = {{2{_zz__zz_when_FpUnit_l367_17_1[9]}}, _zz__zz_when_FpUnit_l367_17_1};
-  assign _zz__zz_when_FpUnit_l367_18 = {{2{_zz_when_FpUnit_l367_1[9]}}, _zz_when_FpUnit_l367_1};
-  assign _zz__zz_when_FpUnit_l88_161 = {6'd0, _zz_when_FpUnit_l88_160};
-  assign _zz__zz_when_FpUnit_l88_161_1 = (_zz__zz_when_FpUnit_l88_161_2 >>> _zz_when_FpUnit_l368_6);
-  assign _zz__zz_when_FpUnit_l88_161_2 = {6'd0, _zz_when_FpUnit_l88_160};
-  assign _zz__zz_flagUF_119 = {6'd0, _zz_when_FpUnit_l88_160};
-  assign _zz__zz_flagUF_119_1 = (_zz__zz_flagUF_119_2 - 54'h00000000000001);
-  assign _zz__zz_flagUF_119_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_119_4);
-  assign _zz__zz_flagUF_119_2 = _zz__zz_flagUF_119_3[53:0];
-  assign _zz__zz_flagUF_119_4 = _zz_when_FpUnit_l368_6[5:0];
-  assign _zz__zz_when_FpUnit_l88_162 = {30'd0, _zz_when_FpUnit_l88_2};
-  assign _zz__zz_when_FpUnit_l88_162_1 = (_zz__zz_when_FpUnit_l88_162_2 >>> _zz_when_FpUnit_l368_7);
-  assign _zz__zz_when_FpUnit_l88_162_2 = {30'd0, _zz_when_FpUnit_l88_2};
-  assign _zz__zz_flagUF_120 = {30'd0, _zz_when_FpUnit_l88_2};
-  assign _zz__zz_flagUF_120_1 = (_zz__zz_flagUF_120_2 - 54'h00000000000001);
-  assign _zz__zz_flagUF_120_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_120_4);
-  assign _zz__zz_flagUF_120_2 = _zz__zz_flagUF_120_3[53:0];
-  assign _zz__zz_flagUF_120_4 = _zz_when_FpUnit_l368_7[5:0];
-  assign _zz__zz_when_FpUnit_l88_163_1 = _zz_when_FpUnit_l88_161;
-  assign _zz__zz_when_FpUnit_l88_163 = {1'd0, _zz__zz_when_FpUnit_l88_163_1};
-  assign _zz__zz_when_FpUnit_l88_164_1 = _zz_when_FpUnit_l88_162;
-  assign _zz__zz_when_FpUnit_l88_164 = {1'd0, _zz__zz_when_FpUnit_l88_164_1};
-  assign _zz__zz_when_FpUnit_l88_165_1 = (_zz_when_FpUnit_l397_7 ? _zz__zz_when_FpUnit_l88_165_2 : _zz_when_FpUnit_l88_163);
-  assign _zz__zz_when_FpUnit_l88_165 = {{1{_zz__zz_when_FpUnit_l88_165_1[54]}}, _zz__zz_when_FpUnit_l88_165_1};
-  assign _zz__zz_when_FpUnit_l88_165_2 = (- _zz_when_FpUnit_l88_163);
-  assign _zz__zz_when_FpUnit_l88_165_4 = (_zz_when_FpUnit_l397_8 ? _zz__zz_when_FpUnit_l88_165_5 : _zz_when_FpUnit_l88_164);
-  assign _zz__zz_when_FpUnit_l88_165_3 = {{1{_zz__zz_when_FpUnit_l88_165_4[54]}}, _zz__zz_when_FpUnit_l88_165_4};
-  assign _zz__zz_when_FpUnit_l88_165_5 = (- _zz_when_FpUnit_l88_164);
-  assign _zz__zz_when_FpUnit_l88_167 = (- _zz_when_FpUnit_l88_165);
-  assign _zz__zz_flagUF_123 = _zz__zz_flagUF_123_1;
-  assign _zz__zz_flagUF_123_1 = {6'd0, _zz_when_FpUnit_l95_8};
-  assign _zz__zz_flagUF_121_1 = (_zz_when_FpUnit_l88_167 >>> _zz_flagUF_124);
-  assign _zz__zz_flagUF_121 = _zz__zz_flagUF_121_1[26:0];
-  assign _zz__zz_flagUF_122 = (_zz__zz_flagUF_122_1 - 56'h00000000000001);
-  assign _zz__zz_flagUF_122_2 = ({63'd0,56'h00000000000001} <<< _zz_flagUF_124);
-  assign _zz__zz_flagUF_122_1 = _zz__zz_flagUF_122_2[55:0];
-  assign _zz__zz_flagUF_121_3 = ({63'd0,_zz_when_FpUnit_l88_167} <<< _zz__zz_flagUF_121_4);
-  assign _zz__zz_flagUF_121_2 = _zz__zz_flagUF_121_3[26:0];
-  assign _zz__zz_flagUF_121_4 = (6'h1a - _zz_when_FpUnit_l95_8);
-  assign _zz__zz_flagUF_125 = {2'd0, _zz_flagUF_121};
-  assign _zz__zz_flagUF_128 = ($signed(_zz_flagUF_123) + $signed(12'h07f));
-  assign _zz__zz_when_FpUnit_l147_8 = ($signed(12'hf82) - $signed(_zz_flagUF_123));
-  assign _zz__zz_flagUF_129 = _zz_flagUF_126[26:0];
-  assign _zz__zz_flagUF_129_2 = (_zz_flagUF_126 >>> _zz__zz_flagUF_129_3);
-  assign _zz__zz_flagUF_129_1 = _zz__zz_flagUF_129_2[26:0];
-  assign _zz__zz_flagUF_129_3 = _zz_when_FpUnit_l150_8[4:0];
-  assign _zz__zz_flagUF_130 = (_zz__zz_flagUF_130_1 - 29'h00000001);
-  assign _zz__zz_flagUF_130_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_130_3);
-  assign _zz__zz_flagUF_130_1 = _zz__zz_flagUF_130_2[28:0];
-  assign _zz__zz_flagUF_130_3 = _zz_when_FpUnit_l150_8[4:0];
+  assign _zz__zz_res_50_1 = _zz_when_FpUnit_l186_23;
+  assign _zz__zz_res_50 = _zz__zz_res_50_1[7:0];
+  assign _zz__zz_when_FpUnit_l371_17_1 = ($signed(_zz_when_FpUnit_l218) + $signed(_zz_when_FpUnit_l218_1));
+  assign _zz__zz_when_FpUnit_l371_17 = {{2{_zz__zz_when_FpUnit_l371_17_1[9]}}, _zz__zz_when_FpUnit_l371_17_1};
+  assign _zz__zz_when_FpUnit_l371_18 = {{2{_zz_when_FpUnit_l371_1[9]}}, _zz_when_FpUnit_l371_1};
+  assign _zz__zz_when_FpUnit_l88_163 = {6'd0, _zz_when_FpUnit_l88_162};
+  assign _zz__zz_when_FpUnit_l88_163_1 = (_zz__zz_when_FpUnit_l88_163_2 >>> _zz_when_FpUnit_l372_6);
+  assign _zz__zz_when_FpUnit_l88_163_2 = {6'd0, _zz_when_FpUnit_l88_162};
+  assign _zz__zz_flagUF_121 = {6'd0, _zz_when_FpUnit_l88_162};
+  assign _zz__zz_flagUF_121_1 = (_zz__zz_flagUF_121_2 - 54'h00000000000001);
+  assign _zz__zz_flagUF_121_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_121_4);
+  assign _zz__zz_flagUF_121_2 = _zz__zz_flagUF_121_3[53:0];
+  assign _zz__zz_flagUF_121_4 = _zz_when_FpUnit_l372_6[5:0];
+  assign _zz__zz_when_FpUnit_l88_164 = {30'd0, _zz_when_FpUnit_l88_2};
+  assign _zz__zz_when_FpUnit_l88_164_1 = (_zz__zz_when_FpUnit_l88_164_2 >>> _zz_when_FpUnit_l372_7);
+  assign _zz__zz_when_FpUnit_l88_164_2 = {30'd0, _zz_when_FpUnit_l88_2};
+  assign _zz__zz_flagUF_122 = {30'd0, _zz_when_FpUnit_l88_2};
+  assign _zz__zz_flagUF_122_1 = (_zz__zz_flagUF_122_2 - 54'h00000000000001);
+  assign _zz__zz_flagUF_122_3 = ({63'd0,54'h00000000000001} <<< _zz__zz_flagUF_122_4);
+  assign _zz__zz_flagUF_122_2 = _zz__zz_flagUF_122_3[53:0];
+  assign _zz__zz_flagUF_122_4 = _zz_when_FpUnit_l372_7[5:0];
+  assign _zz__zz_when_FpUnit_l88_165_1 = _zz_when_FpUnit_l88_163;
+  assign _zz__zz_when_FpUnit_l88_165 = {1'd0, _zz__zz_when_FpUnit_l88_165_1};
+  assign _zz__zz_when_FpUnit_l88_166_1 = _zz_when_FpUnit_l88_164;
+  assign _zz__zz_when_FpUnit_l88_166 = {1'd0, _zz__zz_when_FpUnit_l88_166_1};
+  assign _zz__zz_when_FpUnit_l88_167_1 = (_zz_when_FpUnit_l401_7 ? _zz__zz_when_FpUnit_l88_167_2 : _zz_when_FpUnit_l88_165);
+  assign _zz__zz_when_FpUnit_l88_167 = {{1{_zz__zz_when_FpUnit_l88_167_1[54]}}, _zz__zz_when_FpUnit_l88_167_1};
+  assign _zz__zz_when_FpUnit_l88_167_2 = (- _zz_when_FpUnit_l88_165);
+  assign _zz__zz_when_FpUnit_l88_167_4 = (_zz_when_FpUnit_l401_8 ? _zz__zz_when_FpUnit_l88_167_5 : _zz_when_FpUnit_l88_166);
+  assign _zz__zz_when_FpUnit_l88_167_3 = {{1{_zz__zz_when_FpUnit_l88_167_4[54]}}, _zz__zz_when_FpUnit_l88_167_4};
+  assign _zz__zz_when_FpUnit_l88_167_5 = (- _zz_when_FpUnit_l88_166);
+  assign _zz__zz_when_FpUnit_l88_169 = (- _zz_when_FpUnit_l88_167);
+  assign _zz__zz_flagUF_125 = _zz__zz_flagUF_125_1;
+  assign _zz__zz_flagUF_125_1 = {6'd0, _zz_when_FpUnit_l95_8};
+  assign _zz__zz_flagUF_123_1 = (_zz_when_FpUnit_l88_169 >>> _zz_flagUF_126);
+  assign _zz__zz_flagUF_123 = _zz__zz_flagUF_123_1[26:0];
+  assign _zz__zz_flagUF_124 = (_zz__zz_flagUF_124_1 - 56'h00000000000001);
+  assign _zz__zz_flagUF_124_2 = ({63'd0,56'h00000000000001} <<< _zz_flagUF_126);
+  assign _zz__zz_flagUF_124_1 = _zz__zz_flagUF_124_2[55:0];
+  assign _zz__zz_flagUF_123_3 = ({63'd0,_zz_when_FpUnit_l88_169} <<< _zz__zz_flagUF_123_4);
+  assign _zz__zz_flagUF_123_2 = _zz__zz_flagUF_123_3[26:0];
+  assign _zz__zz_flagUF_123_4 = (6'h1a - _zz_when_FpUnit_l95_8);
+  assign _zz__zz_flagUF_127 = {2'd0, _zz_flagUF_123};
+  assign _zz__zz_flagUF_130 = ($signed(_zz_flagUF_125) + $signed(12'h07f));
+  assign _zz__zz_when_FpUnit_l147_8 = ($signed(12'hf82) - $signed(_zz_flagUF_125));
+  assign _zz__zz_flagUF_131 = _zz_flagUF_128[26:0];
+  assign _zz__zz_flagUF_131_2 = (_zz_flagUF_128 >>> _zz__zz_flagUF_131_3);
+  assign _zz__zz_flagUF_131_1 = _zz__zz_flagUF_131_2[26:0];
+  assign _zz__zz_flagUF_131_3 = _zz_when_FpUnit_l150_8[4:0];
+  assign _zz__zz_flagUF_132 = (_zz__zz_flagUF_132_1 - 29'h00000001);
+  assign _zz__zz_flagUF_132_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_132_3);
+  assign _zz__zz_flagUF_132_1 = _zz__zz_flagUF_132_2[28:0];
+  assign _zz__zz_flagUF_132_3 = _zz_when_FpUnit_l150_8[4:0];
   assign _zz__zz_when_FpUnit_l190_25_1 = _zz_when_FpUnit_l190_24;
   assign _zz__zz_when_FpUnit_l190_25 = {1'd0, _zz__zz_when_FpUnit_l190_25_1};
-  assign _zz__zz_when_FpUnit_l190_25_3 = ((io_rm == 3'b000) ? (_zz_flagUF_131 && ((_zz_flagUF_132 || _zz_flagUF_133) || _zz_when_FpUnit_l190_24[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_166 && (_zz__zz_when_FpUnit_l190_25_4 || _zz_flagUF_133)) : ((io_rm == _zz__zz_when_FpUnit_l190_25_5) ? (_zz__zz_when_FpUnit_l190_25_6 && _zz__zz_when_FpUnit_l190_25_7) : _zz_flagUF_131))));
+  assign _zz__zz_when_FpUnit_l190_25_3 = ((io_rm == 3'b000) ? (_zz_flagUF_133 && ((_zz_flagUF_134 || _zz_flagUF_135) || _zz_when_FpUnit_l190_24[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_168 && (_zz__zz_when_FpUnit_l190_25_4 || _zz_flagUF_135)) : ((io_rm == _zz__zz_when_FpUnit_l190_25_5) ? (_zz__zz_when_FpUnit_l190_25_6 && _zz__zz_when_FpUnit_l190_25_7) : _zz_flagUF_133))));
   assign _zz__zz_when_FpUnit_l190_25_2 = {24'd0, _zz__zz_when_FpUnit_l190_25_3};
   assign _zz__zz_when_FpUnit_l190_26 = (_zz_when_FpUnit_l190_25 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_26_1 = _zz_when_FpUnit_l190_25[23:0];
   assign _zz__zz_when_FpUnit_l186_26 = (_zz_when_FpUnit_l186_25 ? _zz__zz_when_FpUnit_l186_26_1 : _zz_when_FpUnit_l186_24);
   assign _zz__zz_when_FpUnit_l186_26_1 = ($signed(_zz_when_FpUnit_l186_24) + $signed(12'h001));
-  assign _zz__zz_res_51_1 = _zz_when_FpUnit_l186_26;
-  assign _zz__zz_res_51 = _zz__zz_res_51_1[7:0];
-  assign _zz__zz_when_FpUnit_l485 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
-  assign _zz__zz_flagNX_1 = (- _zz_when_FpUnit_l485);
-  assign _zz__zz_when_FpUnit_l512 = (_zz_when_FpUnit_l88 >>> _zz_flagNX_1);
+  assign _zz__zz_res_54_1 = _zz_when_FpUnit_l186_26;
+  assign _zz__zz_res_54 = _zz__zz_res_54_1[7:0];
+  assign _zz__zz_when_FpUnit_l496 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
+  assign _zz__zz_flagNX_1 = (- _zz_when_FpUnit_l496);
+  assign _zz__zz_when_FpUnit_l523 = (_zz_when_FpUnit_l88 >>> _zz_flagNX_1);
   assign _zz__zz_flagNX = (_zz__zz_flagNX_2 - 24'h000001);
   assign _zz__zz_flagNX_3 = ({31'd0,24'h000001} <<< _zz__zz_flagNX_4);
   assign _zz__zz_flagNX_2 = _zz__zz_flagNX_3[23:0];
   assign _zz__zz_flagNX_4 = _zz_flagNX_1[4:0];
-  assign _zz__zz_when_FpUnit_l512_1 = ({63'd0,_zz__zz_when_FpUnit_l512_2} <<< _zz__zz_when_FpUnit_l512_3);
-  assign _zz__zz_when_FpUnit_l512_2 = {10'd0, _zz_when_FpUnit_l88};
-  assign _zz__zz_when_FpUnit_l512_4 = _zz_when_FpUnit_l485;
-  assign _zz__zz_when_FpUnit_l512_3 = _zz__zz_when_FpUnit_l512_4[5:0];
-  assign _zz__zz_when_FpUnit_l512_1_2 = ((io_rm == 3'b000) ? (_zz_flagNX && _zz_when_FpUnit_l512[0]) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (when_FpUnit_l519 && _zz_flagNX) : ((io_rm == 3'b011) ? ((! when_FpUnit_l519) && _zz_flagNX) : _zz_flagNX))));
-  assign _zz__zz_when_FpUnit_l512_1_1 = {33'd0, _zz__zz_when_FpUnit_l512_1_2};
-  assign _zz__zz_res_53 = _zz_when_FpUnit_l512_1[31:0];
-  assign _zz_res_89 = _zz_res_53;
-  assign _zz_res_88 = {{32{_zz_res_89[31]}}, _zz_res_89};
-  assign _zz__zz_when_FpUnit_l485_1 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
-  assign _zz__zz_flagNX_3_1 = (- _zz_when_FpUnit_l485_1);
-  assign _zz__zz_when_FpUnit_l512_2_1 = (_zz_when_FpUnit_l88 >>> _zz_flagNX_3);
+  assign _zz__zz_when_FpUnit_l523_1 = ({63'd0,_zz__zz_when_FpUnit_l523_2} <<< _zz__zz_when_FpUnit_l523_3);
+  assign _zz__zz_when_FpUnit_l523_2 = {10'd0, _zz_when_FpUnit_l88};
+  assign _zz__zz_when_FpUnit_l523_4 = _zz_when_FpUnit_l496;
+  assign _zz__zz_when_FpUnit_l523_3 = _zz__zz_when_FpUnit_l523_4[5:0];
+  assign _zz__zz_when_FpUnit_l523_1_2 = ((io_rm == 3'b000) ? (_zz_flagNX && _zz_when_FpUnit_l523[0]) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (when_FpUnit_l530 && _zz_flagNX) : ((io_rm == 3'b011) ? ((! when_FpUnit_l530) && _zz_flagNX) : _zz_flagNX))));
+  assign _zz__zz_when_FpUnit_l523_1_1 = {33'd0, _zz__zz_when_FpUnit_l523_1_2};
+  assign _zz__zz_res_56 = _zz_when_FpUnit_l523_1[31:0];
+  assign _zz_res_92 = _zz_res_56;
+  assign _zz_res_91 = {{32{_zz_res_92[31]}}, _zz_res_92};
+  assign _zz__zz_when_FpUnit_l496_1 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
+  assign _zz__zz_flagNX_3_1 = (- _zz_when_FpUnit_l496_1);
+  assign _zz__zz_when_FpUnit_l523_2_1 = (_zz_when_FpUnit_l88 >>> _zz_flagNX_3);
   assign _zz__zz_flagNX_2_1 = (_zz__zz_flagNX_2_2 - 24'h000001);
   assign _zz__zz_flagNX_2_3 = ({31'd0,24'h000001} <<< _zz__zz_flagNX_2_4);
   assign _zz__zz_flagNX_2_2 = _zz__zz_flagNX_2_3[23:0];
   assign _zz__zz_flagNX_2_4 = _zz_flagNX_3[4:0];
-  assign _zz__zz_when_FpUnit_l512_2_2 = ({63'd0,_zz__zz_when_FpUnit_l512_2_3} <<< _zz__zz_when_FpUnit_l512_2_4);
-  assign _zz__zz_when_FpUnit_l512_2_3 = {10'd0, _zz_when_FpUnit_l88};
-  assign _zz__zz_when_FpUnit_l512_2_5 = _zz_when_FpUnit_l485_1;
-  assign _zz__zz_when_FpUnit_l512_2_4 = _zz__zz_when_FpUnit_l512_2_5[5:0];
-  assign _zz__zz_when_FpUnit_l512_3_2 = ((io_rm == 3'b000) ? (_zz_flagNX_2 && _zz_when_FpUnit_l512_2[0]) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (when_FpUnit_l519 && _zz_flagNX_2) : ((io_rm == 3'b011) ? ((! when_FpUnit_l519) && _zz_flagNX_2) : _zz_flagNX_2))));
-  assign _zz__zz_when_FpUnit_l512_3_1 = {33'd0, _zz__zz_when_FpUnit_l512_3_2};
-  assign _zz__zz_res_54 = _zz_when_FpUnit_l512_3[31:0];
-  assign _zz_res_90 = {32'd0, _zz_res_54};
-  assign _zz__zz_when_FpUnit_l485_2 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
-  assign _zz__zz_flagNX_5 = (- _zz_when_FpUnit_l485_2);
-  assign _zz__zz_when_FpUnit_l512_4_1 = (_zz_when_FpUnit_l88 >>> _zz_flagNX_5);
+  assign _zz__zz_when_FpUnit_l523_2_2 = ({63'd0,_zz__zz_when_FpUnit_l523_2_3} <<< _zz__zz_when_FpUnit_l523_2_4);
+  assign _zz__zz_when_FpUnit_l523_2_3 = {10'd0, _zz_when_FpUnit_l88};
+  assign _zz__zz_when_FpUnit_l523_2_5 = _zz_when_FpUnit_l496_1;
+  assign _zz__zz_when_FpUnit_l523_2_4 = _zz__zz_when_FpUnit_l523_2_5[5:0];
+  assign _zz__zz_when_FpUnit_l523_3_2 = ((io_rm == 3'b000) ? (_zz_flagNX_2 && _zz_when_FpUnit_l523_2[0]) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (when_FpUnit_l530 && _zz_flagNX_2) : ((io_rm == 3'b011) ? ((! when_FpUnit_l530) && _zz_flagNX_2) : _zz_flagNX_2))));
+  assign _zz__zz_when_FpUnit_l523_3_1 = {33'd0, _zz__zz_when_FpUnit_l523_3_2};
+  assign _zz__zz_res_57 = _zz_when_FpUnit_l523_3[31:0];
+  assign _zz_res_93 = {32'd0, _zz_res_57};
+  assign _zz__zz_when_FpUnit_l496_2 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
+  assign _zz__zz_flagNX_5 = (- _zz_when_FpUnit_l496_2);
+  assign _zz__zz_when_FpUnit_l523_4_1 = (_zz_when_FpUnit_l88 >>> _zz_flagNX_5);
   assign _zz__zz_flagNX_4_1 = (_zz__zz_flagNX_4_2 - 24'h000001);
   assign _zz__zz_flagNX_4_3 = ({31'd0,24'h000001} <<< _zz__zz_flagNX_4_4);
   assign _zz__zz_flagNX_4_2 = _zz__zz_flagNX_4_3[23:0];
   assign _zz__zz_flagNX_4_4 = _zz_flagNX_5[4:0];
-  assign _zz__zz_when_FpUnit_l512_4_2 = ({127'd0,_zz__zz_when_FpUnit_l512_4_3} <<< _zz__zz_when_FpUnit_l512_4_4);
-  assign _zz__zz_when_FpUnit_l512_4_3 = {42'd0, _zz_when_FpUnit_l88};
-  assign _zz__zz_when_FpUnit_l512_4_5 = _zz_when_FpUnit_l485_2;
-  assign _zz__zz_when_FpUnit_l512_4_4 = _zz__zz_when_FpUnit_l512_4_5[6:0];
-  assign _zz__zz_when_FpUnit_l512_5_1 = ((io_rm == 3'b000) ? (_zz_flagNX_4 && _zz_when_FpUnit_l512_4[0]) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (when_FpUnit_l519 && _zz_flagNX_4) : ((io_rm == 3'b011) ? ((! when_FpUnit_l519) && _zz_flagNX_4) : _zz_flagNX_4))));
-  assign _zz__zz_when_FpUnit_l512_5 = {65'd0, _zz__zz_when_FpUnit_l512_5_1};
-  assign _zz__zz_res_55 = _zz_when_FpUnit_l512_5[63:0];
-  assign _zz_res_91 = _zz_res_55;
-  assign _zz__zz_when_FpUnit_l485_3 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
-  assign _zz__zz_flagNX_7 = (- _zz_when_FpUnit_l485_3);
-  assign _zz__zz_when_FpUnit_l512_6 = (_zz_when_FpUnit_l88 >>> _zz_flagNX_7);
+  assign _zz__zz_when_FpUnit_l523_4_2 = ({127'd0,_zz__zz_when_FpUnit_l523_4_3} <<< _zz__zz_when_FpUnit_l523_4_4);
+  assign _zz__zz_when_FpUnit_l523_4_3 = {42'd0, _zz_when_FpUnit_l88};
+  assign _zz__zz_when_FpUnit_l523_4_5 = _zz_when_FpUnit_l496_2;
+  assign _zz__zz_when_FpUnit_l523_4_4 = _zz__zz_when_FpUnit_l523_4_5[6:0];
+  assign _zz__zz_when_FpUnit_l523_5_1 = ((io_rm == 3'b000) ? (_zz_flagNX_4 && _zz_when_FpUnit_l523_4[0]) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (when_FpUnit_l530 && _zz_flagNX_4) : ((io_rm == 3'b011) ? ((! when_FpUnit_l530) && _zz_flagNX_4) : _zz_flagNX_4))));
+  assign _zz__zz_when_FpUnit_l523_5 = {65'd0, _zz__zz_when_FpUnit_l523_5_1};
+  assign _zz__zz_res_58 = _zz_when_FpUnit_l523_5[63:0];
+  assign _zz_res_94 = _zz_res_58;
+  assign _zz__zz_when_FpUnit_l496_3 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
+  assign _zz__zz_flagNX_7 = (- _zz_when_FpUnit_l496_3);
+  assign _zz__zz_when_FpUnit_l523_6 = (_zz_when_FpUnit_l88 >>> _zz_flagNX_7);
   assign _zz__zz_flagNX_6 = (_zz__zz_flagNX_6_1 - 24'h000001);
   assign _zz__zz_flagNX_6_2 = ({31'd0,24'h000001} <<< _zz__zz_flagNX_6_3);
   assign _zz__zz_flagNX_6_1 = _zz__zz_flagNX_6_2[23:0];
   assign _zz__zz_flagNX_6_3 = _zz_flagNX_7[4:0];
-  assign _zz__zz_when_FpUnit_l512_6_1 = ({127'd0,_zz__zz_when_FpUnit_l512_6_2} <<< _zz__zz_when_FpUnit_l512_6_3);
-  assign _zz__zz_when_FpUnit_l512_6_2 = {42'd0, _zz_when_FpUnit_l88};
-  assign _zz__zz_when_FpUnit_l512_6_4 = _zz_when_FpUnit_l485_3;
-  assign _zz__zz_when_FpUnit_l512_6_3 = _zz__zz_when_FpUnit_l512_6_4[6:0];
-  assign _zz__zz_when_FpUnit_l512_7_1 = ((io_rm == 3'b000) ? (_zz_flagNX_6 && _zz_when_FpUnit_l512_6[0]) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (when_FpUnit_l519 && _zz_flagNX_6) : ((io_rm == 3'b011) ? ((! when_FpUnit_l519) && _zz_flagNX_6) : _zz_flagNX_6))));
-  assign _zz__zz_when_FpUnit_l512_7 = {65'd0, _zz__zz_when_FpUnit_l512_7_1};
-  assign _zz__zz_res_56 = _zz_when_FpUnit_l512_7[63:0];
-  assign _zz__zz_when_FpUnit_l88_169 = (56'h0 - _zz__zz_when_FpUnit_l88_169_1);
-  assign _zz__zz_when_FpUnit_l88_169_1 = {24'd0, _zz_when_FpUnit_l88_168};
-  assign _zz__zz_when_FpUnit_l88_169_2 = {24'd0, _zz_when_FpUnit_l88_168};
+  assign _zz__zz_when_FpUnit_l523_6_1 = ({127'd0,_zz__zz_when_FpUnit_l523_6_2} <<< _zz__zz_when_FpUnit_l523_6_3);
+  assign _zz__zz_when_FpUnit_l523_6_2 = {42'd0, _zz_when_FpUnit_l88};
+  assign _zz__zz_when_FpUnit_l523_6_4 = _zz_when_FpUnit_l496_3;
+  assign _zz__zz_when_FpUnit_l523_6_3 = _zz__zz_when_FpUnit_l523_6_4[6:0];
+  assign _zz__zz_when_FpUnit_l523_7_1 = ((io_rm == 3'b000) ? (_zz_flagNX_6 && _zz_when_FpUnit_l523_6[0]) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (when_FpUnit_l530 && _zz_flagNX_6) : ((io_rm == 3'b011) ? ((! when_FpUnit_l530) && _zz_flagNX_6) : _zz_flagNX_6))));
+  assign _zz__zz_when_FpUnit_l523_7 = {65'd0, _zz__zz_when_FpUnit_l523_7_1};
+  assign _zz__zz_res_59 = _zz_when_FpUnit_l523_7[63:0];
+  assign _zz__zz_when_FpUnit_l88_171 = (56'h0 - _zz__zz_when_FpUnit_l88_171_1);
+  assign _zz__zz_when_FpUnit_l88_171_1 = {24'd0, _zz_when_FpUnit_l88_170};
+  assign _zz__zz_when_FpUnit_l88_171_2 = {24'd0, _zz_when_FpUnit_l88_170};
   assign _zz__zz_when_FpUnit_l147_9 = _zz__zz_when_FpUnit_l147_9_1;
   assign _zz__zz_when_FpUnit_l147_9_1 = {6'd0, _zz_when_FpUnit_l95_9};
-  assign _zz__zz_flagNX_8_1 = (_zz_when_FpUnit_l88_169 >>> _zz_flagNX_10);
+  assign _zz__zz_flagNX_8_1 = (_zz_when_FpUnit_l88_171 >>> _zz_flagNX_10);
   assign _zz__zz_flagNX_8 = _zz__zz_flagNX_8_1[26:0];
   assign _zz__zz_flagNX_9 = (_zz__zz_flagNX_9_1 - 56'h00000000000001);
   assign _zz__zz_flagNX_9_2 = ({63'd0,56'h00000000000001} <<< _zz_flagNX_10);
   assign _zz__zz_flagNX_9_1 = _zz__zz_flagNX_9_2[55:0];
-  assign _zz__zz_flagNX_8_3 = ({63'd0,_zz_when_FpUnit_l88_169} <<< _zz__zz_flagNX_8_4);
+  assign _zz__zz_flagNX_8_3 = ({63'd0,_zz_when_FpUnit_l88_171} <<< _zz__zz_flagNX_8_4);
   assign _zz__zz_flagNX_8_2 = _zz__zz_flagNX_8_3[26:0];
   assign _zz__zz_flagNX_8_4 = (6'h1a - _zz_when_FpUnit_l95_9);
   assign _zz__zz_flagNX_11 = {2'd0, _zz_flagNX_8};
@@ -25198,25 +25223,25 @@ module FpUnit (
   assign _zz__zz_flagNX_15_3 = _zz_when_FpUnit_l150_9[4:0];
   assign _zz__zz_when_FpUnit_l190_29_1 = _zz_when_FpUnit_l190_28;
   assign _zz__zz_when_FpUnit_l190_29 = {1'd0, _zz__zz_when_FpUnit_l190_29_1};
-  assign _zz__zz_when_FpUnit_l190_29_3 = ((io_rm == 3'b000) ? (_zz_flagNX_16 && ((_zz_flagNX_17 || _zz_flagNX_18) || _zz_when_FpUnit_l190_28[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_57 && (_zz__zz_when_FpUnit_l190_29_4 || _zz_flagNX_18)) : ((io_rm == _zz__zz_when_FpUnit_l190_29_5) ? (_zz__zz_when_FpUnit_l190_29_6 && _zz__zz_when_FpUnit_l190_29_7) : _zz_flagNX_16))));
+  assign _zz__zz_when_FpUnit_l190_29_3 = ((io_rm == 3'b000) ? (_zz_flagNX_16 && ((_zz_flagNX_17 || _zz_flagNX_18) || _zz_when_FpUnit_l190_28[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_60 && (_zz__zz_when_FpUnit_l190_29_4 || _zz_flagNX_18)) : ((io_rm == _zz__zz_when_FpUnit_l190_29_5) ? (_zz__zz_when_FpUnit_l190_29_6 && _zz__zz_when_FpUnit_l190_29_7) : _zz_flagNX_16))));
   assign _zz__zz_when_FpUnit_l190_29_2 = {24'd0, _zz__zz_when_FpUnit_l190_29_3};
   assign _zz__zz_when_FpUnit_l190_30 = (_zz_when_FpUnit_l190_29 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_30_1 = _zz_when_FpUnit_l190_29[23:0];
   assign _zz__zz_when_FpUnit_l186_29 = (_zz_when_FpUnit_l186_28 ? _zz__zz_when_FpUnit_l186_29_1 : _zz_when_FpUnit_l186_27);
   assign _zz__zz_when_FpUnit_l186_29_1 = ($signed(_zz_when_FpUnit_l186_27) + $signed(12'h001));
-  assign _zz__zz_res_60_1 = _zz_when_FpUnit_l186_29;
-  assign _zz__zz_res_60 = _zz__zz_res_60_1[7:0];
-  assign _zz__zz_when_FpUnit_l88_171 = (56'h0 - _zz__zz_when_FpUnit_l88_171_1);
-  assign _zz__zz_when_FpUnit_l88_171_1 = {24'd0, _zz_when_FpUnit_l88_170};
-  assign _zz__zz_when_FpUnit_l88_171_2 = {24'd0, _zz_when_FpUnit_l88_170};
+  assign _zz__zz_res_63_1 = _zz_when_FpUnit_l186_29;
+  assign _zz__zz_res_63 = _zz__zz_res_63_1[7:0];
+  assign _zz__zz_when_FpUnit_l88_173 = (56'h0 - _zz__zz_when_FpUnit_l88_173_1);
+  assign _zz__zz_when_FpUnit_l88_173_1 = {24'd0, _zz_when_FpUnit_l88_172};
+  assign _zz__zz_when_FpUnit_l88_173_2 = {24'd0, _zz_when_FpUnit_l88_172};
   assign _zz__zz_when_FpUnit_l147_11 = _zz__zz_when_FpUnit_l147_11_1;
   assign _zz__zz_when_FpUnit_l147_11_1 = {6'd0, _zz_when_FpUnit_l95_10};
-  assign _zz__zz_flagNX_19_1 = (_zz_when_FpUnit_l88_171 >>> _zz_flagNX_21);
+  assign _zz__zz_flagNX_19_1 = (_zz_when_FpUnit_l88_173 >>> _zz_flagNX_21);
   assign _zz__zz_flagNX_19 = _zz__zz_flagNX_19_1[26:0];
   assign _zz__zz_flagNX_20 = (_zz__zz_flagNX_20_1 - 56'h00000000000001);
   assign _zz__zz_flagNX_20_2 = ({63'd0,56'h00000000000001} <<< _zz_flagNX_21);
   assign _zz__zz_flagNX_20_1 = _zz__zz_flagNX_20_2[55:0];
-  assign _zz__zz_flagNX_19_3 = ({63'd0,_zz_when_FpUnit_l88_171} <<< _zz__zz_flagNX_19_4);
+  assign _zz__zz_flagNX_19_3 = ({63'd0,_zz_when_FpUnit_l88_173} <<< _zz__zz_flagNX_19_4);
   assign _zz__zz_flagNX_19_2 = _zz__zz_flagNX_19_3[26:0];
   assign _zz__zz_flagNX_19_4 = (6'h1a - _zz_when_FpUnit_l95_10);
   assign _zz__zz_flagNX_22 = {2'd0, _zz_flagNX_19};
@@ -25232,25 +25257,25 @@ module FpUnit (
   assign _zz__zz_flagNX_26_3 = _zz_when_FpUnit_l150_10[4:0];
   assign _zz__zz_when_FpUnit_l190_33_1 = _zz_when_FpUnit_l190_32;
   assign _zz__zz_when_FpUnit_l190_33 = {1'd0, _zz__zz_when_FpUnit_l190_33_1};
-  assign _zz__zz_when_FpUnit_l190_33_3 = ((io_rm == 3'b000) ? (_zz_flagNX_27 && ((_zz_flagNX_28 || _zz_flagNX_29) || _zz_when_FpUnit_l190_32[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_62 && (_zz__zz_when_FpUnit_l190_33_4 || _zz_flagNX_29)) : ((io_rm == _zz__zz_when_FpUnit_l190_33_5) ? (_zz__zz_when_FpUnit_l190_33_6 && _zz__zz_when_FpUnit_l190_33_7) : _zz_flagNX_27))));
+  assign _zz__zz_when_FpUnit_l190_33_3 = ((io_rm == 3'b000) ? (_zz_flagNX_27 && ((_zz_flagNX_28 || _zz_flagNX_29) || _zz_when_FpUnit_l190_32[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_65 && (_zz__zz_when_FpUnit_l190_33_4 || _zz_flagNX_29)) : ((io_rm == _zz__zz_when_FpUnit_l190_33_5) ? (_zz__zz_when_FpUnit_l190_33_6 && _zz__zz_when_FpUnit_l190_33_7) : _zz_flagNX_27))));
   assign _zz__zz_when_FpUnit_l190_33_2 = {24'd0, _zz__zz_when_FpUnit_l190_33_3};
   assign _zz__zz_when_FpUnit_l190_34 = (_zz_when_FpUnit_l190_33 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_34_1 = _zz_when_FpUnit_l190_33[23:0];
   assign _zz__zz_when_FpUnit_l186_32 = (_zz_when_FpUnit_l186_31 ? _zz__zz_when_FpUnit_l186_32_1 : _zz_when_FpUnit_l186_30);
   assign _zz__zz_when_FpUnit_l186_32_1 = ($signed(_zz_when_FpUnit_l186_30) + $signed(12'h001));
-  assign _zz__zz_res_65_1 = _zz_when_FpUnit_l186_32;
-  assign _zz__zz_res_65 = _zz__zz_res_65_1[7:0];
-  assign _zz__zz_when_FpUnit_l88_173 = (88'h0 - _zz__zz_when_FpUnit_l88_173_1);
-  assign _zz__zz_when_FpUnit_l88_173_1 = {24'd0, _zz_when_FpUnit_l88_172};
-  assign _zz__zz_when_FpUnit_l88_173_2 = {24'd0, _zz_when_FpUnit_l88_172};
+  assign _zz__zz_res_68_1 = _zz_when_FpUnit_l186_32;
+  assign _zz__zz_res_68 = _zz__zz_res_68_1[7:0];
+  assign _zz__zz_when_FpUnit_l88_175 = (88'h0 - _zz__zz_when_FpUnit_l88_175_1);
+  assign _zz__zz_when_FpUnit_l88_175_1 = {24'd0, _zz_when_FpUnit_l88_174};
+  assign _zz__zz_when_FpUnit_l88_175_2 = {24'd0, _zz_when_FpUnit_l88_174};
   assign _zz__zz_when_FpUnit_l147_13 = _zz__zz_when_FpUnit_l147_13_1;
   assign _zz__zz_when_FpUnit_l147_13_1 = {5'd0, _zz_when_FpUnit_l95_11};
-  assign _zz__zz_flagNX_30_1 = (_zz_when_FpUnit_l88_173 >>> _zz_flagNX_32);
+  assign _zz__zz_flagNX_30_1 = (_zz_when_FpUnit_l88_175 >>> _zz_flagNX_32);
   assign _zz__zz_flagNX_30 = _zz__zz_flagNX_30_1[26:0];
   assign _zz__zz_flagNX_31 = (_zz__zz_flagNX_31_1 - 88'h0000000000000000000001);
   assign _zz__zz_flagNX_31_2 = ({127'd0,88'h0000000000000000000001} <<< _zz_flagNX_32);
   assign _zz__zz_flagNX_31_1 = _zz__zz_flagNX_31_2[87:0];
-  assign _zz__zz_flagNX_30_3 = ({127'd0,_zz_when_FpUnit_l88_173} <<< _zz__zz_flagNX_30_4);
+  assign _zz__zz_flagNX_30_3 = ({127'd0,_zz_when_FpUnit_l88_175} <<< _zz__zz_flagNX_30_4);
   assign _zz__zz_flagNX_30_2 = _zz__zz_flagNX_30_3[26:0];
   assign _zz__zz_flagNX_30_4 = (7'h1a - _zz_when_FpUnit_l95_11);
   assign _zz__zz_flagNX_33 = {2'd0, _zz_flagNX_30};
@@ -25266,25 +25291,25 @@ module FpUnit (
   assign _zz__zz_flagNX_37_3 = _zz_when_FpUnit_l150_11[4:0];
   assign _zz__zz_when_FpUnit_l190_37_1 = _zz_when_FpUnit_l190_36;
   assign _zz__zz_when_FpUnit_l190_37 = {1'd0, _zz__zz_when_FpUnit_l190_37_1};
-  assign _zz__zz_when_FpUnit_l190_37_3 = ((io_rm == 3'b000) ? (_zz_flagNX_38 && ((_zz_flagNX_39 || _zz_flagNX_40) || _zz_when_FpUnit_l190_36[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_67 && (_zz__zz_when_FpUnit_l190_37_4 || _zz_flagNX_40)) : ((io_rm == _zz__zz_when_FpUnit_l190_37_5) ? (_zz__zz_when_FpUnit_l190_37_6 && _zz__zz_when_FpUnit_l190_37_7) : _zz_flagNX_38))));
+  assign _zz__zz_when_FpUnit_l190_37_3 = ((io_rm == 3'b000) ? (_zz_flagNX_38 && ((_zz_flagNX_39 || _zz_flagNX_40) || _zz_when_FpUnit_l190_36[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_70 && (_zz__zz_when_FpUnit_l190_37_4 || _zz_flagNX_40)) : ((io_rm == _zz__zz_when_FpUnit_l190_37_5) ? (_zz__zz_when_FpUnit_l190_37_6 && _zz__zz_when_FpUnit_l190_37_7) : _zz_flagNX_38))));
   assign _zz__zz_when_FpUnit_l190_37_2 = {24'd0, _zz__zz_when_FpUnit_l190_37_3};
   assign _zz__zz_when_FpUnit_l190_38 = (_zz_when_FpUnit_l190_37 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_38_1 = _zz_when_FpUnit_l190_37[23:0];
   assign _zz__zz_when_FpUnit_l186_35 = (_zz_when_FpUnit_l186_34 ? _zz__zz_when_FpUnit_l186_35_1 : _zz_when_FpUnit_l186_33);
   assign _zz__zz_when_FpUnit_l186_35_1 = ($signed(_zz_when_FpUnit_l186_33) + $signed(12'h001));
-  assign _zz__zz_res_70_1 = _zz_when_FpUnit_l186_35;
-  assign _zz__zz_res_70 = _zz__zz_res_70_1[7:0];
-  assign _zz__zz_when_FpUnit_l88_175 = (88'h0 - _zz__zz_when_FpUnit_l88_175_1);
-  assign _zz__zz_when_FpUnit_l88_175_1 = {24'd0, _zz_when_FpUnit_l88_174};
-  assign _zz__zz_when_FpUnit_l88_175_2 = {24'd0, _zz_when_FpUnit_l88_174};
+  assign _zz__zz_res_73_1 = _zz_when_FpUnit_l186_35;
+  assign _zz__zz_res_73 = _zz__zz_res_73_1[7:0];
+  assign _zz__zz_when_FpUnit_l88_177 = (88'h0 - _zz__zz_when_FpUnit_l88_177_1);
+  assign _zz__zz_when_FpUnit_l88_177_1 = {24'd0, _zz_when_FpUnit_l88_176};
+  assign _zz__zz_when_FpUnit_l88_177_2 = {24'd0, _zz_when_FpUnit_l88_176};
   assign _zz__zz_when_FpUnit_l147_15 = _zz__zz_when_FpUnit_l147_15_1;
   assign _zz__zz_when_FpUnit_l147_15_1 = {5'd0, _zz_when_FpUnit_l95_12};
-  assign _zz__zz_flagNX_41_1 = (_zz_when_FpUnit_l88_175 >>> _zz_flagNX_43);
+  assign _zz__zz_flagNX_41_1 = (_zz_when_FpUnit_l88_177 >>> _zz_flagNX_43);
   assign _zz__zz_flagNX_41 = _zz__zz_flagNX_41_1[26:0];
   assign _zz__zz_flagNX_42 = (_zz__zz_flagNX_42_1 - 88'h0000000000000000000001);
   assign _zz__zz_flagNX_42_2 = ({127'd0,88'h0000000000000000000001} <<< _zz_flagNX_43);
   assign _zz__zz_flagNX_42_1 = _zz__zz_flagNX_42_2[87:0];
-  assign _zz__zz_flagNX_41_3 = ({127'd0,_zz_when_FpUnit_l88_175} <<< _zz__zz_flagNX_41_4);
+  assign _zz__zz_flagNX_41_3 = ({127'd0,_zz_when_FpUnit_l88_177} <<< _zz__zz_flagNX_41_4);
   assign _zz__zz_flagNX_41_2 = _zz__zz_flagNX_41_3[26:0];
   assign _zz__zz_flagNX_41_4 = (7'h1a - _zz_when_FpUnit_l95_12);
   assign _zz__zz_flagNX_44 = {2'd0, _zz_flagNX_41};
@@ -25300,61 +25325,61 @@ module FpUnit (
   assign _zz__zz_flagNX_48_3 = _zz_when_FpUnit_l150_12[4:0];
   assign _zz__zz_when_FpUnit_l190_41_1 = _zz_when_FpUnit_l190_40;
   assign _zz__zz_when_FpUnit_l190_41 = {1'd0, _zz__zz_when_FpUnit_l190_41_1};
-  assign _zz__zz_when_FpUnit_l190_41_3 = ((io_rm == 3'b000) ? (_zz_flagNX_49 && ((_zz_flagNX_50 || _zz_flagNX_51) || _zz_when_FpUnit_l190_40[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_72 && (_zz__zz_when_FpUnit_l190_41_4 || _zz_flagNX_51)) : ((io_rm == _zz__zz_when_FpUnit_l190_41_5) ? (_zz__zz_when_FpUnit_l190_41_6 && _zz__zz_when_FpUnit_l190_41_7) : _zz_flagNX_49))));
+  assign _zz__zz_when_FpUnit_l190_41_3 = ((io_rm == 3'b000) ? (_zz_flagNX_49 && ((_zz_flagNX_50 || _zz_flagNX_51) || _zz_when_FpUnit_l190_40[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_75 && (_zz__zz_when_FpUnit_l190_41_4 || _zz_flagNX_51)) : ((io_rm == _zz__zz_when_FpUnit_l190_41_5) ? (_zz__zz_when_FpUnit_l190_41_6 && _zz__zz_when_FpUnit_l190_41_7) : _zz_flagNX_49))));
   assign _zz__zz_when_FpUnit_l190_41_2 = {24'd0, _zz__zz_when_FpUnit_l190_41_3};
   assign _zz__zz_when_FpUnit_l190_42 = (_zz_when_FpUnit_l190_41 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_42_1 = _zz_when_FpUnit_l190_41[23:0];
   assign _zz__zz_when_FpUnit_l186_38 = (_zz_when_FpUnit_l186_37 ? _zz__zz_when_FpUnit_l186_38_1 : _zz_when_FpUnit_l186_36);
   assign _zz__zz_when_FpUnit_l186_38_1 = ($signed(_zz_when_FpUnit_l186_36) + $signed(12'h001));
-  assign _zz__zz_res_75_1 = _zz_when_FpUnit_l186_38;
-  assign _zz__zz_res_75 = _zz__zz_res_75_1[7:0];
-  assign _zz__zz_flagUF_137 = _zz__zz_flagUF_137_1;
-  assign _zz__zz_flagUF_137_1 = {7'd0, _zz_when_FpUnit_l95_13};
-  assign _zz__zz_flagUF_137_2 = ($signed(_zz__zz_flagUF_137_3) - $signed(12'h017));
-  assign _zz__zz_flagUF_137_3 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
-  assign _zz__zz_flagUF_135_1 = (_zz_when_FpUnit_l88 >>> _zz_flagUF_138);
-  assign _zz__zz_flagUF_135 = {3'd0, _zz__zz_flagUF_135_1};
-  assign _zz__zz_flagUF_136 = (_zz__zz_flagUF_136_1 - 24'h000001);
-  assign _zz__zz_flagUF_136_2 = ({31'd0,24'h000001} <<< _zz_flagUF_138);
-  assign _zz__zz_flagUF_136_1 = _zz__zz_flagUF_136_2[23:0];
-  assign _zz__zz_flagUF_135_3 = ({31'd0,_zz_when_FpUnit_l88} <<< _zz__zz_flagUF_135_4);
-  assign _zz__zz_flagUF_135_2 = _zz__zz_flagUF_135_3[26:0];
-  assign _zz__zz_flagUF_135_4 = (5'h1a - _zz_when_FpUnit_l95_13);
-  assign _zz__zz_flagUF_139 = {2'd0, _zz_flagUF_135};
-  assign _zz__zz_flagUF_142 = ($signed(_zz_flagUF_137) + $signed(12'h07f));
-  assign _zz__zz_when_FpUnit_l147_17 = ($signed(12'hf82) - $signed(_zz_flagUF_137));
-  assign _zz__zz_flagUF_143 = _zz_flagUF_140[26:0];
-  assign _zz__zz_flagUF_143_2 = (_zz_flagUF_140 >>> _zz__zz_flagUF_143_3);
-  assign _zz__zz_flagUF_143_1 = _zz__zz_flagUF_143_2[26:0];
-  assign _zz__zz_flagUF_143_3 = _zz_when_FpUnit_l150_13[4:0];
-  assign _zz__zz_flagUF_144 = (_zz__zz_flagUF_144_1 - 29'h00000001);
-  assign _zz__zz_flagUF_144_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_144_3);
-  assign _zz__zz_flagUF_144_1 = _zz__zz_flagUF_144_2[28:0];
-  assign _zz__zz_flagUF_144_3 = _zz_when_FpUnit_l150_13[4:0];
+  assign _zz__zz_res_78_1 = _zz_when_FpUnit_l186_38;
+  assign _zz__zz_res_78 = _zz__zz_res_78_1[7:0];
+  assign _zz__zz_flagUF_139 = _zz__zz_flagUF_139_1;
+  assign _zz__zz_flagUF_139_1 = {7'd0, _zz_when_FpUnit_l95_13};
+  assign _zz__zz_flagUF_139_2 = ($signed(_zz__zz_flagUF_139_3) - $signed(12'h017));
+  assign _zz__zz_flagUF_139_3 = {{2{_zz_when_FpUnit_l218[9]}}, _zz_when_FpUnit_l218};
+  assign _zz__zz_flagUF_137_1 = (_zz_when_FpUnit_l88 >>> _zz_flagUF_140);
+  assign _zz__zz_flagUF_137 = {3'd0, _zz__zz_flagUF_137_1};
+  assign _zz__zz_flagUF_138 = (_zz__zz_flagUF_138_1 - 24'h000001);
+  assign _zz__zz_flagUF_138_2 = ({31'd0,24'h000001} <<< _zz_flagUF_140);
+  assign _zz__zz_flagUF_138_1 = _zz__zz_flagUF_138_2[23:0];
+  assign _zz__zz_flagUF_137_3 = ({31'd0,_zz_when_FpUnit_l88} <<< _zz__zz_flagUF_137_4);
+  assign _zz__zz_flagUF_137_2 = _zz__zz_flagUF_137_3[26:0];
+  assign _zz__zz_flagUF_137_4 = (5'h1a - _zz_when_FpUnit_l95_13);
+  assign _zz__zz_flagUF_141 = {2'd0, _zz_flagUF_137};
+  assign _zz__zz_flagUF_144 = ($signed(_zz_flagUF_139) + $signed(12'h07f));
+  assign _zz__zz_when_FpUnit_l147_17 = ($signed(12'hf82) - $signed(_zz_flagUF_139));
+  assign _zz__zz_flagUF_145 = _zz_flagUF_142[26:0];
+  assign _zz__zz_flagUF_145_2 = (_zz_flagUF_142 >>> _zz__zz_flagUF_145_3);
+  assign _zz__zz_flagUF_145_1 = _zz__zz_flagUF_145_2[26:0];
+  assign _zz__zz_flagUF_145_3 = _zz_when_FpUnit_l150_13[4:0];
+  assign _zz__zz_flagUF_146 = (_zz__zz_flagUF_146_1 - 29'h00000001);
+  assign _zz__zz_flagUF_146_2 = ({31'd0,29'h00000001} <<< _zz__zz_flagUF_146_3);
+  assign _zz__zz_flagUF_146_1 = _zz__zz_flagUF_146_2[28:0];
+  assign _zz__zz_flagUF_146_3 = _zz_when_FpUnit_l150_13[4:0];
   assign _zz__zz_when_FpUnit_l190_44_1 = _zz_when_FpUnit_l190_43;
   assign _zz__zz_when_FpUnit_l190_44 = {1'd0, _zz__zz_when_FpUnit_l190_44_1};
-  assign _zz__zz_when_FpUnit_l190_44_3 = ((io_rm == 3'b000) ? (_zz_flagUF_145 && ((_zz_flagUF_146 || _zz_flagUF_147) || _zz_when_FpUnit_l190_43[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (when_FpUnit_l519 && (_zz__zz_when_FpUnit_l190_44_4 || _zz_flagUF_147)) : ((io_rm == _zz__zz_when_FpUnit_l190_44_5) ? (_zz__zz_when_FpUnit_l190_44_6 && _zz__zz_when_FpUnit_l190_44_7) : _zz_flagUF_145))));
+  assign _zz__zz_when_FpUnit_l190_44_3 = ((io_rm == 3'b000) ? (_zz_flagUF_147 && ((_zz_flagUF_148 || _zz_flagUF_149) || _zz_when_FpUnit_l190_43[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (when_FpUnit_l530 && (_zz__zz_when_FpUnit_l190_44_4 || _zz_flagUF_149)) : ((io_rm == _zz__zz_when_FpUnit_l190_44_5) ? (_zz__zz_when_FpUnit_l190_44_6 && _zz__zz_when_FpUnit_l190_44_7) : _zz_flagUF_147))));
   assign _zz__zz_when_FpUnit_l190_44_2 = {24'd0, _zz__zz_when_FpUnit_l190_44_3};
   assign _zz__zz_when_FpUnit_l190_45 = (_zz_when_FpUnit_l190_44 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_45_1 = _zz_when_FpUnit_l190_44[23:0];
   assign _zz__zz_when_FpUnit_l186_41 = (_zz_when_FpUnit_l186_40 ? _zz__zz_when_FpUnit_l186_41_1 : _zz_when_FpUnit_l186_39);
   assign _zz__zz_when_FpUnit_l186_41_1 = ($signed(_zz_when_FpUnit_l186_39) + $signed(12'h001));
-  assign _zz__zz_res_79_1 = _zz_when_FpUnit_l186_41;
-  assign _zz__zz_res_79 = _zz__zz_res_79_1[7:0];
-  assign _zz__zz_when_FpUnit_l88_177 = {1'd0, _zz_flagNV_3};
+  assign _zz__zz_res_82_1 = _zz_when_FpUnit_l186_41;
+  assign _zz__zz_res_82 = _zz__zz_res_82_1[7:0];
+  assign _zz__zz_when_FpUnit_l88_179 = {1'd0, _zz_flagNV_3};
   assign _zz__zz_when_FpUnit_l147_18 = _zz__zz_when_FpUnit_l147_18_1;
   assign _zz__zz_when_FpUnit_l147_18_1 = {7'd0, _zz_when_FpUnit_l95_14};
-  assign _zz__zz_when_FpUnit_l147_18_2 = (_zz_when_FpUnit_l88_176 ? 12'hf6b : _zz__zz_when_FpUnit_l147_18_3);
+  assign _zz__zz_when_FpUnit_l147_18_2 = (_zz_when_FpUnit_l88_178 ? 12'hf6b : _zz__zz_when_FpUnit_l147_18_3);
   assign _zz__zz_when_FpUnit_l147_18_3 = ($signed(_zz__zz_when_FpUnit_l147_18_4) - $signed(12'h096));
   assign _zz__zz_when_FpUnit_l147_18_4 = _zz__zz_when_FpUnit_l147_18_5;
-  assign _zz__zz_when_FpUnit_l147_18_6 = _zz_when_FpUnit_l563;
+  assign _zz__zz_when_FpUnit_l147_18_6 = _zz_when_FpUnit_l574;
   assign _zz__zz_when_FpUnit_l147_18_5 = {4'd0, _zz__zz_when_FpUnit_l147_18_6};
-  assign _zz__zz_when_FpUnit_l190_46_1 = (_zz_when_FpUnit_l88_177 >>> _zz_when_FpUnit_l190_48);
+  assign _zz__zz_when_FpUnit_l190_46_1 = (_zz_when_FpUnit_l88_179 >>> _zz_when_FpUnit_l190_48);
   assign _zz__zz_when_FpUnit_l190_46 = {3'd0, _zz__zz_when_FpUnit_l190_46_1};
   assign _zz__zz_when_FpUnit_l190_47 = (_zz__zz_when_FpUnit_l190_47_1 - 24'h000001);
   assign _zz__zz_when_FpUnit_l190_47_2 = ({31'd0,24'h000001} <<< _zz_when_FpUnit_l190_48);
   assign _zz__zz_when_FpUnit_l190_47_1 = _zz__zz_when_FpUnit_l190_47_2[23:0];
-  assign _zz__zz_when_FpUnit_l190_46_3 = ({31'd0,_zz_when_FpUnit_l88_177} <<< _zz__zz_when_FpUnit_l190_46_4);
+  assign _zz__zz_when_FpUnit_l190_46_3 = ({31'd0,_zz_when_FpUnit_l88_179} <<< _zz__zz_when_FpUnit_l190_46_4);
   assign _zz__zz_when_FpUnit_l190_46_2 = _zz__zz_when_FpUnit_l190_46_3[26:0];
   assign _zz__zz_when_FpUnit_l190_46_4 = (5'h1a - _zz_when_FpUnit_l95_14);
   assign _zz__zz_when_FpUnit_l190_49 = {2'd0, _zz_when_FpUnit_l190_46};
@@ -25370,112 +25395,112 @@ module FpUnit (
   assign _zz__zz_when_FpUnit_l190_54_3 = _zz_when_FpUnit_l150_14[4:0];
   assign _zz__zz_when_FpUnit_l190_59_1 = _zz_when_FpUnit_l190_58;
   assign _zz__zz_when_FpUnit_l190_59 = {1'd0, _zz__zz_when_FpUnit_l190_59_1};
-  assign _zz__zz_when_FpUnit_l190_59_3 = ((io_rm == 3'b000) ? (_zz_when_FpUnit_l190_55 && ((_zz_when_FpUnit_l190_56 || _zz_when_FpUnit_l190_57) || _zz_when_FpUnit_l190_58[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_81 && (_zz__zz_when_FpUnit_l190_59_4 || _zz_when_FpUnit_l190_57)) : ((io_rm == _zz__zz_when_FpUnit_l190_59_5) ? (_zz__zz_when_FpUnit_l190_59_6 && _zz__zz_when_FpUnit_l190_59_7) : _zz_when_FpUnit_l190_55))));
+  assign _zz__zz_when_FpUnit_l190_59_3 = ((io_rm == 3'b000) ? (_zz_when_FpUnit_l190_55 && ((_zz_when_FpUnit_l190_56 || _zz_when_FpUnit_l190_57) || _zz_when_FpUnit_l190_58[0])) : ((io_rm == 3'b001) ? 1'b0 : ((io_rm == 3'b010) ? (_zz_res_84 && (_zz__zz_when_FpUnit_l190_59_4 || _zz_when_FpUnit_l190_57)) : ((io_rm == _zz__zz_when_FpUnit_l190_59_5) ? (_zz__zz_when_FpUnit_l190_59_6 && _zz__zz_when_FpUnit_l190_59_7) : _zz_when_FpUnit_l190_55))));
   assign _zz__zz_when_FpUnit_l190_59_2 = {24'd0, _zz__zz_when_FpUnit_l190_59_3};
   assign _zz__zz_when_FpUnit_l190_60 = (_zz_when_FpUnit_l190_59 >>> 1'd1);
   assign _zz__zz_when_FpUnit_l190_60_1 = _zz_when_FpUnit_l190_59[23:0];
   assign _zz__zz_when_FpUnit_l186_44 = (_zz_when_FpUnit_l186_43 ? _zz__zz_when_FpUnit_l186_44_1 : _zz_when_FpUnit_l186_42);
   assign _zz__zz_when_FpUnit_l186_44_1 = ($signed(_zz_when_FpUnit_l186_42) + $signed(12'h001));
-  assign _zz__zz_res_84_1 = _zz_when_FpUnit_l186_44;
-  assign _zz__zz_res_84 = _zz__zz_res_84_1[7:0];
-  assign _zz__zz_when_FpUnit_l190_1_4 = (_zz_flagUF_10 || _zz_flagUF_11);
+  assign _zz__zz_res_87_1 = _zz_when_FpUnit_l186_44;
+  assign _zz__zz_res_87 = _zz__zz_res_87_1[7:0];
+  assign _zz__zz_when_FpUnit_l190_1_4 = (_zz_flagUF_11 || _zz_flagUF_12);
   assign _zz__zz_when_FpUnit_l190_1_5 = 3'b011;
   assign _zz__zz_when_FpUnit_l190_1_6 = (! _zz_res_1);
-  assign _zz__zz_when_FpUnit_l190_1_7 = ((_zz_flagUF_10 || _zz_flagUF_11) || _zz_flagUF_12);
-  assign _zz__zz_when_FpUnit_l190_4_4 = (_zz_flagUF_24 || _zz_flagUF_25);
+  assign _zz__zz_when_FpUnit_l190_1_7 = ((_zz_flagUF_11 || _zz_flagUF_12) || _zz_flagUF_13);
+  assign _zz__zz_when_FpUnit_l190_4_4 = (_zz_flagUF_26 || _zz_flagUF_27);
   assign _zz__zz_when_FpUnit_l190_4_5 = 3'b011;
   assign _zz__zz_when_FpUnit_l190_4_6 = (! _zz_res_6);
-  assign _zz__zz_when_FpUnit_l190_4_7 = ((_zz_flagUF_24 || _zz_flagUF_25) || _zz_flagUF_26);
-  assign _zz__zz_when_FpUnit_l190_7_4 = (_zz_flagUF_38 || _zz_flagUF_39);
+  assign _zz__zz_when_FpUnit_l190_4_7 = ((_zz_flagUF_26 || _zz_flagUF_27) || _zz_flagUF_28);
+  assign _zz__zz_when_FpUnit_l190_7_4 = (_zz_flagUF_40 || _zz_flagUF_41);
   assign _zz__zz_when_FpUnit_l190_7_5 = 3'b011;
   assign _zz__zz_when_FpUnit_l190_7_6 = (! _zz_res_11);
-  assign _zz__zz_when_FpUnit_l190_7_7 = ((_zz_flagUF_38 || _zz_flagUF_39) || _zz_flagUF_40);
-  assign _zz__zz_when_FpUnit_l190_10_4 = (_zz_flagUF_52 || _zz_flagUF_53);
+  assign _zz__zz_when_FpUnit_l190_7_7 = ((_zz_flagUF_40 || _zz_flagUF_41) || _zz_flagUF_42);
+  assign _zz__zz_when_FpUnit_l190_10_4 = (_zz_flagUF_54 || _zz_flagUF_55);
   assign _zz__zz_when_FpUnit_l190_10_5 = 3'b011;
   assign _zz__zz_when_FpUnit_l190_10_6 = (! _zz_res_16);
-  assign _zz__zz_when_FpUnit_l190_10_7 = ((_zz_flagUF_52 || _zz_flagUF_53) || _zz_flagUF_54);
-  assign _zz__zz_when_FpUnit_l190_13_4 = (_zz_flagUF_67 || _zz_flagUF_68);
+  assign _zz__zz_when_FpUnit_l190_10_7 = ((_zz_flagUF_54 || _zz_flagUF_55) || _zz_flagUF_56);
+  assign _zz__zz_when_FpUnit_l190_13_4 = (_zz_flagUF_69 || _zz_flagUF_70);
   assign _zz__zz_when_FpUnit_l190_13_5 = 3'b011;
   assign _zz__zz_when_FpUnit_l190_13_6 = (! _zz_res_21);
-  assign _zz__zz_when_FpUnit_l190_13_7 = ((_zz_flagUF_67 || _zz_flagUF_68) || _zz_flagUF_69);
-  assign _zz__zz_when_FpUnit_l190_16_4 = (_zz_flagUF_83 || _zz_flagUF_84);
+  assign _zz__zz_when_FpUnit_l190_13_7 = ((_zz_flagUF_69 || _zz_flagUF_70) || _zz_flagUF_71);
+  assign _zz__zz_when_FpUnit_l190_16_4 = (_zz_flagUF_85 || _zz_flagUF_86);
   assign _zz__zz_when_FpUnit_l190_16_5 = 3'b011;
-  assign _zz__zz_when_FpUnit_l190_16_6 = (! _zz_when_FpUnit_l88_142);
-  assign _zz__zz_when_FpUnit_l190_16_7 = ((_zz_flagUF_83 || _zz_flagUF_84) || _zz_flagUF_85);
-  assign _zz__zz_when_FpUnit_l190_19_4 = (_zz_flagUF_99 || _zz_flagUF_100);
+  assign _zz__zz_when_FpUnit_l190_16_6 = (! _zz_when_FpUnit_l88_144);
+  assign _zz__zz_when_FpUnit_l190_16_7 = ((_zz_flagUF_85 || _zz_flagUF_86) || _zz_flagUF_87);
+  assign _zz__zz_when_FpUnit_l190_19_4 = (_zz_flagUF_101 || _zz_flagUF_102);
   assign _zz__zz_when_FpUnit_l190_19_5 = 3'b011;
-  assign _zz__zz_when_FpUnit_l190_19_6 = (! _zz_when_FpUnit_l88_150);
-  assign _zz__zz_when_FpUnit_l190_19_7 = ((_zz_flagUF_99 || _zz_flagUF_100) || _zz_flagUF_101);
-  assign _zz__zz_when_FpUnit_l190_22_4 = (_zz_flagUF_115 || _zz_flagUF_116);
+  assign _zz__zz_when_FpUnit_l190_19_6 = (! _zz_when_FpUnit_l88_152);
+  assign _zz__zz_when_FpUnit_l190_19_7 = ((_zz_flagUF_101 || _zz_flagUF_102) || _zz_flagUF_103);
+  assign _zz__zz_when_FpUnit_l190_22_4 = (_zz_flagUF_117 || _zz_flagUF_118);
   assign _zz__zz_when_FpUnit_l190_22_5 = 3'b011;
-  assign _zz__zz_when_FpUnit_l190_22_6 = (! _zz_when_FpUnit_l88_158);
-  assign _zz__zz_when_FpUnit_l190_22_7 = ((_zz_flagUF_115 || _zz_flagUF_116) || _zz_flagUF_117);
-  assign _zz__zz_when_FpUnit_l190_25_4 = (_zz_flagUF_131 || _zz_flagUF_132);
+  assign _zz__zz_when_FpUnit_l190_22_6 = (! _zz_when_FpUnit_l88_160);
+  assign _zz__zz_when_FpUnit_l190_22_7 = ((_zz_flagUF_117 || _zz_flagUF_118) || _zz_flagUF_119);
+  assign _zz__zz_when_FpUnit_l190_25_4 = (_zz_flagUF_133 || _zz_flagUF_134);
   assign _zz__zz_when_FpUnit_l190_25_5 = 3'b011;
-  assign _zz__zz_when_FpUnit_l190_25_6 = (! _zz_when_FpUnit_l88_166);
-  assign _zz__zz_when_FpUnit_l190_25_7 = ((_zz_flagUF_131 || _zz_flagUF_132) || _zz_flagUF_133);
+  assign _zz__zz_when_FpUnit_l190_25_6 = (! _zz_when_FpUnit_l88_168);
+  assign _zz__zz_when_FpUnit_l190_25_7 = ((_zz_flagUF_133 || _zz_flagUF_134) || _zz_flagUF_135);
   assign _zz__zz_when_FpUnit_l190_29_4 = (_zz_flagNX_16 || _zz_flagNX_17);
   assign _zz__zz_when_FpUnit_l190_29_5 = 3'b011;
-  assign _zz__zz_when_FpUnit_l190_29_6 = (! _zz_res_57);
+  assign _zz__zz_when_FpUnit_l190_29_6 = (! _zz_res_60);
   assign _zz__zz_when_FpUnit_l190_29_7 = ((_zz_flagNX_16 || _zz_flagNX_17) || _zz_flagNX_18);
   assign _zz__zz_when_FpUnit_l190_33_4 = (_zz_flagNX_27 || _zz_flagNX_28);
   assign _zz__zz_when_FpUnit_l190_33_5 = 3'b011;
-  assign _zz__zz_when_FpUnit_l190_33_6 = (! _zz_res_62);
+  assign _zz__zz_when_FpUnit_l190_33_6 = (! _zz_res_65);
   assign _zz__zz_when_FpUnit_l190_33_7 = ((_zz_flagNX_27 || _zz_flagNX_28) || _zz_flagNX_29);
   assign _zz__zz_when_FpUnit_l190_37_4 = (_zz_flagNX_38 || _zz_flagNX_39);
   assign _zz__zz_when_FpUnit_l190_37_5 = 3'b011;
-  assign _zz__zz_when_FpUnit_l190_37_6 = (! _zz_res_67);
+  assign _zz__zz_when_FpUnit_l190_37_6 = (! _zz_res_70);
   assign _zz__zz_when_FpUnit_l190_37_7 = ((_zz_flagNX_38 || _zz_flagNX_39) || _zz_flagNX_40);
   assign _zz__zz_when_FpUnit_l190_41_4 = (_zz_flagNX_49 || _zz_flagNX_50);
   assign _zz__zz_when_FpUnit_l190_41_5 = 3'b011;
-  assign _zz__zz_when_FpUnit_l190_41_6 = (! _zz_res_72);
+  assign _zz__zz_when_FpUnit_l190_41_6 = (! _zz_res_75);
   assign _zz__zz_when_FpUnit_l190_41_7 = ((_zz_flagNX_49 || _zz_flagNX_50) || _zz_flagNX_51);
-  assign _zz__zz_when_FpUnit_l190_44_4 = (_zz_flagUF_145 || _zz_flagUF_146);
+  assign _zz__zz_when_FpUnit_l190_44_4 = (_zz_flagUF_147 || _zz_flagUF_148);
   assign _zz__zz_when_FpUnit_l190_44_5 = 3'b011;
-  assign _zz__zz_when_FpUnit_l190_44_6 = (! when_FpUnit_l519);
-  assign _zz__zz_when_FpUnit_l190_44_7 = ((_zz_flagUF_145 || _zz_flagUF_146) || _zz_flagUF_147);
+  assign _zz__zz_when_FpUnit_l190_44_6 = (! when_FpUnit_l530);
+  assign _zz__zz_when_FpUnit_l190_44_7 = ((_zz_flagUF_147 || _zz_flagUF_148) || _zz_flagUF_149);
   assign _zz__zz_when_FpUnit_l190_59_4 = (_zz_when_FpUnit_l190_55 || _zz_when_FpUnit_l190_56);
   assign _zz__zz_when_FpUnit_l190_59_5 = 3'b011;
-  assign _zz__zz_when_FpUnit_l190_59_6 = (! _zz_res_81);
+  assign _zz__zz_when_FpUnit_l190_59_6 = (! _zz_res_84);
   assign _zz__zz_when_FpUnit_l190_59_7 = ((_zz_when_FpUnit_l190_55 || _zz_when_FpUnit_l190_56) || _zz_when_FpUnit_l190_57);
-  assign when_FpUnit_l519 = io_a[31];
-  assign _zz_when_FpUnit_l308 = io_a[30 : 23];
-  assign _zz_when_FpUnit_l308_1 = io_a[22 : 0];
-  assign _zz_when_FpUnit_l308_2 = (_zz_when_FpUnit_l308 == 8'h0);
-  assign _zz_when_FpUnit_l244 = (&_zz_when_FpUnit_l308);
-  assign _zz_when_FpUnit_l308_3 = (_zz_when_FpUnit_l308_1 == 23'h0);
-  assign when_FpUnit_l308 = (_zz_when_FpUnit_l308_2 && _zz_when_FpUnit_l308_3);
-  assign when_FpUnit_l244 = (_zz_when_FpUnit_l244 && _zz_when_FpUnit_l308_3);
-  assign when_FpUnit_l342 = (_zz_when_FpUnit_l244 && (! _zz_when_FpUnit_l308_3));
-  assign _zz_flagNV = (when_FpUnit_l342 && (! _zz_when_FpUnit_l308_1[22]));
-  assign _zz_res = (_zz_when_FpUnit_l308_2 && (! _zz_when_FpUnit_l308_3));
-  assign _zz_when_FpUnit_l218 = (_zz_when_FpUnit_l308_2 ? 10'h382 : _zz__zz_when_FpUnit_l218);
-  assign _zz_when_FpUnit_l88 = (_zz_when_FpUnit_l308_2 ? _zz__zz_when_FpUnit_l88 : {1'b1,_zz_when_FpUnit_l308_1});
-  assign _zz_when_FpUnit_l243 = io_b[31];
-  assign _zz_when_FpUnit_l305 = io_b[30 : 23];
-  assign _zz_when_FpUnit_l305_1 = io_b[22 : 0];
-  assign _zz_when_FpUnit_l305_2 = (_zz_when_FpUnit_l305 == 8'h0);
-  assign _zz_when_FpUnit_l245 = (&_zz_when_FpUnit_l305);
-  assign _zz_when_FpUnit_l305_3 = (_zz_when_FpUnit_l305_1 == 23'h0);
-  assign when_FpUnit_l305 = (_zz_when_FpUnit_l305_2 && _zz_when_FpUnit_l305_3);
-  assign when_FpUnit_l245 = (_zz_when_FpUnit_l245 && _zz_when_FpUnit_l305_3);
-  assign when_FpUnit_l431 = (_zz_when_FpUnit_l245 && (! _zz_when_FpUnit_l305_3));
-  assign _zz_flagNV_1 = (when_FpUnit_l431 && (! _zz_when_FpUnit_l305_1[22]));
-  assign _zz_when_FpUnit_l218_1 = (_zz_when_FpUnit_l305_2 ? 10'h382 : _zz__zz_when_FpUnit_l218_1_1);
-  assign _zz_when_FpUnit_l88_1 = (_zz_when_FpUnit_l305_2 ? _zz__zz_when_FpUnit_l88_1 : {1'b1,_zz_when_FpUnit_l305_1});
-  assign _zz_when_FpUnit_l397 = io_c[31];
-  assign _zz_when_FpUnit_l399 = io_c[30 : 23];
-  assign _zz_when_FpUnit_l399_1 = io_c[22 : 0];
-  assign _zz_when_FpUnit_l367 = (_zz_when_FpUnit_l399 == 8'h0);
-  assign _zz_when_FpUnit_l399_2 = (&_zz_when_FpUnit_l399);
-  assign _zz_when_FpUnit_l399_3 = (_zz_when_FpUnit_l399_1 == 23'h0);
-  assign when_FpUnit_l399 = (_zz_when_FpUnit_l399_2 && _zz_when_FpUnit_l399_3);
-  assign _zz_when_FpUnit_l395 = (_zz_when_FpUnit_l399_2 && (! _zz_when_FpUnit_l399_3));
-  assign _zz_flagNV_2 = (_zz_when_FpUnit_l395 && (! _zz_when_FpUnit_l399_1[22]));
-  assign _zz_when_FpUnit_l367_1 = (_zz_when_FpUnit_l367 ? 10'h382 : _zz__zz_when_FpUnit_l367_1);
-  assign _zz_when_FpUnit_l88_2 = (_zz_when_FpUnit_l367 ? _zz__zz_when_FpUnit_l88_2 : {1'b1,_zz_when_FpUnit_l399_1});
+  assign when_FpUnit_l530 = io_a[31];
+  assign _zz_when_FpUnit_l312 = io_a[30 : 23];
+  assign _zz_when_FpUnit_l312_1 = io_a[22 : 0];
+  assign _zz_when_FpUnit_l312_2 = (_zz_when_FpUnit_l312 == 8'h0);
+  assign _zz_when_FpUnit_l248 = (&_zz_when_FpUnit_l312);
+  assign _zz_when_FpUnit_l312_3 = (_zz_when_FpUnit_l312_1 == 23'h0);
+  assign when_FpUnit_l312 = (_zz_when_FpUnit_l312_2 && _zz_when_FpUnit_l312_3);
+  assign when_FpUnit_l248 = (_zz_when_FpUnit_l248 && _zz_when_FpUnit_l312_3);
+  assign when_FpUnit_l346 = (_zz_when_FpUnit_l248 && (! _zz_when_FpUnit_l312_3));
+  assign _zz_flagNV = (when_FpUnit_l346 && (! _zz_when_FpUnit_l312_1[22]));
+  assign _zz_res = (_zz_when_FpUnit_l312_2 && (! _zz_when_FpUnit_l312_3));
+  assign _zz_when_FpUnit_l218 = (_zz_when_FpUnit_l312_2 ? 10'h382 : _zz__zz_when_FpUnit_l218);
+  assign _zz_when_FpUnit_l88 = (_zz_when_FpUnit_l312_2 ? _zz__zz_when_FpUnit_l88 : {1'b1,_zz_when_FpUnit_l312_1});
+  assign _zz_when_FpUnit_l247 = io_b[31];
+  assign _zz_when_FpUnit_l309 = io_b[30 : 23];
+  assign _zz_when_FpUnit_l309_1 = io_b[22 : 0];
+  assign _zz_when_FpUnit_l309_2 = (_zz_when_FpUnit_l309 == 8'h0);
+  assign _zz_when_FpUnit_l249 = (&_zz_when_FpUnit_l309);
+  assign _zz_when_FpUnit_l309_3 = (_zz_when_FpUnit_l309_1 == 23'h0);
+  assign when_FpUnit_l309 = (_zz_when_FpUnit_l309_2 && _zz_when_FpUnit_l309_3);
+  assign when_FpUnit_l249 = (_zz_when_FpUnit_l249 && _zz_when_FpUnit_l309_3);
+  assign when_FpUnit_l435 = (_zz_when_FpUnit_l249 && (! _zz_when_FpUnit_l309_3));
+  assign _zz_flagNV_1 = (when_FpUnit_l435 && (! _zz_when_FpUnit_l309_1[22]));
+  assign _zz_when_FpUnit_l218_1 = (_zz_when_FpUnit_l309_2 ? 10'h382 : _zz__zz_when_FpUnit_l218_1_1);
+  assign _zz_when_FpUnit_l88_1 = (_zz_when_FpUnit_l309_2 ? _zz__zz_when_FpUnit_l88_1 : {1'b1,_zz_when_FpUnit_l309_1});
+  assign _zz_when_FpUnit_l401 = io_c[31];
+  assign _zz_when_FpUnit_l403 = io_c[30 : 23];
+  assign _zz_when_FpUnit_l403_1 = io_c[22 : 0];
+  assign _zz_when_FpUnit_l371 = (_zz_when_FpUnit_l403 == 8'h0);
+  assign _zz_when_FpUnit_l403_2 = (&_zz_when_FpUnit_l403);
+  assign _zz_when_FpUnit_l403_3 = (_zz_when_FpUnit_l403_1 == 23'h0);
+  assign when_FpUnit_l403 = (_zz_when_FpUnit_l403_2 && _zz_when_FpUnit_l403_3);
+  assign _zz_when_FpUnit_l399 = (_zz_when_FpUnit_l403_2 && (! _zz_when_FpUnit_l403_3));
+  assign _zz_flagNV_2 = (_zz_when_FpUnit_l399 && (! _zz_when_FpUnit_l403_1[22]));
+  assign _zz_when_FpUnit_l371_1 = (_zz_when_FpUnit_l371 ? 10'h382 : _zz__zz_when_FpUnit_l371_1);
+  assign _zz_when_FpUnit_l88_2 = (_zz_when_FpUnit_l371 ? _zz__zz_when_FpUnit_l88_2 : {1'b1,_zz_when_FpUnit_l403_1});
   always @(*) begin
-    res = {32'd0, _zz_res_86};
+    res = {32'd0, _zz_res_89};
     case(io_op)
       6'h0 : begin
         res = {32'd0, _zz_res_5};
@@ -25502,10 +25527,10 @@ module FpUnit (
         res = {32'd0, _zz_res_32};
       end
       6'h0a, 6'h0b, 6'h0c : begin
-        res = {32'd0, _zz_res_35};
+        res = {32'd0, _zz_res_38};
       end
       6'h0d : begin
-        res = {32'd0, _zz_res_87};
+        res = {32'd0, _zz_res_90};
       end
       6'h0e : begin
         res = io_a;
@@ -25514,46 +25539,46 @@ module FpUnit (
         res = io_a;
       end
       6'h18 : begin
-        res = {32'd0, _zz_res_40};
+        res = {32'd0, _zz_res_43};
       end
       6'h19 : begin
-        res = {32'd0, _zz_res_44};
+        res = {32'd0, _zz_res_47};
       end
       6'h1a : begin
-        res = {32'd0, _zz_res_48};
+        res = {32'd0, _zz_res_51};
       end
       6'h1b : begin
-        res = {32'd0, _zz_res_52};
+        res = {32'd0, _zz_res_55};
       end
       6'h10 : begin
-        res = _zz_res_88;
-      end
-      6'h11 : begin
-        res = _zz_res_90;
-      end
-      6'h12 : begin
         res = _zz_res_91;
       end
+      6'h11 : begin
+        res = _zz_res_93;
+      end
+      6'h12 : begin
+        res = _zz_res_94;
+      end
       6'h13 : begin
-        res = _zz_res_56;
+        res = _zz_res_59;
       end
       6'h14 : begin
-        res = {32'd0, _zz_res_61};
+        res = {32'd0, _zz_res_64};
       end
       6'h15 : begin
-        res = {32'd0, _zz_res_66};
+        res = {32'd0, _zz_res_69};
       end
       6'h16 : begin
-        res = {32'd0, _zz_res_71};
+        res = {32'd0, _zz_res_74};
       end
       6'h17 : begin
-        res = {32'd0, _zz_res_76};
+        res = {32'd0, _zz_res_79};
       end
       6'h1c : begin
-        res = {32'd0, _zz_res_80};
+        res = {32'd0, _zz_res_83};
       end
       6'h1d : begin
-        res = {32'd0, _zz_res_85};
+        res = {32'd0, _zz_res_88};
       end
       default : begin
         res = io_a;
@@ -25565,46 +25590,46 @@ module FpUnit (
     flagNV = 1'b0;
     case(io_op)
       6'h0 : begin
-        if(when_FpUnit_l242) begin
+        if(when_FpUnit_l246) begin
           flagNV = (_zz_flagNV || _zz_flagNV_1);
         end else begin
-          if(when_FpUnit_l243) begin
+          if(when_FpUnit_l247) begin
             flagNV = 1'b1;
           end
         end
       end
       6'h01 : begin
-        if(when_FpUnit_l242_1) begin
+        if(when_FpUnit_l246_1) begin
           flagNV = (_zz_flagNV || _zz_flagNV_1);
         end else begin
-          if(when_FpUnit_l243_1) begin
+          if(when_FpUnit_l247_1) begin
             flagNV = 1'b1;
           end
         end
       end
       6'h02 : begin
-        if(when_FpUnit_l272) begin
+        if(when_FpUnit_l276) begin
           flagNV = (_zz_flagNV || _zz_flagNV_1);
         end else begin
-          if(when_FpUnit_l273) begin
+          if(when_FpUnit_l277) begin
             flagNV = 1'b1;
           end
         end
       end
       6'h03 : begin
-        if(when_FpUnit_l299) begin
+        if(when_FpUnit_l303) begin
           flagNV = (_zz_flagNV || _zz_flagNV_1);
         end else begin
-          if(when_FpUnit_l300) begin
+          if(when_FpUnit_l304) begin
             flagNV = 1'b1;
           end
         end
       end
       6'h04 : begin
-        if(when_FpUnit_l342) begin
+        if(when_FpUnit_l346) begin
           flagNV = _zz_flagNV;
         end else begin
-          if(when_FpUnit_l343) begin
+          if(when_FpUnit_l347) begin
             flagNV = 1'b1;
           end
         end
@@ -25619,11 +25644,14 @@ module FpUnit (
       end
       6'h0a, 6'h0b, 6'h0c : begin
         case(io_op)
+          6'h0a : begin
+            flagNV = (_zz_flagNV || _zz_flagNV_1);
+          end
           6'h0b : begin
-            flagNV = (when_FpUnit_l342 || when_FpUnit_l431);
+            flagNV = (when_FpUnit_l346 || when_FpUnit_l435);
           end
           6'h0c : begin
-            flagNV = (when_FpUnit_l342 || when_FpUnit_l431);
+            flagNV = (when_FpUnit_l346 || when_FpUnit_l435);
           end
           default : begin
           end
@@ -25636,74 +25664,74 @@ module FpUnit (
       6'h0f : begin
       end
       6'h18 : begin
-        if(when_FpUnit_l395) begin
+        if(when_FpUnit_l399) begin
           flagNV = ((_zz_flagNV || _zz_flagNV_1) || _zz_flagNV_2);
         end else begin
-          if(when_FpUnit_l396) begin
+          if(when_FpUnit_l400) begin
             flagNV = 1'b1;
           end else begin
-            if(when_FpUnit_l397) begin
+            if(when_FpUnit_l401) begin
               flagNV = 1'b1;
             end
           end
         end
       end
       6'h19 : begin
-        if(when_FpUnit_l395_1) begin
+        if(when_FpUnit_l399_1) begin
           flagNV = ((_zz_flagNV || _zz_flagNV_1) || _zz_flagNV_2);
         end else begin
-          if(when_FpUnit_l396_1) begin
+          if(when_FpUnit_l400_1) begin
             flagNV = 1'b1;
           end else begin
-            if(when_FpUnit_l397_1) begin
+            if(when_FpUnit_l401_1) begin
               flagNV = 1'b1;
             end
           end
         end
       end
       6'h1a : begin
-        if(when_FpUnit_l395_2) begin
+        if(when_FpUnit_l399_2) begin
           flagNV = ((_zz_flagNV || _zz_flagNV_1) || _zz_flagNV_2);
         end else begin
-          if(when_FpUnit_l396_2) begin
+          if(when_FpUnit_l400_2) begin
             flagNV = 1'b1;
           end else begin
-            if(when_FpUnit_l397_2) begin
+            if(when_FpUnit_l401_2) begin
               flagNV = 1'b1;
             end
           end
         end
       end
       6'h1b : begin
-        if(when_FpUnit_l395_3) begin
+        if(when_FpUnit_l399_3) begin
           flagNV = ((_zz_flagNV || _zz_flagNV_1) || _zz_flagNV_2);
         end else begin
-          if(when_FpUnit_l396_3) begin
+          if(when_FpUnit_l400_3) begin
             flagNV = 1'b1;
           end else begin
-            if(when_FpUnit_l397_3) begin
+            if(when_FpUnit_l401_3) begin
               flagNV = 1'b1;
             end
           end
         end
       end
       6'h10 : begin
-        if(when_FpUnit_l512) begin
+        if(when_FpUnit_l523) begin
           flagNV = 1'b1;
         end
       end
       6'h11 : begin
-        if(when_FpUnit_l512_1) begin
+        if(when_FpUnit_l523_1) begin
           flagNV = 1'b1;
         end
       end
       6'h12 : begin
-        if(when_FpUnit_l512_2) begin
+        if(when_FpUnit_l523_2) begin
           flagNV = 1'b1;
         end
       end
       6'h13 : begin
-        if(when_FpUnit_l512_3) begin
+        if(when_FpUnit_l523_3) begin
           flagNV = 1'b1;
         end
       end
@@ -25716,13 +25744,13 @@ module FpUnit (
       6'h17 : begin
       end
       6'h1c : begin
-        if(when_FpUnit_l342) begin
+        if(when_FpUnit_l346) begin
           flagNV = _zz_flagNV;
         end
       end
       6'h1d : begin
-        if(when_FpUnit_l561) begin
-          flagNV = (when_FpUnit_l561 && (! _zz_flagNV_3[22]));
+        if(when_FpUnit_l572) begin
+          flagNV = (when_FpUnit_l572 && (! _zz_flagNV_3[22]));
         end
       end
       default : begin
@@ -25740,11 +25768,11 @@ module FpUnit (
       6'h02 : begin
       end
       6'h03 : begin
-        if(!when_FpUnit_l299) begin
-          if(!when_FpUnit_l300) begin
-            if(!when_FpUnit_l244) begin
-              if(!when_FpUnit_l245) begin
-                if(when_FpUnit_l305) begin
+        if(!when_FpUnit_l303) begin
+          if(!when_FpUnit_l304) begin
+            if(!when_FpUnit_l248) begin
+              if(!when_FpUnit_l249) begin
+                if(when_FpUnit_l309) begin
                   flagDZ = 1'b1;
                 end
               end
@@ -25805,11 +25833,11 @@ module FpUnit (
     flagOF = 1'b0;
     case(io_op)
       6'h0 : begin
-        if(!when_FpUnit_l242) begin
-          if(!when_FpUnit_l243) begin
-            if(!when_FpUnit_l244) begin
-              if(!when_FpUnit_l245) begin
-                if(!when_FpUnit_l246) begin
+        if(!when_FpUnit_l246) begin
+          if(!when_FpUnit_l247) begin
+            if(!when_FpUnit_l248) begin
+              if(!when_FpUnit_l249) begin
+                if(!when_FpUnit_l250) begin
                   flagOF = when_FpUnit_l186;
                 end
               end
@@ -25818,11 +25846,11 @@ module FpUnit (
         end
       end
       6'h01 : begin
-        if(!when_FpUnit_l242_1) begin
-          if(!when_FpUnit_l243_1) begin
-            if(!when_FpUnit_l244) begin
-              if(!when_FpUnit_l245) begin
-                if(!when_FpUnit_l246_1) begin
+        if(!when_FpUnit_l246_1) begin
+          if(!when_FpUnit_l247_1) begin
+            if(!when_FpUnit_l248) begin
+              if(!when_FpUnit_l249) begin
+                if(!when_FpUnit_l250_1) begin
                   flagOF = when_FpUnit_l186_1;
                 end
               end
@@ -25831,10 +25859,10 @@ module FpUnit (
         end
       end
       6'h02 : begin
-        if(!when_FpUnit_l272) begin
-          if(!when_FpUnit_l273) begin
-            if(!when_FpUnit_l274) begin
-              if(!when_FpUnit_l275) begin
+        if(!when_FpUnit_l276) begin
+          if(!when_FpUnit_l277) begin
+            if(!when_FpUnit_l278) begin
+              if(!when_FpUnit_l279) begin
                 flagOF = when_FpUnit_l186_2;
               end
             end
@@ -25842,12 +25870,12 @@ module FpUnit (
         end
       end
       6'h03 : begin
-        if(!when_FpUnit_l299) begin
-          if(!when_FpUnit_l300) begin
-            if(!when_FpUnit_l244) begin
-              if(!when_FpUnit_l245) begin
-                if(!when_FpUnit_l305) begin
-                  if(!when_FpUnit_l308) begin
+        if(!when_FpUnit_l303) begin
+          if(!when_FpUnit_l304) begin
+            if(!when_FpUnit_l248) begin
+              if(!when_FpUnit_l249) begin
+                if(!when_FpUnit_l309) begin
+                  if(!when_FpUnit_l312) begin
                     flagOF = when_FpUnit_l186_3;
                   end
                 end
@@ -25857,10 +25885,10 @@ module FpUnit (
         end
       end
       6'h04 : begin
-        if(!when_FpUnit_l342) begin
-          if(!when_FpUnit_l343) begin
-            if(!when_FpUnit_l244) begin
-              if(!when_FpUnit_l308) begin
+        if(!when_FpUnit_l346) begin
+          if(!when_FpUnit_l347) begin
+            if(!when_FpUnit_l248) begin
+              if(!when_FpUnit_l312) begin
                 flagOF = when_FpUnit_l186_4;
               end
             end
@@ -25882,11 +25910,11 @@ module FpUnit (
       6'h0f : begin
       end
       6'h18 : begin
-        if(!when_FpUnit_l395) begin
-          if(!when_FpUnit_l396) begin
-            if(!when_FpUnit_l397) begin
-              if(!when_FpUnit_l398) begin
-                if(!when_FpUnit_l399) begin
+        if(!when_FpUnit_l399) begin
+          if(!when_FpUnit_l400) begin
+            if(!when_FpUnit_l401) begin
+              if(!when_FpUnit_l402) begin
+                if(!when_FpUnit_l403) begin
                   flagOF = when_FpUnit_l186_5;
                 end
               end
@@ -25895,11 +25923,11 @@ module FpUnit (
         end
       end
       6'h19 : begin
-        if(!when_FpUnit_l395_1) begin
-          if(!when_FpUnit_l396_1) begin
-            if(!when_FpUnit_l397_1) begin
-              if(!when_FpUnit_l398_1) begin
-                if(!when_FpUnit_l399) begin
+        if(!when_FpUnit_l399_1) begin
+          if(!when_FpUnit_l400_1) begin
+            if(!when_FpUnit_l401_1) begin
+              if(!when_FpUnit_l402_1) begin
+                if(!when_FpUnit_l403) begin
                   flagOF = when_FpUnit_l186_6;
                 end
               end
@@ -25908,11 +25936,11 @@ module FpUnit (
         end
       end
       6'h1a : begin
-        if(!when_FpUnit_l395_2) begin
-          if(!when_FpUnit_l396_2) begin
-            if(!when_FpUnit_l397_2) begin
-              if(!when_FpUnit_l398_2) begin
-                if(!when_FpUnit_l399) begin
+        if(!when_FpUnit_l399_2) begin
+          if(!when_FpUnit_l400_2) begin
+            if(!when_FpUnit_l401_2) begin
+              if(!when_FpUnit_l402_2) begin
+                if(!when_FpUnit_l403) begin
                   flagOF = when_FpUnit_l186_7;
                 end
               end
@@ -25921,11 +25949,11 @@ module FpUnit (
         end
       end
       6'h1b : begin
-        if(!when_FpUnit_l395_3) begin
-          if(!when_FpUnit_l396_3) begin
-            if(!when_FpUnit_l397_3) begin
-              if(!when_FpUnit_l398_3) begin
-                if(!when_FpUnit_l399) begin
+        if(!when_FpUnit_l399_3) begin
+          if(!when_FpUnit_l400_3) begin
+            if(!when_FpUnit_l401_3) begin
+              if(!when_FpUnit_l402_3) begin
+                if(!when_FpUnit_l403) begin
                   flagOF = when_FpUnit_l186_8;
                 end
               end
@@ -25942,29 +25970,29 @@ module FpUnit (
       6'h13 : begin
       end
       6'h14 : begin
-        if(!when_FpUnit_l536) begin
+        if(!when_FpUnit_l547) begin
           flagOF = when_FpUnit_l186_9;
         end
       end
       6'h15 : begin
-        if(!when_FpUnit_l536_1) begin
+        if(!when_FpUnit_l547_1) begin
           flagOF = when_FpUnit_l186_10;
         end
       end
       6'h16 : begin
-        if(!when_FpUnit_l536_2) begin
+        if(!when_FpUnit_l547_2) begin
           flagOF = when_FpUnit_l186_11;
         end
       end
       6'h17 : begin
-        if(!when_FpUnit_l536_3) begin
+        if(!when_FpUnit_l547_3) begin
           flagOF = when_FpUnit_l186_12;
         end
       end
       6'h1c : begin
-        if(!when_FpUnit_l342) begin
-          if(!when_FpUnit_l244) begin
-            if(!when_FpUnit_l308) begin
+        if(!when_FpUnit_l346) begin
+          if(!when_FpUnit_l248) begin
+            if(!when_FpUnit_l312) begin
               flagOF = when_FpUnit_l186_13;
             end
           end
@@ -25981,12 +26009,12 @@ module FpUnit (
     flagUF = 1'b0;
     case(io_op)
       6'h0 : begin
-        if(!when_FpUnit_l242) begin
-          if(!when_FpUnit_l243) begin
-            if(!when_FpUnit_l244) begin
-              if(!when_FpUnit_l245) begin
-                if(!when_FpUnit_l246) begin
-                  flagUF = (_zz_flagUF_7 && _zz_flagUF_13);
+        if(!when_FpUnit_l246) begin
+          if(!when_FpUnit_l247) begin
+            if(!when_FpUnit_l248) begin
+              if(!when_FpUnit_l249) begin
+                if(!when_FpUnit_l250) begin
+                  flagUF = (_zz_flagUF_8 && _zz_flagUF_14);
                 end
               end
             end
@@ -25994,12 +26022,12 @@ module FpUnit (
         end
       end
       6'h01 : begin
-        if(!when_FpUnit_l242_1) begin
-          if(!when_FpUnit_l243_1) begin
-            if(!when_FpUnit_l244) begin
-              if(!when_FpUnit_l245) begin
-                if(!when_FpUnit_l246_1) begin
-                  flagUF = (_zz_flagUF_21 && _zz_flagUF_27);
+        if(!when_FpUnit_l246_1) begin
+          if(!when_FpUnit_l247_1) begin
+            if(!when_FpUnit_l248) begin
+              if(!when_FpUnit_l249) begin
+                if(!when_FpUnit_l250_1) begin
+                  flagUF = (_zz_flagUF_23 && _zz_flagUF_29);
                 end
               end
             end
@@ -26007,24 +26035,24 @@ module FpUnit (
         end
       end
       6'h02 : begin
-        if(!when_FpUnit_l272) begin
-          if(!when_FpUnit_l273) begin
-            if(!when_FpUnit_l274) begin
-              if(!when_FpUnit_l275) begin
-                flagUF = (_zz_flagUF_35 && _zz_flagUF_41);
+        if(!when_FpUnit_l276) begin
+          if(!when_FpUnit_l277) begin
+            if(!when_FpUnit_l278) begin
+              if(!when_FpUnit_l279) begin
+                flagUF = (_zz_flagUF_37 && _zz_flagUF_43);
               end
             end
           end
         end
       end
       6'h03 : begin
-        if(!when_FpUnit_l299) begin
-          if(!when_FpUnit_l300) begin
-            if(!when_FpUnit_l244) begin
-              if(!when_FpUnit_l245) begin
-                if(!when_FpUnit_l305) begin
-                  if(!when_FpUnit_l308) begin
-                    flagUF = (_zz_flagUF_49 && _zz_flagUF_55);
+        if(!when_FpUnit_l303) begin
+          if(!when_FpUnit_l304) begin
+            if(!when_FpUnit_l248) begin
+              if(!when_FpUnit_l249) begin
+                if(!when_FpUnit_l309) begin
+                  if(!when_FpUnit_l312) begin
+                    flagUF = (_zz_flagUF_51 && _zz_flagUF_57);
                   end
                 end
               end
@@ -26033,11 +26061,11 @@ module FpUnit (
         end
       end
       6'h04 : begin
-        if(!when_FpUnit_l342) begin
-          if(!when_FpUnit_l343) begin
-            if(!when_FpUnit_l244) begin
-              if(!when_FpUnit_l308) begin
-                flagUF = (_zz_flagUF_64 && _zz_flagUF_70);
+        if(!when_FpUnit_l346) begin
+          if(!when_FpUnit_l347) begin
+            if(!when_FpUnit_l248) begin
+              if(!when_FpUnit_l312) begin
+                flagUF = (_zz_flagUF_66 && _zz_flagUF_72);
               end
             end
           end
@@ -26058,12 +26086,12 @@ module FpUnit (
       6'h0f : begin
       end
       6'h18 : begin
-        if(!when_FpUnit_l395) begin
-          if(!when_FpUnit_l396) begin
-            if(!when_FpUnit_l397) begin
-              if(!when_FpUnit_l398) begin
-                if(!when_FpUnit_l399) begin
-                  flagUF = (_zz_flagUF_80 && _zz_flagUF_86);
+        if(!when_FpUnit_l399) begin
+          if(!when_FpUnit_l400) begin
+            if(!when_FpUnit_l401) begin
+              if(!when_FpUnit_l402) begin
+                if(!when_FpUnit_l403) begin
+                  flagUF = (_zz_flagUF_82 && _zz_flagUF_88);
                 end
               end
             end
@@ -26071,12 +26099,12 @@ module FpUnit (
         end
       end
       6'h19 : begin
-        if(!when_FpUnit_l395_1) begin
-          if(!when_FpUnit_l396_1) begin
-            if(!when_FpUnit_l397_1) begin
-              if(!when_FpUnit_l398_1) begin
-                if(!when_FpUnit_l399) begin
-                  flagUF = (_zz_flagUF_96 && _zz_flagUF_102);
+        if(!when_FpUnit_l399_1) begin
+          if(!when_FpUnit_l400_1) begin
+            if(!when_FpUnit_l401_1) begin
+              if(!when_FpUnit_l402_1) begin
+                if(!when_FpUnit_l403) begin
+                  flagUF = (_zz_flagUF_98 && _zz_flagUF_104);
                 end
               end
             end
@@ -26084,12 +26112,12 @@ module FpUnit (
         end
       end
       6'h1a : begin
-        if(!when_FpUnit_l395_2) begin
-          if(!when_FpUnit_l396_2) begin
-            if(!when_FpUnit_l397_2) begin
-              if(!when_FpUnit_l398_2) begin
-                if(!when_FpUnit_l399) begin
-                  flagUF = (_zz_flagUF_112 && _zz_flagUF_118);
+        if(!when_FpUnit_l399_2) begin
+          if(!when_FpUnit_l400_2) begin
+            if(!when_FpUnit_l401_2) begin
+              if(!when_FpUnit_l402_2) begin
+                if(!when_FpUnit_l403) begin
+                  flagUF = (_zz_flagUF_114 && _zz_flagUF_120);
                 end
               end
             end
@@ -26097,12 +26125,12 @@ module FpUnit (
         end
       end
       6'h1b : begin
-        if(!when_FpUnit_l395_3) begin
-          if(!when_FpUnit_l396_3) begin
-            if(!when_FpUnit_l397_3) begin
-              if(!when_FpUnit_l398_3) begin
-                if(!when_FpUnit_l399) begin
-                  flagUF = (_zz_flagUF_128 && _zz_flagUF_134);
+        if(!when_FpUnit_l399_3) begin
+          if(!when_FpUnit_l400_3) begin
+            if(!when_FpUnit_l401_3) begin
+              if(!when_FpUnit_l402_3) begin
+                if(!when_FpUnit_l403) begin
+                  flagUF = (_zz_flagUF_130 && _zz_flagUF_136);
                 end
               end
             end
@@ -26126,10 +26154,10 @@ module FpUnit (
       6'h17 : begin
       end
       6'h1c : begin
-        if(!when_FpUnit_l342) begin
-          if(!when_FpUnit_l244) begin
-            if(!when_FpUnit_l308) begin
-              flagUF = (_zz_flagUF_142 && _zz_flagUF_148);
+        if(!when_FpUnit_l346) begin
+          if(!when_FpUnit_l248) begin
+            if(!when_FpUnit_l312) begin
+              flagUF = (_zz_flagUF_144 && _zz_flagUF_150);
             end
           end
         end
@@ -26145,12 +26173,12 @@ module FpUnit (
     flagNX = 1'b0;
     case(io_op)
       6'h0 : begin
-        if(!when_FpUnit_l242) begin
-          if(!when_FpUnit_l243) begin
-            if(!when_FpUnit_l244) begin
-              if(!when_FpUnit_l245) begin
-                if(!when_FpUnit_l246) begin
-                  flagNX = _zz_flagUF_13;
+        if(!when_FpUnit_l246) begin
+          if(!when_FpUnit_l247) begin
+            if(!when_FpUnit_l248) begin
+              if(!when_FpUnit_l249) begin
+                if(!when_FpUnit_l250) begin
+                  flagNX = _zz_flagUF_14;
                 end
               end
             end
@@ -26158,12 +26186,12 @@ module FpUnit (
         end
       end
       6'h01 : begin
-        if(!when_FpUnit_l242_1) begin
-          if(!when_FpUnit_l243_1) begin
-            if(!when_FpUnit_l244) begin
-              if(!when_FpUnit_l245) begin
-                if(!when_FpUnit_l246_1) begin
-                  flagNX = _zz_flagUF_27;
+        if(!when_FpUnit_l246_1) begin
+          if(!when_FpUnit_l247_1) begin
+            if(!when_FpUnit_l248) begin
+              if(!when_FpUnit_l249) begin
+                if(!when_FpUnit_l250_1) begin
+                  flagNX = _zz_flagUF_29;
                 end
               end
             end
@@ -26171,24 +26199,24 @@ module FpUnit (
         end
       end
       6'h02 : begin
-        if(!when_FpUnit_l272) begin
-          if(!when_FpUnit_l273) begin
-            if(!when_FpUnit_l274) begin
-              if(!when_FpUnit_l275) begin
-                flagNX = _zz_flagUF_41;
+        if(!when_FpUnit_l276) begin
+          if(!when_FpUnit_l277) begin
+            if(!when_FpUnit_l278) begin
+              if(!when_FpUnit_l279) begin
+                flagNX = _zz_flagUF_43;
               end
             end
           end
         end
       end
       6'h03 : begin
-        if(!when_FpUnit_l299) begin
-          if(!when_FpUnit_l300) begin
-            if(!when_FpUnit_l244) begin
-              if(!when_FpUnit_l245) begin
-                if(!when_FpUnit_l305) begin
-                  if(!when_FpUnit_l308) begin
-                    flagNX = _zz_flagUF_55;
+        if(!when_FpUnit_l303) begin
+          if(!when_FpUnit_l304) begin
+            if(!when_FpUnit_l248) begin
+              if(!when_FpUnit_l249) begin
+                if(!when_FpUnit_l309) begin
+                  if(!when_FpUnit_l312) begin
+                    flagNX = _zz_flagUF_57;
                   end
                 end
               end
@@ -26197,11 +26225,11 @@ module FpUnit (
         end
       end
       6'h04 : begin
-        if(!when_FpUnit_l342) begin
-          if(!when_FpUnit_l343) begin
-            if(!when_FpUnit_l244) begin
-              if(!when_FpUnit_l308) begin
-                flagNX = _zz_flagUF_70;
+        if(!when_FpUnit_l346) begin
+          if(!when_FpUnit_l347) begin
+            if(!when_FpUnit_l248) begin
+              if(!when_FpUnit_l312) begin
+                flagNX = _zz_flagUF_72;
               end
             end
           end
@@ -26222,12 +26250,12 @@ module FpUnit (
       6'h0f : begin
       end
       6'h18 : begin
-        if(!when_FpUnit_l395) begin
-          if(!when_FpUnit_l396) begin
-            if(!when_FpUnit_l397) begin
-              if(!when_FpUnit_l398) begin
-                if(!when_FpUnit_l399) begin
-                  flagNX = _zz_flagUF_86;
+        if(!when_FpUnit_l399) begin
+          if(!when_FpUnit_l400) begin
+            if(!when_FpUnit_l401) begin
+              if(!when_FpUnit_l402) begin
+                if(!when_FpUnit_l403) begin
+                  flagNX = _zz_flagUF_88;
                 end
               end
             end
@@ -26235,12 +26263,12 @@ module FpUnit (
         end
       end
       6'h19 : begin
-        if(!when_FpUnit_l395_1) begin
-          if(!when_FpUnit_l396_1) begin
-            if(!when_FpUnit_l397_1) begin
-              if(!when_FpUnit_l398_1) begin
-                if(!when_FpUnit_l399) begin
-                  flagNX = _zz_flagUF_102;
+        if(!when_FpUnit_l399_1) begin
+          if(!when_FpUnit_l400_1) begin
+            if(!when_FpUnit_l401_1) begin
+              if(!when_FpUnit_l402_1) begin
+                if(!when_FpUnit_l403) begin
+                  flagNX = _zz_flagUF_104;
                 end
               end
             end
@@ -26248,12 +26276,12 @@ module FpUnit (
         end
       end
       6'h1a : begin
-        if(!when_FpUnit_l395_2) begin
-          if(!when_FpUnit_l396_2) begin
-            if(!when_FpUnit_l397_2) begin
-              if(!when_FpUnit_l398_2) begin
-                if(!when_FpUnit_l399) begin
-                  flagNX = _zz_flagUF_118;
+        if(!when_FpUnit_l399_2) begin
+          if(!when_FpUnit_l400_2) begin
+            if(!when_FpUnit_l401_2) begin
+              if(!when_FpUnit_l402_2) begin
+                if(!when_FpUnit_l403) begin
+                  flagNX = _zz_flagUF_120;
                 end
               end
             end
@@ -26261,12 +26289,12 @@ module FpUnit (
         end
       end
       6'h1b : begin
-        if(!when_FpUnit_l395_3) begin
-          if(!when_FpUnit_l396_3) begin
-            if(!when_FpUnit_l397_3) begin
-              if(!when_FpUnit_l398_3) begin
-                if(!when_FpUnit_l399) begin
-                  flagNX = _zz_flagUF_134;
+        if(!when_FpUnit_l399_3) begin
+          if(!when_FpUnit_l400_3) begin
+            if(!when_FpUnit_l401_3) begin
+              if(!when_FpUnit_l402_3) begin
+                if(!when_FpUnit_l403) begin
+                  flagNX = _zz_flagUF_136;
                 end
               end
             end
@@ -26274,50 +26302,50 @@ module FpUnit (
         end
       end
       6'h10 : begin
-        if(!when_FpUnit_l512) begin
+        if(!when_FpUnit_l523) begin
           flagNX = _zz_flagNX;
         end
       end
       6'h11 : begin
-        if(!when_FpUnit_l512_1) begin
+        if(!when_FpUnit_l523_1) begin
           flagNX = _zz_flagNX_2;
         end
       end
       6'h12 : begin
-        if(!when_FpUnit_l512_2) begin
+        if(!when_FpUnit_l523_2) begin
           flagNX = _zz_flagNX_4;
         end
       end
       6'h13 : begin
-        if(!when_FpUnit_l512_3) begin
+        if(!when_FpUnit_l523_3) begin
           flagNX = _zz_flagNX_6;
         end
       end
       6'h14 : begin
-        if(!when_FpUnit_l536) begin
+        if(!when_FpUnit_l547) begin
           flagNX = ((_zz_flagNX_16 || _zz_flagNX_17) || _zz_flagNX_18);
         end
       end
       6'h15 : begin
-        if(!when_FpUnit_l536_1) begin
+        if(!when_FpUnit_l547_1) begin
           flagNX = ((_zz_flagNX_27 || _zz_flagNX_28) || _zz_flagNX_29);
         end
       end
       6'h16 : begin
-        if(!when_FpUnit_l536_2) begin
+        if(!when_FpUnit_l547_2) begin
           flagNX = ((_zz_flagNX_38 || _zz_flagNX_39) || _zz_flagNX_40);
         end
       end
       6'h17 : begin
-        if(!when_FpUnit_l536_3) begin
+        if(!when_FpUnit_l547_3) begin
           flagNX = ((_zz_flagNX_49 || _zz_flagNX_50) || _zz_flagNX_51);
         end
       end
       6'h1c : begin
-        if(!when_FpUnit_l342) begin
-          if(!when_FpUnit_l244) begin
-            if(!when_FpUnit_l308) begin
-              flagNX = _zz_flagUF_148;
+        if(!when_FpUnit_l346) begin
+          if(!when_FpUnit_l248) begin
+            if(!when_FpUnit_l312) begin
+              flagNX = _zz_flagUF_150;
             end
           end
         end
@@ -26329,27 +26357,36 @@ module FpUnit (
     endcase
   end
 
-  assign _zz_when_FpUnit_l243_1 = (_zz_when_FpUnit_l243 ^ 1'b0);
+  assign _zz_when_FpUnit_l247_1 = (_zz_when_FpUnit_l247 ^ 1'b0);
   assign _zz_when_FpUnit_l218_2 = ($signed(_zz_when_FpUnit_l218) < $signed(_zz_when_FpUnit_l218_1));
-  assign _zz_when_FpUnit_l88_3 = (_zz_when_FpUnit_l218_2 ? _zz_when_FpUnit_l243_1 : when_FpUnit_l519);
-  assign _zz_when_FpUnit_l88_4 = (_zz_when_FpUnit_l218_2 ? when_FpUnit_l519 : _zz_when_FpUnit_l243_1);
+  assign _zz_when_FpUnit_l88_3 = (_zz_when_FpUnit_l218_2 ? _zz_when_FpUnit_l247_1 : when_FpUnit_l530);
+  assign _zz_when_FpUnit_l88_4 = (_zz_when_FpUnit_l218_2 ? when_FpUnit_l530 : _zz_when_FpUnit_l247_1);
   assign _zz_when_FpUnit_l218_3 = (_zz_when_FpUnit_l218_2 ? _zz_when_FpUnit_l218_1 : _zz_when_FpUnit_l218);
   assign _zz_when_FpUnit_l88_5 = _zz__zz_when_FpUnit_l88_5[27:0];
+  assign _zz_when_FpUnit_l88_6 = _zz__zz_when_FpUnit_l88_6[27:0];
   assign _zz_when_FpUnit_l218_4 = _zz__zz_when_FpUnit_l218_4;
   assign when_FpUnit_l218 = (10'h01c <= _zz_when_FpUnit_l218_4);
   always @(*) begin
     if(when_FpUnit_l218) begin
-      _zz_when_FpUnit_l88_6 = 28'h0;
+      _zz_when_FpUnit_l88_7 = 28'h0;
     end else begin
-      _zz_when_FpUnit_l88_6 = _zz__zz_when_FpUnit_l88_6;
+      _zz_when_FpUnit_l88_7 = _zz__zz_when_FpUnit_l88_7;
     end
   end
 
-  assign _zz_when_FpUnit_l88_7 = (! (_zz_when_FpUnit_l88_3 == _zz_when_FpUnit_l88_4));
-  assign _zz_when_FpUnit_l88_8 = _zz_when_FpUnit_l88_6;
-  assign _zz_when_FpUnit_l88_9 = (_zz_when_FpUnit_l88_7 && (_zz_when_FpUnit_l88_5 < _zz_when_FpUnit_l88_8));
-  assign _zz_when_FpUnit_l88_10 = (_zz_when_FpUnit_l88_7 ? (_zz_when_FpUnit_l88_9 ? _zz__zz_when_FpUnit_l88_10 : _zz__zz_when_FpUnit_l88_10_1) : _zz__zz_when_FpUnit_l88_10_2);
-  assign _zz_res_1 = (_zz_when_FpUnit_l88_9 ? _zz_when_FpUnit_l88_4 : _zz_when_FpUnit_l88_3);
+  always @(*) begin
+    if(when_FpUnit_l218) begin
+      _zz_flagUF = (|_zz_when_FpUnit_l88_6);
+    end else begin
+      _zz_flagUF = (|(_zz_when_FpUnit_l88_6 & _zz__zz_flagUF));
+    end
+  end
+
+  assign _zz_when_FpUnit_l88_8 = (! (_zz_when_FpUnit_l88_3 == _zz_when_FpUnit_l88_4));
+  assign _zz_when_FpUnit_l88_9 = _zz_when_FpUnit_l88_7;
+  assign _zz_when_FpUnit_l88_10 = (_zz_when_FpUnit_l88_8 && (_zz_when_FpUnit_l88_5 < _zz_when_FpUnit_l88_9));
+  assign _zz_when_FpUnit_l88_11 = (_zz_when_FpUnit_l88_8 ? (_zz_when_FpUnit_l88_10 ? _zz__zz_when_FpUnit_l88_11 : _zz__zz_when_FpUnit_l88_11_1) : _zz__zz_when_FpUnit_l88_11_2);
+  assign _zz_res_1 = (_zz_when_FpUnit_l88_10 ? _zz_when_FpUnit_l88_4 : _zz_when_FpUnit_l88_3);
   always @(*) begin
     _zz_when_FpUnit_l95 = 5'h0;
     if(when_FpUnit_l88) begin
@@ -26438,103 +26475,103 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88 = _zz_when_FpUnit_l88_10[0];
-  assign when_FpUnit_l88_1 = _zz_when_FpUnit_l88_10[1];
-  assign when_FpUnit_l88_2 = _zz_when_FpUnit_l88_10[2];
-  assign when_FpUnit_l88_3 = _zz_when_FpUnit_l88_10[3];
-  assign when_FpUnit_l88_4 = _zz_when_FpUnit_l88_10[4];
-  assign when_FpUnit_l88_5 = _zz_when_FpUnit_l88_10[5];
-  assign when_FpUnit_l88_6 = _zz_when_FpUnit_l88_10[6];
-  assign when_FpUnit_l88_7 = _zz_when_FpUnit_l88_10[7];
-  assign when_FpUnit_l88_8 = _zz_when_FpUnit_l88_10[8];
-  assign when_FpUnit_l88_9 = _zz_when_FpUnit_l88_10[9];
-  assign when_FpUnit_l88_10 = _zz_when_FpUnit_l88_10[10];
-  assign when_FpUnit_l88_11 = _zz_when_FpUnit_l88_10[11];
-  assign when_FpUnit_l88_12 = _zz_when_FpUnit_l88_10[12];
-  assign when_FpUnit_l88_13 = _zz_when_FpUnit_l88_10[13];
-  assign when_FpUnit_l88_14 = _zz_when_FpUnit_l88_10[14];
-  assign when_FpUnit_l88_15 = _zz_when_FpUnit_l88_10[15];
-  assign when_FpUnit_l88_16 = _zz_when_FpUnit_l88_10[16];
-  assign when_FpUnit_l88_17 = _zz_when_FpUnit_l88_10[17];
-  assign when_FpUnit_l88_18 = _zz_when_FpUnit_l88_10[18];
-  assign when_FpUnit_l88_19 = _zz_when_FpUnit_l88_10[19];
-  assign when_FpUnit_l88_20 = _zz_when_FpUnit_l88_10[20];
-  assign when_FpUnit_l88_21 = _zz_when_FpUnit_l88_10[21];
-  assign when_FpUnit_l88_22 = _zz_when_FpUnit_l88_10[22];
-  assign when_FpUnit_l88_23 = _zz_when_FpUnit_l88_10[23];
-  assign when_FpUnit_l88_24 = _zz_when_FpUnit_l88_10[24];
-  assign when_FpUnit_l88_25 = _zz_when_FpUnit_l88_10[25];
-  assign when_FpUnit_l88_26 = _zz_when_FpUnit_l88_10[26];
-  assign when_FpUnit_l88_27 = _zz_when_FpUnit_l88_10[27];
+  assign when_FpUnit_l88 = _zz_when_FpUnit_l88_11[0];
+  assign when_FpUnit_l88_1 = _zz_when_FpUnit_l88_11[1];
+  assign when_FpUnit_l88_2 = _zz_when_FpUnit_l88_11[2];
+  assign when_FpUnit_l88_3 = _zz_when_FpUnit_l88_11[3];
+  assign when_FpUnit_l88_4 = _zz_when_FpUnit_l88_11[4];
+  assign when_FpUnit_l88_5 = _zz_when_FpUnit_l88_11[5];
+  assign when_FpUnit_l88_6 = _zz_when_FpUnit_l88_11[6];
+  assign when_FpUnit_l88_7 = _zz_when_FpUnit_l88_11[7];
+  assign when_FpUnit_l88_8 = _zz_when_FpUnit_l88_11[8];
+  assign when_FpUnit_l88_9 = _zz_when_FpUnit_l88_11[9];
+  assign when_FpUnit_l88_10 = _zz_when_FpUnit_l88_11[10];
+  assign when_FpUnit_l88_11 = _zz_when_FpUnit_l88_11[11];
+  assign when_FpUnit_l88_12 = _zz_when_FpUnit_l88_11[12];
+  assign when_FpUnit_l88_13 = _zz_when_FpUnit_l88_11[13];
+  assign when_FpUnit_l88_14 = _zz_when_FpUnit_l88_11[14];
+  assign when_FpUnit_l88_15 = _zz_when_FpUnit_l88_11[15];
+  assign when_FpUnit_l88_16 = _zz_when_FpUnit_l88_11[16];
+  assign when_FpUnit_l88_17 = _zz_when_FpUnit_l88_11[17];
+  assign when_FpUnit_l88_18 = _zz_when_FpUnit_l88_11[18];
+  assign when_FpUnit_l88_19 = _zz_when_FpUnit_l88_11[19];
+  assign when_FpUnit_l88_20 = _zz_when_FpUnit_l88_11[20];
+  assign when_FpUnit_l88_21 = _zz_when_FpUnit_l88_11[21];
+  assign when_FpUnit_l88_22 = _zz_when_FpUnit_l88_11[22];
+  assign when_FpUnit_l88_23 = _zz_when_FpUnit_l88_11[23];
+  assign when_FpUnit_l88_24 = _zz_when_FpUnit_l88_11[24];
+  assign when_FpUnit_l88_25 = _zz_when_FpUnit_l88_11[25];
+  assign when_FpUnit_l88_26 = _zz_when_FpUnit_l88_11[26];
+  assign when_FpUnit_l88_27 = _zz_when_FpUnit_l88_11[27];
   always @(*) begin
-    _zz_flagUF = 27'h0;
+    _zz_flagUF_1 = 27'h0;
     if(when_FpUnit_l94) begin
       if(when_FpUnit_l95) begin
-        _zz_flagUF = _zz__zz_flagUF;
+        _zz_flagUF_1 = _zz__zz_flagUF_1_1;
       end else begin
-        _zz_flagUF = _zz__zz_flagUF_3;
+        _zz_flagUF_1 = _zz__zz_flagUF_1_3;
       end
     end
   end
 
   always @(*) begin
-    _zz_flagUF_1 = 1'b0;
+    _zz_flagUF_2 = 1'b0;
     if(when_FpUnit_l94) begin
       if(when_FpUnit_l95) begin
-        _zz_flagUF_1 = (|(_zz_when_FpUnit_l88_10 & _zz__zz_flagUF_1_1));
+        _zz_flagUF_2 = (|(_zz_when_FpUnit_l88_11 & _zz__zz_flagUF_2_1));
       end else begin
-        _zz_flagUF_1 = 1'b0;
+        _zz_flagUF_2 = 1'b0;
       end
     end
   end
 
-  assign _zz_flagUF_2 = ($signed(_zz__zz_flagUF_2) + $signed(_zz__zz_flagUF_2_2));
-  assign when_FpUnit_l94 = (_zz_when_FpUnit_l88_10 != 28'h0);
+  assign _zz_flagUF_3 = ($signed(_zz__zz_flagUF_3_1) + $signed(_zz__zz_flagUF_3_3));
+  assign when_FpUnit_l94 = (_zz_when_FpUnit_l88_11 != 28'h0);
   assign when_FpUnit_l95 = (5'h1a < _zz_when_FpUnit_l95);
-  assign _zz_flagUF_3 = (_zz_when_FpUnit_l95 - 5'h1a);
-  assign when_FpUnit_l246 = (_zz_when_FpUnit_l88_10 == 28'h0);
-  assign _zz_flagUF_4 = _zz__zz_flagUF_4_1;
-  assign _zz_flagUF_5 = _zz_flagUF_4;
-  assign _zz_flagUF_6 = (_zz_flagUF_1 || (|(_zz_flagUF_4 & 29'h0)));
-  assign _zz_flagUF_7 = ($signed(_zz__zz_flagUF_7) < $signed(12'h001));
-  assign _zz_when_FpUnit_l147 = (_zz_flagUF_7 ? _zz__zz_when_FpUnit_l147 : 12'h0);
+  assign _zz_flagUF_4 = (_zz_when_FpUnit_l95 - 5'h1a);
+  assign when_FpUnit_l250 = (_zz_when_FpUnit_l88_11 == 28'h0);
+  assign _zz_flagUF_5 = _zz__zz_flagUF_5;
+  assign _zz_flagUF_6 = _zz_flagUF_5;
+  assign _zz_flagUF_7 = ((_zz_flagUF_2 || _zz_flagUF) || (|(_zz_flagUF_5 & 29'h0)));
+  assign _zz_flagUF_8 = ($signed(_zz__zz_flagUF_8) < $signed(12'h001));
+  assign _zz_when_FpUnit_l147 = (_zz_flagUF_8 ? _zz__zz_when_FpUnit_l147 : 12'h0);
   assign _zz_when_FpUnit_l150 = _zz_when_FpUnit_l147;
   assign when_FpUnit_l147 = ($signed(_zz_when_FpUnit_l147) <= $signed(12'h0));
   always @(*) begin
     if(when_FpUnit_l147) begin
-      _zz_flagUF_8 = _zz__zz_flagUF_8;
+      _zz_flagUF_9 = _zz__zz_flagUF_9;
     end else begin
       if(when_FpUnit_l150) begin
-        _zz_flagUF_8 = 27'h0;
+        _zz_flagUF_9 = 27'h0;
       end else begin
-        _zz_flagUF_8 = _zz__zz_flagUF_8_1;
+        _zz_flagUF_9 = _zz__zz_flagUF_9_1;
       end
     end
   end
 
   always @(*) begin
     if(when_FpUnit_l147) begin
-      _zz_flagUF_9 = _zz_flagUF_6;
+      _zz_flagUF_10 = _zz_flagUF_7;
     end else begin
       if(when_FpUnit_l150) begin
-        _zz_flagUF_9 = ((|_zz_flagUF_5) || _zz_flagUF_6);
+        _zz_flagUF_10 = ((|_zz_flagUF_6) || _zz_flagUF_7);
       end else begin
-        _zz_flagUF_9 = ((|(_zz_flagUF_5 & _zz__zz_flagUF_9)) || _zz_flagUF_6);
+        _zz_flagUF_10 = ((|(_zz_flagUF_6 & _zz__zz_flagUF_10)) || _zz_flagUF_7);
       end
     end
   end
 
   assign when_FpUnit_l150 = (12'h01b <= _zz_when_FpUnit_l150);
-  assign _zz_when_FpUnit_l186 = (_zz_flagUF_7 ? 12'hf82 : _zz_flagUF_2);
-  assign _zz_flagUF_10 = _zz_flagUF_8[2];
-  assign _zz_flagUF_11 = _zz_flagUF_8[1];
-  assign _zz_flagUF_12 = (_zz_flagUF_8[0] || _zz_flagUF_9);
-  assign _zz_when_FpUnit_l190 = _zz_flagUF_8[26 : 3];
+  assign _zz_when_FpUnit_l186 = (_zz_flagUF_8 ? 12'hf82 : _zz_flagUF_3);
+  assign _zz_flagUF_11 = _zz_flagUF_9[2];
+  assign _zz_flagUF_12 = _zz_flagUF_9[1];
+  assign _zz_flagUF_13 = (_zz_flagUF_9[0] || _zz_flagUF_10);
+  assign _zz_when_FpUnit_l190 = _zz_flagUF_9[26 : 3];
   assign _zz_when_FpUnit_l190_1 = (_zz__zz_when_FpUnit_l190_1 + _zz__zz_when_FpUnit_l190_1_2);
   assign _zz_when_FpUnit_l186_1 = _zz_when_FpUnit_l190_1[24];
   assign _zz_when_FpUnit_l190_2 = (_zz_when_FpUnit_l186_1 ? _zz__zz_when_FpUnit_l190_2 : _zz__zz_when_FpUnit_l190_2_1);
   assign _zz_when_FpUnit_l186_2 = ($signed(_zz__zz_when_FpUnit_l186_2) + $signed(12'h07f));
-  assign _zz_flagUF_13 = ((_zz_flagUF_10 || _zz_flagUF_11) || _zz_flagUF_12);
+  assign _zz_flagUF_14 = ((_zz_flagUF_11 || _zz_flagUF_12) || _zz_flagUF_13);
   assign when_FpUnit_l186 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_2));
   assign _zz_res_2 = {_zz_res_1,8'hff,23'h0};
   assign _zz_res_3 = {_zz_res_1,8'hfe,23'h7fffff};
@@ -26555,23 +26592,23 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l190 = (_zz_flagUF_7 && (_zz_when_FpUnit_l190_2 == 24'h0));
-  assign when_FpUnit_l192 = ((_zz_flagUF_7 && (_zz_when_FpUnit_l190_2 != 24'h0)) && (! _zz_when_FpUnit_l190_2[23]));
+  assign when_FpUnit_l190 = (_zz_flagUF_8 && (_zz_when_FpUnit_l190_2 == 24'h0));
+  assign when_FpUnit_l192 = ((_zz_flagUF_8 && (_zz_when_FpUnit_l190_2 != 24'h0)) && (! _zz_when_FpUnit_l190_2[23]));
   always @(*) begin
     _zz_res_5 = _zz_res_4;
-    if(when_FpUnit_l242) begin
+    if(when_FpUnit_l246) begin
       _zz_res_5 = 32'h7fc00000;
     end else begin
-      if(when_FpUnit_l243) begin
+      if(when_FpUnit_l247) begin
         _zz_res_5 = 32'h7fc00000;
       end else begin
-        if(when_FpUnit_l244) begin
-          _zz_res_5 = {when_FpUnit_l519,8'hff,23'h0};
+        if(when_FpUnit_l248) begin
+          _zz_res_5 = {when_FpUnit_l530,8'hff,23'h0};
         end else begin
-          if(when_FpUnit_l245) begin
-            _zz_res_5 = {_zz_when_FpUnit_l243_1,8'hff,23'h0};
+          if(when_FpUnit_l249) begin
+            _zz_res_5 = {_zz_when_FpUnit_l247_1,8'hff,23'h0};
           end else begin
-            if(when_FpUnit_l246) begin
+            if(when_FpUnit_l250) begin
               _zz_res_5 = {((io_rm == 3'b010) ? 1'b1 : 1'b0),8'h0,23'h0};
             end
           end
@@ -26580,29 +26617,38 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l242 = (when_FpUnit_l342 || when_FpUnit_l431);
-  assign when_FpUnit_l243 = ((when_FpUnit_l244 && when_FpUnit_l245) && (when_FpUnit_l519 != _zz_when_FpUnit_l243_1));
-  assign _zz_when_FpUnit_l243_2 = (_zz_when_FpUnit_l243 ^ 1'b1);
+  assign when_FpUnit_l246 = (when_FpUnit_l346 || when_FpUnit_l435);
+  assign when_FpUnit_l247 = ((when_FpUnit_l248 && when_FpUnit_l249) && (when_FpUnit_l530 != _zz_when_FpUnit_l247_1));
+  assign _zz_when_FpUnit_l247_2 = (_zz_when_FpUnit_l247 ^ 1'b1);
   assign _zz_when_FpUnit_l218_5 = ($signed(_zz_when_FpUnit_l218) < $signed(_zz_when_FpUnit_l218_1));
-  assign _zz_when_FpUnit_l88_11 = (_zz_when_FpUnit_l218_5 ? _zz_when_FpUnit_l243_2 : when_FpUnit_l519);
-  assign _zz_when_FpUnit_l88_12 = (_zz_when_FpUnit_l218_5 ? when_FpUnit_l519 : _zz_when_FpUnit_l243_2);
+  assign _zz_when_FpUnit_l88_12 = (_zz_when_FpUnit_l218_5 ? _zz_when_FpUnit_l247_2 : when_FpUnit_l530);
+  assign _zz_when_FpUnit_l88_13 = (_zz_when_FpUnit_l218_5 ? when_FpUnit_l530 : _zz_when_FpUnit_l247_2);
   assign _zz_when_FpUnit_l218_6 = (_zz_when_FpUnit_l218_5 ? _zz_when_FpUnit_l218_1 : _zz_when_FpUnit_l218);
-  assign _zz_when_FpUnit_l88_13 = _zz__zz_when_FpUnit_l88_13[27:0];
+  assign _zz_when_FpUnit_l88_14 = _zz__zz_when_FpUnit_l88_14[27:0];
+  assign _zz_when_FpUnit_l88_15 = _zz__zz_when_FpUnit_l88_15[27:0];
   assign _zz_when_FpUnit_l218_7 = _zz__zz_when_FpUnit_l218_7;
   assign when_FpUnit_l218_1 = (10'h01c <= _zz_when_FpUnit_l218_7);
   always @(*) begin
     if(when_FpUnit_l218_1) begin
-      _zz_when_FpUnit_l88_14 = 28'h0;
+      _zz_when_FpUnit_l88_16 = 28'h0;
     end else begin
-      _zz_when_FpUnit_l88_14 = _zz__zz_when_FpUnit_l88_14;
+      _zz_when_FpUnit_l88_16 = _zz__zz_when_FpUnit_l88_16;
     end
   end
 
-  assign _zz_when_FpUnit_l88_15 = (! (_zz_when_FpUnit_l88_11 == _zz_when_FpUnit_l88_12));
-  assign _zz_when_FpUnit_l88_16 = _zz_when_FpUnit_l88_14;
-  assign _zz_when_FpUnit_l88_17 = (_zz_when_FpUnit_l88_15 && (_zz_when_FpUnit_l88_13 < _zz_when_FpUnit_l88_16));
-  assign _zz_when_FpUnit_l88_18 = (_zz_when_FpUnit_l88_15 ? (_zz_when_FpUnit_l88_17 ? _zz__zz_when_FpUnit_l88_18 : _zz__zz_when_FpUnit_l88_18_1) : _zz__zz_when_FpUnit_l88_18_2);
-  assign _zz_res_6 = (_zz_when_FpUnit_l88_17 ? _zz_when_FpUnit_l88_12 : _zz_when_FpUnit_l88_11);
+  always @(*) begin
+    if(when_FpUnit_l218_1) begin
+      _zz_flagUF_15 = (|_zz_when_FpUnit_l88_15);
+    end else begin
+      _zz_flagUF_15 = (|(_zz_when_FpUnit_l88_15 & _zz__zz_flagUF_15));
+    end
+  end
+
+  assign _zz_when_FpUnit_l88_17 = (! (_zz_when_FpUnit_l88_12 == _zz_when_FpUnit_l88_13));
+  assign _zz_when_FpUnit_l88_18 = _zz_when_FpUnit_l88_16;
+  assign _zz_when_FpUnit_l88_19 = (_zz_when_FpUnit_l88_17 && (_zz_when_FpUnit_l88_14 < _zz_when_FpUnit_l88_18));
+  assign _zz_when_FpUnit_l88_20 = (_zz_when_FpUnit_l88_17 ? (_zz_when_FpUnit_l88_19 ? _zz__zz_when_FpUnit_l88_20 : _zz__zz_when_FpUnit_l88_20_1) : _zz__zz_when_FpUnit_l88_20_2);
+  assign _zz_res_6 = (_zz_when_FpUnit_l88_19 ? _zz_when_FpUnit_l88_13 : _zz_when_FpUnit_l88_12);
   always @(*) begin
     _zz_when_FpUnit_l95_1 = 5'h0;
     if(when_FpUnit_l88_28) begin
@@ -26691,103 +26737,103 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88_28 = _zz_when_FpUnit_l88_18[0];
-  assign when_FpUnit_l88_29 = _zz_when_FpUnit_l88_18[1];
-  assign when_FpUnit_l88_30 = _zz_when_FpUnit_l88_18[2];
-  assign when_FpUnit_l88_31 = _zz_when_FpUnit_l88_18[3];
-  assign when_FpUnit_l88_32 = _zz_when_FpUnit_l88_18[4];
-  assign when_FpUnit_l88_33 = _zz_when_FpUnit_l88_18[5];
-  assign when_FpUnit_l88_34 = _zz_when_FpUnit_l88_18[6];
-  assign when_FpUnit_l88_35 = _zz_when_FpUnit_l88_18[7];
-  assign when_FpUnit_l88_36 = _zz_when_FpUnit_l88_18[8];
-  assign when_FpUnit_l88_37 = _zz_when_FpUnit_l88_18[9];
-  assign when_FpUnit_l88_38 = _zz_when_FpUnit_l88_18[10];
-  assign when_FpUnit_l88_39 = _zz_when_FpUnit_l88_18[11];
-  assign when_FpUnit_l88_40 = _zz_when_FpUnit_l88_18[12];
-  assign when_FpUnit_l88_41 = _zz_when_FpUnit_l88_18[13];
-  assign when_FpUnit_l88_42 = _zz_when_FpUnit_l88_18[14];
-  assign when_FpUnit_l88_43 = _zz_when_FpUnit_l88_18[15];
-  assign when_FpUnit_l88_44 = _zz_when_FpUnit_l88_18[16];
-  assign when_FpUnit_l88_45 = _zz_when_FpUnit_l88_18[17];
-  assign when_FpUnit_l88_46 = _zz_when_FpUnit_l88_18[18];
-  assign when_FpUnit_l88_47 = _zz_when_FpUnit_l88_18[19];
-  assign when_FpUnit_l88_48 = _zz_when_FpUnit_l88_18[20];
-  assign when_FpUnit_l88_49 = _zz_when_FpUnit_l88_18[21];
-  assign when_FpUnit_l88_50 = _zz_when_FpUnit_l88_18[22];
-  assign when_FpUnit_l88_51 = _zz_when_FpUnit_l88_18[23];
-  assign when_FpUnit_l88_52 = _zz_when_FpUnit_l88_18[24];
-  assign when_FpUnit_l88_53 = _zz_when_FpUnit_l88_18[25];
-  assign when_FpUnit_l88_54 = _zz_when_FpUnit_l88_18[26];
-  assign when_FpUnit_l88_55 = _zz_when_FpUnit_l88_18[27];
+  assign when_FpUnit_l88_28 = _zz_when_FpUnit_l88_20[0];
+  assign when_FpUnit_l88_29 = _zz_when_FpUnit_l88_20[1];
+  assign when_FpUnit_l88_30 = _zz_when_FpUnit_l88_20[2];
+  assign when_FpUnit_l88_31 = _zz_when_FpUnit_l88_20[3];
+  assign when_FpUnit_l88_32 = _zz_when_FpUnit_l88_20[4];
+  assign when_FpUnit_l88_33 = _zz_when_FpUnit_l88_20[5];
+  assign when_FpUnit_l88_34 = _zz_when_FpUnit_l88_20[6];
+  assign when_FpUnit_l88_35 = _zz_when_FpUnit_l88_20[7];
+  assign when_FpUnit_l88_36 = _zz_when_FpUnit_l88_20[8];
+  assign when_FpUnit_l88_37 = _zz_when_FpUnit_l88_20[9];
+  assign when_FpUnit_l88_38 = _zz_when_FpUnit_l88_20[10];
+  assign when_FpUnit_l88_39 = _zz_when_FpUnit_l88_20[11];
+  assign when_FpUnit_l88_40 = _zz_when_FpUnit_l88_20[12];
+  assign when_FpUnit_l88_41 = _zz_when_FpUnit_l88_20[13];
+  assign when_FpUnit_l88_42 = _zz_when_FpUnit_l88_20[14];
+  assign when_FpUnit_l88_43 = _zz_when_FpUnit_l88_20[15];
+  assign when_FpUnit_l88_44 = _zz_when_FpUnit_l88_20[16];
+  assign when_FpUnit_l88_45 = _zz_when_FpUnit_l88_20[17];
+  assign when_FpUnit_l88_46 = _zz_when_FpUnit_l88_20[18];
+  assign when_FpUnit_l88_47 = _zz_when_FpUnit_l88_20[19];
+  assign when_FpUnit_l88_48 = _zz_when_FpUnit_l88_20[20];
+  assign when_FpUnit_l88_49 = _zz_when_FpUnit_l88_20[21];
+  assign when_FpUnit_l88_50 = _zz_when_FpUnit_l88_20[22];
+  assign when_FpUnit_l88_51 = _zz_when_FpUnit_l88_20[23];
+  assign when_FpUnit_l88_52 = _zz_when_FpUnit_l88_20[24];
+  assign when_FpUnit_l88_53 = _zz_when_FpUnit_l88_20[25];
+  assign when_FpUnit_l88_54 = _zz_when_FpUnit_l88_20[26];
+  assign when_FpUnit_l88_55 = _zz_when_FpUnit_l88_20[27];
   always @(*) begin
-    _zz_flagUF_14 = 27'h0;
+    _zz_flagUF_16 = 27'h0;
     if(when_FpUnit_l94_1) begin
       if(when_FpUnit_l95_1) begin
-        _zz_flagUF_14 = _zz__zz_flagUF_14;
+        _zz_flagUF_16 = _zz__zz_flagUF_16;
       end else begin
-        _zz_flagUF_14 = _zz__zz_flagUF_14_2;
+        _zz_flagUF_16 = _zz__zz_flagUF_16_2;
       end
     end
   end
 
   always @(*) begin
-    _zz_flagUF_15 = 1'b0;
+    _zz_flagUF_17 = 1'b0;
     if(when_FpUnit_l94_1) begin
       if(when_FpUnit_l95_1) begin
-        _zz_flagUF_15 = (|(_zz_when_FpUnit_l88_18 & _zz__zz_flagUF_15));
+        _zz_flagUF_17 = (|(_zz_when_FpUnit_l88_20 & _zz__zz_flagUF_17));
       end else begin
-        _zz_flagUF_15 = 1'b0;
+        _zz_flagUF_17 = 1'b0;
       end
     end
   end
 
-  assign _zz_flagUF_16 = ($signed(_zz__zz_flagUF_16) + $signed(_zz__zz_flagUF_16_2));
-  assign when_FpUnit_l94_1 = (_zz_when_FpUnit_l88_18 != 28'h0);
+  assign _zz_flagUF_18 = ($signed(_zz__zz_flagUF_18) + $signed(_zz__zz_flagUF_18_2));
+  assign when_FpUnit_l94_1 = (_zz_when_FpUnit_l88_20 != 28'h0);
   assign when_FpUnit_l95_1 = (5'h1a < _zz_when_FpUnit_l95_1);
-  assign _zz_flagUF_17 = (_zz_when_FpUnit_l95_1 - 5'h1a);
-  assign when_FpUnit_l246_1 = (_zz_when_FpUnit_l88_18 == 28'h0);
-  assign _zz_flagUF_18 = _zz__zz_flagUF_18;
-  assign _zz_flagUF_19 = _zz_flagUF_18;
-  assign _zz_flagUF_20 = (_zz_flagUF_15 || (|(_zz_flagUF_18 & 29'h0)));
-  assign _zz_flagUF_21 = ($signed(_zz__zz_flagUF_21) < $signed(12'h001));
-  assign _zz_when_FpUnit_l147_1 = (_zz_flagUF_21 ? _zz__zz_when_FpUnit_l147_1 : 12'h0);
+  assign _zz_flagUF_19 = (_zz_when_FpUnit_l95_1 - 5'h1a);
+  assign when_FpUnit_l250_1 = (_zz_when_FpUnit_l88_20 == 28'h0);
+  assign _zz_flagUF_20 = _zz__zz_flagUF_20;
+  assign _zz_flagUF_21 = _zz_flagUF_20;
+  assign _zz_flagUF_22 = ((_zz_flagUF_17 || _zz_flagUF_15) || (|(_zz_flagUF_20 & 29'h0)));
+  assign _zz_flagUF_23 = ($signed(_zz__zz_flagUF_23) < $signed(12'h001));
+  assign _zz_when_FpUnit_l147_1 = (_zz_flagUF_23 ? _zz__zz_when_FpUnit_l147_1 : 12'h0);
   assign _zz_when_FpUnit_l150_1 = _zz_when_FpUnit_l147_1;
   assign when_FpUnit_l147_1 = ($signed(_zz_when_FpUnit_l147_1) <= $signed(12'h0));
   always @(*) begin
     if(when_FpUnit_l147_1) begin
-      _zz_flagUF_22 = _zz__zz_flagUF_22;
+      _zz_flagUF_24 = _zz__zz_flagUF_24;
     end else begin
       if(when_FpUnit_l150_1) begin
-        _zz_flagUF_22 = 27'h0;
+        _zz_flagUF_24 = 27'h0;
       end else begin
-        _zz_flagUF_22 = _zz__zz_flagUF_22_1;
+        _zz_flagUF_24 = _zz__zz_flagUF_24_1;
       end
     end
   end
 
   always @(*) begin
     if(when_FpUnit_l147_1) begin
-      _zz_flagUF_23 = _zz_flagUF_20;
+      _zz_flagUF_25 = _zz_flagUF_22;
     end else begin
       if(when_FpUnit_l150_1) begin
-        _zz_flagUF_23 = ((|_zz_flagUF_19) || _zz_flagUF_20);
+        _zz_flagUF_25 = ((|_zz_flagUF_21) || _zz_flagUF_22);
       end else begin
-        _zz_flagUF_23 = ((|(_zz_flagUF_19 & _zz__zz_flagUF_23)) || _zz_flagUF_20);
+        _zz_flagUF_25 = ((|(_zz_flagUF_21 & _zz__zz_flagUF_25)) || _zz_flagUF_22);
       end
     end
   end
 
   assign when_FpUnit_l150_1 = (12'h01b <= _zz_when_FpUnit_l150_1);
-  assign _zz_when_FpUnit_l186_3 = (_zz_flagUF_21 ? 12'hf82 : _zz_flagUF_16);
-  assign _zz_flagUF_24 = _zz_flagUF_22[2];
-  assign _zz_flagUF_25 = _zz_flagUF_22[1];
-  assign _zz_flagUF_26 = (_zz_flagUF_22[0] || _zz_flagUF_23);
-  assign _zz_when_FpUnit_l190_3 = _zz_flagUF_22[26 : 3];
+  assign _zz_when_FpUnit_l186_3 = (_zz_flagUF_23 ? 12'hf82 : _zz_flagUF_18);
+  assign _zz_flagUF_26 = _zz_flagUF_24[2];
+  assign _zz_flagUF_27 = _zz_flagUF_24[1];
+  assign _zz_flagUF_28 = (_zz_flagUF_24[0] || _zz_flagUF_25);
+  assign _zz_when_FpUnit_l190_3 = _zz_flagUF_24[26 : 3];
   assign _zz_when_FpUnit_l190_4 = (_zz__zz_when_FpUnit_l190_4 + _zz__zz_when_FpUnit_l190_4_2);
   assign _zz_when_FpUnit_l186_4 = _zz_when_FpUnit_l190_4[24];
   assign _zz_when_FpUnit_l190_5 = (_zz_when_FpUnit_l186_4 ? _zz__zz_when_FpUnit_l190_5 : _zz__zz_when_FpUnit_l190_5_1);
   assign _zz_when_FpUnit_l186_5 = ($signed(_zz__zz_when_FpUnit_l186_5) + $signed(12'h07f));
-  assign _zz_flagUF_27 = ((_zz_flagUF_24 || _zz_flagUF_25) || _zz_flagUF_26);
+  assign _zz_flagUF_29 = ((_zz_flagUF_26 || _zz_flagUF_27) || _zz_flagUF_28);
   assign when_FpUnit_l186_1 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_5));
   assign _zz_res_7 = {_zz_res_6,8'hff,23'h0};
   assign _zz_res_8 = {_zz_res_6,8'hfe,23'h7fffff};
@@ -26808,23 +26854,23 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l190_1 = (_zz_flagUF_21 && (_zz_when_FpUnit_l190_5 == 24'h0));
-  assign when_FpUnit_l192_1 = ((_zz_flagUF_21 && (_zz_when_FpUnit_l190_5 != 24'h0)) && (! _zz_when_FpUnit_l190_5[23]));
+  assign when_FpUnit_l190_1 = (_zz_flagUF_23 && (_zz_when_FpUnit_l190_5 == 24'h0));
+  assign when_FpUnit_l192_1 = ((_zz_flagUF_23 && (_zz_when_FpUnit_l190_5 != 24'h0)) && (! _zz_when_FpUnit_l190_5[23]));
   always @(*) begin
     _zz_res_10 = _zz_res_9;
-    if(when_FpUnit_l242_1) begin
+    if(when_FpUnit_l246_1) begin
       _zz_res_10 = 32'h7fc00000;
     end else begin
-      if(when_FpUnit_l243_1) begin
+      if(when_FpUnit_l247_1) begin
         _zz_res_10 = 32'h7fc00000;
       end else begin
-        if(when_FpUnit_l244) begin
-          _zz_res_10 = {when_FpUnit_l519,8'hff,23'h0};
+        if(when_FpUnit_l248) begin
+          _zz_res_10 = {when_FpUnit_l530,8'hff,23'h0};
         end else begin
-          if(when_FpUnit_l245) begin
-            _zz_res_10 = {_zz_when_FpUnit_l243_2,8'hff,23'h0};
+          if(when_FpUnit_l249) begin
+            _zz_res_10 = {_zz_when_FpUnit_l247_2,8'hff,23'h0};
           end else begin
-            if(when_FpUnit_l246_1) begin
+            if(when_FpUnit_l250_1) begin
               _zz_res_10 = {((io_rm == 3'b010) ? 1'b1 : 1'b0),8'h0,23'h0};
             end
           end
@@ -26833,10 +26879,10 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l242_1 = (when_FpUnit_l342 || when_FpUnit_l431);
-  assign when_FpUnit_l243_1 = ((when_FpUnit_l244 && when_FpUnit_l245) && (when_FpUnit_l519 != _zz_when_FpUnit_l243_2));
-  assign _zz_res_11 = (when_FpUnit_l519 ^ _zz_when_FpUnit_l243);
-  assign _zz_when_FpUnit_l88_19 = (_zz_when_FpUnit_l88 * _zz_when_FpUnit_l88_1);
+  assign when_FpUnit_l246_1 = (when_FpUnit_l346 || when_FpUnit_l435);
+  assign when_FpUnit_l247_1 = ((when_FpUnit_l248 && when_FpUnit_l249) && (when_FpUnit_l530 != _zz_when_FpUnit_l247_2));
+  assign _zz_res_11 = (when_FpUnit_l530 ^ _zz_when_FpUnit_l247);
+  assign _zz_when_FpUnit_l88_21 = (_zz_when_FpUnit_l88 * _zz_when_FpUnit_l88_1);
   always @(*) begin
     _zz_when_FpUnit_l95_2 = 6'h0;
     if(when_FpUnit_l88_56) begin
@@ -26985,122 +27031,122 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88_56 = _zz_when_FpUnit_l88_19[0];
-  assign when_FpUnit_l88_57 = _zz_when_FpUnit_l88_19[1];
-  assign when_FpUnit_l88_58 = _zz_when_FpUnit_l88_19[2];
-  assign when_FpUnit_l88_59 = _zz_when_FpUnit_l88_19[3];
-  assign when_FpUnit_l88_60 = _zz_when_FpUnit_l88_19[4];
-  assign when_FpUnit_l88_61 = _zz_when_FpUnit_l88_19[5];
-  assign when_FpUnit_l88_62 = _zz_when_FpUnit_l88_19[6];
-  assign when_FpUnit_l88_63 = _zz_when_FpUnit_l88_19[7];
-  assign when_FpUnit_l88_64 = _zz_when_FpUnit_l88_19[8];
-  assign when_FpUnit_l88_65 = _zz_when_FpUnit_l88_19[9];
-  assign when_FpUnit_l88_66 = _zz_when_FpUnit_l88_19[10];
-  assign when_FpUnit_l88_67 = _zz_when_FpUnit_l88_19[11];
-  assign when_FpUnit_l88_68 = _zz_when_FpUnit_l88_19[12];
-  assign when_FpUnit_l88_69 = _zz_when_FpUnit_l88_19[13];
-  assign when_FpUnit_l88_70 = _zz_when_FpUnit_l88_19[14];
-  assign when_FpUnit_l88_71 = _zz_when_FpUnit_l88_19[15];
-  assign when_FpUnit_l88_72 = _zz_when_FpUnit_l88_19[16];
-  assign when_FpUnit_l88_73 = _zz_when_FpUnit_l88_19[17];
-  assign when_FpUnit_l88_74 = _zz_when_FpUnit_l88_19[18];
-  assign when_FpUnit_l88_75 = _zz_when_FpUnit_l88_19[19];
-  assign when_FpUnit_l88_76 = _zz_when_FpUnit_l88_19[20];
-  assign when_FpUnit_l88_77 = _zz_when_FpUnit_l88_19[21];
-  assign when_FpUnit_l88_78 = _zz_when_FpUnit_l88_19[22];
-  assign when_FpUnit_l88_79 = _zz_when_FpUnit_l88_19[23];
-  assign when_FpUnit_l88_80 = _zz_when_FpUnit_l88_19[24];
-  assign when_FpUnit_l88_81 = _zz_when_FpUnit_l88_19[25];
-  assign when_FpUnit_l88_82 = _zz_when_FpUnit_l88_19[26];
-  assign when_FpUnit_l88_83 = _zz_when_FpUnit_l88_19[27];
-  assign when_FpUnit_l88_84 = _zz_when_FpUnit_l88_19[28];
-  assign when_FpUnit_l88_85 = _zz_when_FpUnit_l88_19[29];
-  assign when_FpUnit_l88_86 = _zz_when_FpUnit_l88_19[30];
-  assign when_FpUnit_l88_87 = _zz_when_FpUnit_l88_19[31];
-  assign when_FpUnit_l88_88 = _zz_when_FpUnit_l88_19[32];
-  assign when_FpUnit_l88_89 = _zz_when_FpUnit_l88_19[33];
-  assign when_FpUnit_l88_90 = _zz_when_FpUnit_l88_19[34];
-  assign when_FpUnit_l88_91 = _zz_when_FpUnit_l88_19[35];
-  assign when_FpUnit_l88_92 = _zz_when_FpUnit_l88_19[36];
-  assign when_FpUnit_l88_93 = _zz_when_FpUnit_l88_19[37];
-  assign when_FpUnit_l88_94 = _zz_when_FpUnit_l88_19[38];
-  assign when_FpUnit_l88_95 = _zz_when_FpUnit_l88_19[39];
-  assign when_FpUnit_l88_96 = _zz_when_FpUnit_l88_19[40];
-  assign when_FpUnit_l88_97 = _zz_when_FpUnit_l88_19[41];
-  assign when_FpUnit_l88_98 = _zz_when_FpUnit_l88_19[42];
-  assign when_FpUnit_l88_99 = _zz_when_FpUnit_l88_19[43];
-  assign when_FpUnit_l88_100 = _zz_when_FpUnit_l88_19[44];
-  assign when_FpUnit_l88_101 = _zz_when_FpUnit_l88_19[45];
-  assign when_FpUnit_l88_102 = _zz_when_FpUnit_l88_19[46];
-  assign when_FpUnit_l88_103 = _zz_when_FpUnit_l88_19[47];
+  assign when_FpUnit_l88_56 = _zz_when_FpUnit_l88_21[0];
+  assign when_FpUnit_l88_57 = _zz_when_FpUnit_l88_21[1];
+  assign when_FpUnit_l88_58 = _zz_when_FpUnit_l88_21[2];
+  assign when_FpUnit_l88_59 = _zz_when_FpUnit_l88_21[3];
+  assign when_FpUnit_l88_60 = _zz_when_FpUnit_l88_21[4];
+  assign when_FpUnit_l88_61 = _zz_when_FpUnit_l88_21[5];
+  assign when_FpUnit_l88_62 = _zz_when_FpUnit_l88_21[6];
+  assign when_FpUnit_l88_63 = _zz_when_FpUnit_l88_21[7];
+  assign when_FpUnit_l88_64 = _zz_when_FpUnit_l88_21[8];
+  assign when_FpUnit_l88_65 = _zz_when_FpUnit_l88_21[9];
+  assign when_FpUnit_l88_66 = _zz_when_FpUnit_l88_21[10];
+  assign when_FpUnit_l88_67 = _zz_when_FpUnit_l88_21[11];
+  assign when_FpUnit_l88_68 = _zz_when_FpUnit_l88_21[12];
+  assign when_FpUnit_l88_69 = _zz_when_FpUnit_l88_21[13];
+  assign when_FpUnit_l88_70 = _zz_when_FpUnit_l88_21[14];
+  assign when_FpUnit_l88_71 = _zz_when_FpUnit_l88_21[15];
+  assign when_FpUnit_l88_72 = _zz_when_FpUnit_l88_21[16];
+  assign when_FpUnit_l88_73 = _zz_when_FpUnit_l88_21[17];
+  assign when_FpUnit_l88_74 = _zz_when_FpUnit_l88_21[18];
+  assign when_FpUnit_l88_75 = _zz_when_FpUnit_l88_21[19];
+  assign when_FpUnit_l88_76 = _zz_when_FpUnit_l88_21[20];
+  assign when_FpUnit_l88_77 = _zz_when_FpUnit_l88_21[21];
+  assign when_FpUnit_l88_78 = _zz_when_FpUnit_l88_21[22];
+  assign when_FpUnit_l88_79 = _zz_when_FpUnit_l88_21[23];
+  assign when_FpUnit_l88_80 = _zz_when_FpUnit_l88_21[24];
+  assign when_FpUnit_l88_81 = _zz_when_FpUnit_l88_21[25];
+  assign when_FpUnit_l88_82 = _zz_when_FpUnit_l88_21[26];
+  assign when_FpUnit_l88_83 = _zz_when_FpUnit_l88_21[27];
+  assign when_FpUnit_l88_84 = _zz_when_FpUnit_l88_21[28];
+  assign when_FpUnit_l88_85 = _zz_when_FpUnit_l88_21[29];
+  assign when_FpUnit_l88_86 = _zz_when_FpUnit_l88_21[30];
+  assign when_FpUnit_l88_87 = _zz_when_FpUnit_l88_21[31];
+  assign when_FpUnit_l88_88 = _zz_when_FpUnit_l88_21[32];
+  assign when_FpUnit_l88_89 = _zz_when_FpUnit_l88_21[33];
+  assign when_FpUnit_l88_90 = _zz_when_FpUnit_l88_21[34];
+  assign when_FpUnit_l88_91 = _zz_when_FpUnit_l88_21[35];
+  assign when_FpUnit_l88_92 = _zz_when_FpUnit_l88_21[36];
+  assign when_FpUnit_l88_93 = _zz_when_FpUnit_l88_21[37];
+  assign when_FpUnit_l88_94 = _zz_when_FpUnit_l88_21[38];
+  assign when_FpUnit_l88_95 = _zz_when_FpUnit_l88_21[39];
+  assign when_FpUnit_l88_96 = _zz_when_FpUnit_l88_21[40];
+  assign when_FpUnit_l88_97 = _zz_when_FpUnit_l88_21[41];
+  assign when_FpUnit_l88_98 = _zz_when_FpUnit_l88_21[42];
+  assign when_FpUnit_l88_99 = _zz_when_FpUnit_l88_21[43];
+  assign when_FpUnit_l88_100 = _zz_when_FpUnit_l88_21[44];
+  assign when_FpUnit_l88_101 = _zz_when_FpUnit_l88_21[45];
+  assign when_FpUnit_l88_102 = _zz_when_FpUnit_l88_21[46];
+  assign when_FpUnit_l88_103 = _zz_when_FpUnit_l88_21[47];
   always @(*) begin
-    _zz_flagUF_28 = 27'h0;
+    _zz_flagUF_30 = 27'h0;
     if(when_FpUnit_l94_2) begin
       if(when_FpUnit_l95_2) begin
-        _zz_flagUF_28 = _zz__zz_flagUF_28;
+        _zz_flagUF_30 = _zz__zz_flagUF_30;
       end else begin
-        _zz_flagUF_28 = _zz__zz_flagUF_28_2;
+        _zz_flagUF_30 = _zz__zz_flagUF_30_2;
       end
     end
   end
 
   always @(*) begin
-    _zz_flagUF_29 = 1'b0;
+    _zz_flagUF_31 = 1'b0;
     if(when_FpUnit_l94_2) begin
       if(when_FpUnit_l95_2) begin
-        _zz_flagUF_29 = (|(_zz_when_FpUnit_l88_19 & _zz__zz_flagUF_29));
+        _zz_flagUF_31 = (|(_zz_when_FpUnit_l88_21 & _zz__zz_flagUF_31));
       end else begin
-        _zz_flagUF_29 = 1'b0;
+        _zz_flagUF_31 = 1'b0;
       end
     end
   end
 
-  assign _zz_flagUF_30 = ($signed(_zz__zz_flagUF_30) + $signed(_zz__zz_flagUF_30_2));
-  assign when_FpUnit_l94_2 = (_zz_when_FpUnit_l88_19 != 48'h0);
+  assign _zz_flagUF_32 = ($signed(_zz__zz_flagUF_32) + $signed(_zz__zz_flagUF_32_2));
+  assign when_FpUnit_l94_2 = (_zz_when_FpUnit_l88_21 != 48'h0);
   assign when_FpUnit_l95_2 = (6'h1a < _zz_when_FpUnit_l95_2);
-  assign _zz_flagUF_31 = (_zz_when_FpUnit_l95_2 - 6'h1a);
-  assign _zz_flagUF_32 = _zz__zz_flagUF_32;
-  assign _zz_flagUF_33 = _zz_flagUF_32;
-  assign _zz_flagUF_34 = (_zz_flagUF_29 || (|(_zz_flagUF_32 & 29'h0)));
-  assign _zz_flagUF_35 = ($signed(_zz__zz_flagUF_35) < $signed(12'h001));
-  assign _zz_when_FpUnit_l147_2 = (_zz_flagUF_35 ? _zz__zz_when_FpUnit_l147_2 : 12'h0);
+  assign _zz_flagUF_33 = (_zz_when_FpUnit_l95_2 - 6'h1a);
+  assign _zz_flagUF_34 = _zz__zz_flagUF_34;
+  assign _zz_flagUF_35 = _zz_flagUF_34;
+  assign _zz_flagUF_36 = (_zz_flagUF_31 || (|(_zz_flagUF_34 & 29'h0)));
+  assign _zz_flagUF_37 = ($signed(_zz__zz_flagUF_37) < $signed(12'h001));
+  assign _zz_when_FpUnit_l147_2 = (_zz_flagUF_37 ? _zz__zz_when_FpUnit_l147_2 : 12'h0);
   assign _zz_when_FpUnit_l150_2 = _zz_when_FpUnit_l147_2;
   assign when_FpUnit_l147_2 = ($signed(_zz_when_FpUnit_l147_2) <= $signed(12'h0));
   always @(*) begin
     if(when_FpUnit_l147_2) begin
-      _zz_flagUF_36 = _zz__zz_flagUF_36;
+      _zz_flagUF_38 = _zz__zz_flagUF_38;
     end else begin
       if(when_FpUnit_l150_2) begin
-        _zz_flagUF_36 = 27'h0;
+        _zz_flagUF_38 = 27'h0;
       end else begin
-        _zz_flagUF_36 = _zz__zz_flagUF_36_1;
+        _zz_flagUF_38 = _zz__zz_flagUF_38_1;
       end
     end
   end
 
   always @(*) begin
     if(when_FpUnit_l147_2) begin
-      _zz_flagUF_37 = _zz_flagUF_34;
+      _zz_flagUF_39 = _zz_flagUF_36;
     end else begin
       if(when_FpUnit_l150_2) begin
-        _zz_flagUF_37 = ((|_zz_flagUF_33) || _zz_flagUF_34);
+        _zz_flagUF_39 = ((|_zz_flagUF_35) || _zz_flagUF_36);
       end else begin
-        _zz_flagUF_37 = ((|(_zz_flagUF_33 & _zz__zz_flagUF_37)) || _zz_flagUF_34);
+        _zz_flagUF_39 = ((|(_zz_flagUF_35 & _zz__zz_flagUF_39)) || _zz_flagUF_36);
       end
     end
   end
 
   assign when_FpUnit_l150_2 = (12'h01b <= _zz_when_FpUnit_l150_2);
-  assign _zz_when_FpUnit_l186_6 = (_zz_flagUF_35 ? 12'hf82 : _zz_flagUF_30);
-  assign _zz_flagUF_38 = _zz_flagUF_36[2];
-  assign _zz_flagUF_39 = _zz_flagUF_36[1];
-  assign _zz_flagUF_40 = (_zz_flagUF_36[0] || _zz_flagUF_37);
-  assign _zz_when_FpUnit_l190_6 = _zz_flagUF_36[26 : 3];
+  assign _zz_when_FpUnit_l186_6 = (_zz_flagUF_37 ? 12'hf82 : _zz_flagUF_32);
+  assign _zz_flagUF_40 = _zz_flagUF_38[2];
+  assign _zz_flagUF_41 = _zz_flagUF_38[1];
+  assign _zz_flagUF_42 = (_zz_flagUF_38[0] || _zz_flagUF_39);
+  assign _zz_when_FpUnit_l190_6 = _zz_flagUF_38[26 : 3];
   assign _zz_when_FpUnit_l190_7 = (_zz__zz_when_FpUnit_l190_7 + _zz__zz_when_FpUnit_l190_7_2);
   assign _zz_when_FpUnit_l186_7 = _zz_when_FpUnit_l190_7[24];
   assign _zz_when_FpUnit_l190_8 = (_zz_when_FpUnit_l186_7 ? _zz__zz_when_FpUnit_l190_8 : _zz__zz_when_FpUnit_l190_8_1);
   assign _zz_when_FpUnit_l186_8 = ($signed(_zz__zz_when_FpUnit_l186_8) + $signed(12'h07f));
-  assign _zz_flagUF_41 = ((_zz_flagUF_38 || _zz_flagUF_39) || _zz_flagUF_40);
+  assign _zz_flagUF_43 = ((_zz_flagUF_40 || _zz_flagUF_41) || _zz_flagUF_42);
   assign when_FpUnit_l186_2 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_8));
   assign _zz_res_12 = {_zz_res_11,8'hff,23'h0};
   assign _zz_res_13 = {_zz_res_11,8'hfe,23'h7fffff};
@@ -27121,20 +27167,20 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l190_2 = (_zz_flagUF_35 && (_zz_when_FpUnit_l190_8 == 24'h0));
-  assign when_FpUnit_l192_2 = ((_zz_flagUF_35 && (_zz_when_FpUnit_l190_8 != 24'h0)) && (! _zz_when_FpUnit_l190_8[23]));
+  assign when_FpUnit_l190_2 = (_zz_flagUF_37 && (_zz_when_FpUnit_l190_8 == 24'h0));
+  assign when_FpUnit_l192_2 = ((_zz_flagUF_37 && (_zz_when_FpUnit_l190_8 != 24'h0)) && (! _zz_when_FpUnit_l190_8[23]));
   always @(*) begin
     _zz_res_15 = _zz_res_14;
-    if(when_FpUnit_l272) begin
+    if(when_FpUnit_l276) begin
       _zz_res_15 = 32'h7fc00000;
     end else begin
-      if(when_FpUnit_l273) begin
+      if(when_FpUnit_l277) begin
         _zz_res_15 = 32'h7fc00000;
       end else begin
-        if(when_FpUnit_l274) begin
+        if(when_FpUnit_l278) begin
           _zz_res_15 = {_zz_res_11,8'hff,23'h0};
         end else begin
-          if(when_FpUnit_l275) begin
+          if(when_FpUnit_l279) begin
             _zz_res_15 = {_zz_res_11,8'h0,23'h0};
           end
         end
@@ -27142,13 +27188,13 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l272 = (when_FpUnit_l342 || when_FpUnit_l431);
-  assign when_FpUnit_l273 = ((when_FpUnit_l244 && when_FpUnit_l305) || (when_FpUnit_l308 && when_FpUnit_l245));
-  assign when_FpUnit_l274 = (when_FpUnit_l244 || when_FpUnit_l245);
-  assign when_FpUnit_l275 = (when_FpUnit_l308 || when_FpUnit_l305);
-  assign _zz_res_16 = (when_FpUnit_l519 ^ _zz_when_FpUnit_l243);
-  assign _zz_when_FpUnit_l88_20 = ({27'd0,_zz__zz_when_FpUnit_l88_20} <<< 5'd27);
-  assign _zz_when_FpUnit_l88_21 = _zz__zz_when_FpUnit_l88_21[28:0];
+  assign when_FpUnit_l276 = (when_FpUnit_l346 || when_FpUnit_l435);
+  assign when_FpUnit_l277 = ((when_FpUnit_l248 && when_FpUnit_l309) || (when_FpUnit_l312 && when_FpUnit_l249));
+  assign when_FpUnit_l278 = (when_FpUnit_l248 || when_FpUnit_l249);
+  assign when_FpUnit_l279 = (when_FpUnit_l312 || when_FpUnit_l309);
+  assign _zz_res_16 = (when_FpUnit_l530 ^ _zz_when_FpUnit_l247);
+  assign _zz_when_FpUnit_l88_22 = ({27'd0,_zz__zz_when_FpUnit_l88_22} <<< 5'd27);
+  assign _zz_when_FpUnit_l88_23 = _zz__zz_when_FpUnit_l88_23[28:0];
   always @(*) begin
     _zz_when_FpUnit_l95_3 = 5'h0;
     if(when_FpUnit_l88_104) begin
@@ -27240,103 +27286,103 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88_104 = _zz_when_FpUnit_l88_21[0];
-  assign when_FpUnit_l88_105 = _zz_when_FpUnit_l88_21[1];
-  assign when_FpUnit_l88_106 = _zz_when_FpUnit_l88_21[2];
-  assign when_FpUnit_l88_107 = _zz_when_FpUnit_l88_21[3];
-  assign when_FpUnit_l88_108 = _zz_when_FpUnit_l88_21[4];
-  assign when_FpUnit_l88_109 = _zz_when_FpUnit_l88_21[5];
-  assign when_FpUnit_l88_110 = _zz_when_FpUnit_l88_21[6];
-  assign when_FpUnit_l88_111 = _zz_when_FpUnit_l88_21[7];
-  assign when_FpUnit_l88_112 = _zz_when_FpUnit_l88_21[8];
-  assign when_FpUnit_l88_113 = _zz_when_FpUnit_l88_21[9];
-  assign when_FpUnit_l88_114 = _zz_when_FpUnit_l88_21[10];
-  assign when_FpUnit_l88_115 = _zz_when_FpUnit_l88_21[11];
-  assign when_FpUnit_l88_116 = _zz_when_FpUnit_l88_21[12];
-  assign when_FpUnit_l88_117 = _zz_when_FpUnit_l88_21[13];
-  assign when_FpUnit_l88_118 = _zz_when_FpUnit_l88_21[14];
-  assign when_FpUnit_l88_119 = _zz_when_FpUnit_l88_21[15];
-  assign when_FpUnit_l88_120 = _zz_when_FpUnit_l88_21[16];
-  assign when_FpUnit_l88_121 = _zz_when_FpUnit_l88_21[17];
-  assign when_FpUnit_l88_122 = _zz_when_FpUnit_l88_21[18];
-  assign when_FpUnit_l88_123 = _zz_when_FpUnit_l88_21[19];
-  assign when_FpUnit_l88_124 = _zz_when_FpUnit_l88_21[20];
-  assign when_FpUnit_l88_125 = _zz_when_FpUnit_l88_21[21];
-  assign when_FpUnit_l88_126 = _zz_when_FpUnit_l88_21[22];
-  assign when_FpUnit_l88_127 = _zz_when_FpUnit_l88_21[23];
-  assign when_FpUnit_l88_128 = _zz_when_FpUnit_l88_21[24];
-  assign when_FpUnit_l88_129 = _zz_when_FpUnit_l88_21[25];
-  assign when_FpUnit_l88_130 = _zz_when_FpUnit_l88_21[26];
-  assign when_FpUnit_l88_131 = _zz_when_FpUnit_l88_21[27];
-  assign when_FpUnit_l88_132 = _zz_when_FpUnit_l88_21[28];
+  assign when_FpUnit_l88_104 = _zz_when_FpUnit_l88_23[0];
+  assign when_FpUnit_l88_105 = _zz_when_FpUnit_l88_23[1];
+  assign when_FpUnit_l88_106 = _zz_when_FpUnit_l88_23[2];
+  assign when_FpUnit_l88_107 = _zz_when_FpUnit_l88_23[3];
+  assign when_FpUnit_l88_108 = _zz_when_FpUnit_l88_23[4];
+  assign when_FpUnit_l88_109 = _zz_when_FpUnit_l88_23[5];
+  assign when_FpUnit_l88_110 = _zz_when_FpUnit_l88_23[6];
+  assign when_FpUnit_l88_111 = _zz_when_FpUnit_l88_23[7];
+  assign when_FpUnit_l88_112 = _zz_when_FpUnit_l88_23[8];
+  assign when_FpUnit_l88_113 = _zz_when_FpUnit_l88_23[9];
+  assign when_FpUnit_l88_114 = _zz_when_FpUnit_l88_23[10];
+  assign when_FpUnit_l88_115 = _zz_when_FpUnit_l88_23[11];
+  assign when_FpUnit_l88_116 = _zz_when_FpUnit_l88_23[12];
+  assign when_FpUnit_l88_117 = _zz_when_FpUnit_l88_23[13];
+  assign when_FpUnit_l88_118 = _zz_when_FpUnit_l88_23[14];
+  assign when_FpUnit_l88_119 = _zz_when_FpUnit_l88_23[15];
+  assign when_FpUnit_l88_120 = _zz_when_FpUnit_l88_23[16];
+  assign when_FpUnit_l88_121 = _zz_when_FpUnit_l88_23[17];
+  assign when_FpUnit_l88_122 = _zz_when_FpUnit_l88_23[18];
+  assign when_FpUnit_l88_123 = _zz_when_FpUnit_l88_23[19];
+  assign when_FpUnit_l88_124 = _zz_when_FpUnit_l88_23[20];
+  assign when_FpUnit_l88_125 = _zz_when_FpUnit_l88_23[21];
+  assign when_FpUnit_l88_126 = _zz_when_FpUnit_l88_23[22];
+  assign when_FpUnit_l88_127 = _zz_when_FpUnit_l88_23[23];
+  assign when_FpUnit_l88_128 = _zz_when_FpUnit_l88_23[24];
+  assign when_FpUnit_l88_129 = _zz_when_FpUnit_l88_23[25];
+  assign when_FpUnit_l88_130 = _zz_when_FpUnit_l88_23[26];
+  assign when_FpUnit_l88_131 = _zz_when_FpUnit_l88_23[27];
+  assign when_FpUnit_l88_132 = _zz_when_FpUnit_l88_23[28];
   always @(*) begin
-    _zz_flagUF_42 = 27'h0;
+    _zz_flagUF_44 = 27'h0;
     if(when_FpUnit_l94_3) begin
       if(when_FpUnit_l95_3) begin
-        _zz_flagUF_42 = _zz__zz_flagUF_42;
+        _zz_flagUF_44 = _zz__zz_flagUF_44;
       end else begin
-        _zz_flagUF_42 = _zz__zz_flagUF_42_2;
+        _zz_flagUF_44 = _zz__zz_flagUF_44_2;
       end
     end
   end
 
   always @(*) begin
-    _zz_flagUF_43 = 1'b0;
+    _zz_flagUF_45 = 1'b0;
     if(when_FpUnit_l94_3) begin
       if(when_FpUnit_l95_3) begin
-        _zz_flagUF_43 = (|(_zz_when_FpUnit_l88_21 & _zz__zz_flagUF_43));
+        _zz_flagUF_45 = (|(_zz_when_FpUnit_l88_23 & _zz__zz_flagUF_45));
       end else begin
-        _zz_flagUF_43 = 1'b0;
+        _zz_flagUF_45 = 1'b0;
       end
     end
   end
 
-  assign _zz_flagUF_44 = ($signed(_zz__zz_flagUF_44) + $signed(_zz__zz_flagUF_44_2));
-  assign when_FpUnit_l94_3 = (_zz_when_FpUnit_l88_21 != 29'h0);
+  assign _zz_flagUF_46 = ($signed(_zz__zz_flagUF_46) + $signed(_zz__zz_flagUF_46_2));
+  assign when_FpUnit_l94_3 = (_zz_when_FpUnit_l88_23 != 29'h0);
   assign when_FpUnit_l95_3 = (5'h1a < _zz_when_FpUnit_l95_3);
-  assign _zz_flagUF_45 = (_zz_when_FpUnit_l95_3 - 5'h1a);
-  assign _zz_flagUF_46 = _zz__zz_flagUF_46;
-  assign _zz_flagUF_47 = _zz_flagUF_46;
-  assign _zz_flagUF_48 = ((_zz_flagUF_43 || (_zz__zz_flagUF_48 != 106'h0)) || (|(_zz_flagUF_46 & 29'h0)));
-  assign _zz_flagUF_49 = ($signed(_zz__zz_flagUF_49) < $signed(12'h001));
-  assign _zz_when_FpUnit_l147_3 = (_zz_flagUF_49 ? _zz__zz_when_FpUnit_l147_3 : 12'h0);
+  assign _zz_flagUF_47 = (_zz_when_FpUnit_l95_3 - 5'h1a);
+  assign _zz_flagUF_48 = _zz__zz_flagUF_48;
+  assign _zz_flagUF_49 = _zz_flagUF_48;
+  assign _zz_flagUF_50 = ((_zz_flagUF_45 || (_zz__zz_flagUF_50 != 106'h0)) || (|(_zz_flagUF_48 & 29'h0)));
+  assign _zz_flagUF_51 = ($signed(_zz__zz_flagUF_51) < $signed(12'h001));
+  assign _zz_when_FpUnit_l147_3 = (_zz_flagUF_51 ? _zz__zz_when_FpUnit_l147_3 : 12'h0);
   assign _zz_when_FpUnit_l150_3 = _zz_when_FpUnit_l147_3;
   assign when_FpUnit_l147_3 = ($signed(_zz_when_FpUnit_l147_3) <= $signed(12'h0));
   always @(*) begin
     if(when_FpUnit_l147_3) begin
-      _zz_flagUF_50 = _zz__zz_flagUF_50;
+      _zz_flagUF_52 = _zz__zz_flagUF_52;
     end else begin
       if(when_FpUnit_l150_3) begin
-        _zz_flagUF_50 = 27'h0;
+        _zz_flagUF_52 = 27'h0;
       end else begin
-        _zz_flagUF_50 = _zz__zz_flagUF_50_1;
+        _zz_flagUF_52 = _zz__zz_flagUF_52_1;
       end
     end
   end
 
   always @(*) begin
     if(when_FpUnit_l147_3) begin
-      _zz_flagUF_51 = _zz_flagUF_48;
+      _zz_flagUF_53 = _zz_flagUF_50;
     end else begin
       if(when_FpUnit_l150_3) begin
-        _zz_flagUF_51 = ((|_zz_flagUF_47) || _zz_flagUF_48);
+        _zz_flagUF_53 = ((|_zz_flagUF_49) || _zz_flagUF_50);
       end else begin
-        _zz_flagUF_51 = ((|(_zz_flagUF_47 & _zz__zz_flagUF_51)) || _zz_flagUF_48);
+        _zz_flagUF_53 = ((|(_zz_flagUF_49 & _zz__zz_flagUF_53)) || _zz_flagUF_50);
       end
     end
   end
 
   assign when_FpUnit_l150_3 = (12'h01b <= _zz_when_FpUnit_l150_3);
-  assign _zz_when_FpUnit_l186_9 = (_zz_flagUF_49 ? 12'hf82 : _zz_flagUF_44);
-  assign _zz_flagUF_52 = _zz_flagUF_50[2];
-  assign _zz_flagUF_53 = _zz_flagUF_50[1];
-  assign _zz_flagUF_54 = (_zz_flagUF_50[0] || _zz_flagUF_51);
-  assign _zz_when_FpUnit_l190_9 = _zz_flagUF_50[26 : 3];
+  assign _zz_when_FpUnit_l186_9 = (_zz_flagUF_51 ? 12'hf82 : _zz_flagUF_46);
+  assign _zz_flagUF_54 = _zz_flagUF_52[2];
+  assign _zz_flagUF_55 = _zz_flagUF_52[1];
+  assign _zz_flagUF_56 = (_zz_flagUF_52[0] || _zz_flagUF_53);
+  assign _zz_when_FpUnit_l190_9 = _zz_flagUF_52[26 : 3];
   assign _zz_when_FpUnit_l190_10 = (_zz__zz_when_FpUnit_l190_10 + _zz__zz_when_FpUnit_l190_10_2);
   assign _zz_when_FpUnit_l186_10 = _zz_when_FpUnit_l190_10[24];
   assign _zz_when_FpUnit_l190_11 = (_zz_when_FpUnit_l186_10 ? _zz__zz_when_FpUnit_l190_11 : _zz__zz_when_FpUnit_l190_11_1);
   assign _zz_when_FpUnit_l186_11 = ($signed(_zz__zz_when_FpUnit_l186_11) + $signed(12'h07f));
-  assign _zz_flagUF_55 = ((_zz_flagUF_52 || _zz_flagUF_53) || _zz_flagUF_54);
+  assign _zz_flagUF_57 = ((_zz_flagUF_54 || _zz_flagUF_55) || _zz_flagUF_56);
   assign when_FpUnit_l186_3 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_11));
   assign _zz_res_17 = {_zz_res_16,8'hff,23'h0};
   assign _zz_res_18 = {_zz_res_16,8'hfe,23'h7fffff};
@@ -27357,26 +27403,26 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l190_3 = (_zz_flagUF_49 && (_zz_when_FpUnit_l190_11 == 24'h0));
-  assign when_FpUnit_l192_3 = ((_zz_flagUF_49 && (_zz_when_FpUnit_l190_11 != 24'h0)) && (! _zz_when_FpUnit_l190_11[23]));
+  assign when_FpUnit_l190_3 = (_zz_flagUF_51 && (_zz_when_FpUnit_l190_11 == 24'h0));
+  assign when_FpUnit_l192_3 = ((_zz_flagUF_51 && (_zz_when_FpUnit_l190_11 != 24'h0)) && (! _zz_when_FpUnit_l190_11[23]));
   always @(*) begin
     _zz_res_20 = _zz_res_19;
-    if(when_FpUnit_l299) begin
+    if(when_FpUnit_l303) begin
       _zz_res_20 = 32'h7fc00000;
     end else begin
-      if(when_FpUnit_l300) begin
+      if(when_FpUnit_l304) begin
         _zz_res_20 = 32'h7fc00000;
       end else begin
-        if(when_FpUnit_l244) begin
+        if(when_FpUnit_l248) begin
           _zz_res_20 = {_zz_res_16,8'hff,23'h0};
         end else begin
-          if(when_FpUnit_l245) begin
+          if(when_FpUnit_l249) begin
             _zz_res_20 = {_zz_res_16,8'h0,23'h0};
           end else begin
-            if(when_FpUnit_l305) begin
+            if(when_FpUnit_l309) begin
               _zz_res_20 = {_zz_res_16,8'hff,23'h0};
             end else begin
-              if(when_FpUnit_l308) begin
+              if(when_FpUnit_l312) begin
                 _zz_res_20 = {_zz_res_16,8'h0,23'h0};
               end
             end
@@ -27386,123 +27432,123 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l299 = (when_FpUnit_l342 || when_FpUnit_l431);
-  assign when_FpUnit_l300 = ((when_FpUnit_l308 && when_FpUnit_l305) || (when_FpUnit_l244 && when_FpUnit_l245));
-  assign _zz_flagUF_56 = _zz_when_FpUnit_l218[0];
-  assign _zz_when_FpUnit_l88_22 = _zz__zz_when_FpUnit_l88_22[55:0];
-  assign _zz_when_FpUnit_l88_23 = 30'h0;
-  assign _zz_when_FpUnit_l88_24 = (_zz__zz_when_FpUnit_l88_24 | _zz__zz_when_FpUnit_l88_24_2);
-  assign _zz_when_FpUnit_l88_25 = (_zz__zz_when_FpUnit_l88_25 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_26 = (_zz_when_FpUnit_l88_25 <= _zz_when_FpUnit_l88_24);
-  assign _zz_when_FpUnit_l88_27 = (_zz_when_FpUnit_l88_26 ? (_zz__zz_when_FpUnit_l88_27 | 30'h00000001) : _zz__zz_when_FpUnit_l88_27_2);
-  assign _zz_when_FpUnit_l88_28 = (_zz__zz_when_FpUnit_l88_28 | _zz__zz_when_FpUnit_l88_28_3);
-  assign _zz_when_FpUnit_l88_29 = (_zz__zz_when_FpUnit_l88_29 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_30 = (_zz_when_FpUnit_l88_29 <= _zz_when_FpUnit_l88_28);
-  assign _zz_when_FpUnit_l88_31 = (_zz_when_FpUnit_l88_30 ? (_zz__zz_when_FpUnit_l88_31 | 30'h00000001) : _zz__zz_when_FpUnit_l88_31_2);
-  assign _zz_when_FpUnit_l88_32 = (_zz__zz_when_FpUnit_l88_32 | _zz__zz_when_FpUnit_l88_32_3);
-  assign _zz_when_FpUnit_l88_33 = (_zz__zz_when_FpUnit_l88_33 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_34 = (_zz_when_FpUnit_l88_33 <= _zz_when_FpUnit_l88_32);
-  assign _zz_when_FpUnit_l88_35 = (_zz_when_FpUnit_l88_34 ? (_zz__zz_when_FpUnit_l88_35 | 30'h00000001) : _zz__zz_when_FpUnit_l88_35_2);
-  assign _zz_when_FpUnit_l88_36 = (_zz__zz_when_FpUnit_l88_36 | _zz__zz_when_FpUnit_l88_36_3);
-  assign _zz_when_FpUnit_l88_37 = (_zz__zz_when_FpUnit_l88_37 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_38 = (_zz_when_FpUnit_l88_37 <= _zz_when_FpUnit_l88_36);
-  assign _zz_when_FpUnit_l88_39 = (_zz_when_FpUnit_l88_38 ? (_zz__zz_when_FpUnit_l88_39 | 30'h00000001) : _zz__zz_when_FpUnit_l88_39_2);
-  assign _zz_when_FpUnit_l88_40 = (_zz__zz_when_FpUnit_l88_40 | _zz__zz_when_FpUnit_l88_40_3);
-  assign _zz_when_FpUnit_l88_41 = (_zz__zz_when_FpUnit_l88_41 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_42 = (_zz_when_FpUnit_l88_41 <= _zz_when_FpUnit_l88_40);
-  assign _zz_when_FpUnit_l88_43 = (_zz_when_FpUnit_l88_42 ? (_zz__zz_when_FpUnit_l88_43 | 30'h00000001) : _zz__zz_when_FpUnit_l88_43_2);
-  assign _zz_when_FpUnit_l88_44 = (_zz__zz_when_FpUnit_l88_44 | _zz__zz_when_FpUnit_l88_44_3);
-  assign _zz_when_FpUnit_l88_45 = (_zz__zz_when_FpUnit_l88_45 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_46 = (_zz_when_FpUnit_l88_45 <= _zz_when_FpUnit_l88_44);
-  assign _zz_when_FpUnit_l88_47 = (_zz_when_FpUnit_l88_46 ? (_zz__zz_when_FpUnit_l88_47 | 30'h00000001) : _zz__zz_when_FpUnit_l88_47_2);
-  assign _zz_when_FpUnit_l88_48 = (_zz__zz_when_FpUnit_l88_48 | _zz__zz_when_FpUnit_l88_48_3);
-  assign _zz_when_FpUnit_l88_49 = (_zz__zz_when_FpUnit_l88_49 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_50 = (_zz_when_FpUnit_l88_49 <= _zz_when_FpUnit_l88_48);
-  assign _zz_when_FpUnit_l88_51 = (_zz_when_FpUnit_l88_50 ? (_zz__zz_when_FpUnit_l88_51 | 30'h00000001) : _zz__zz_when_FpUnit_l88_51_2);
-  assign _zz_when_FpUnit_l88_52 = (_zz__zz_when_FpUnit_l88_52 | _zz__zz_when_FpUnit_l88_52_3);
-  assign _zz_when_FpUnit_l88_53 = (_zz__zz_when_FpUnit_l88_53 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_54 = (_zz_when_FpUnit_l88_53 <= _zz_when_FpUnit_l88_52);
-  assign _zz_when_FpUnit_l88_55 = (_zz_when_FpUnit_l88_54 ? (_zz__zz_when_FpUnit_l88_55 | 30'h00000001) : _zz__zz_when_FpUnit_l88_55_2);
-  assign _zz_when_FpUnit_l88_56 = (_zz__zz_when_FpUnit_l88_56 | _zz__zz_when_FpUnit_l88_56_3);
-  assign _zz_when_FpUnit_l88_57 = (_zz__zz_when_FpUnit_l88_57 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_58 = (_zz_when_FpUnit_l88_57 <= _zz_when_FpUnit_l88_56);
-  assign _zz_when_FpUnit_l88_59 = (_zz_when_FpUnit_l88_58 ? (_zz__zz_when_FpUnit_l88_59 | 30'h00000001) : _zz__zz_when_FpUnit_l88_59_2);
-  assign _zz_when_FpUnit_l88_60 = (_zz__zz_when_FpUnit_l88_60 | _zz__zz_when_FpUnit_l88_60_3);
-  assign _zz_when_FpUnit_l88_61 = (_zz__zz_when_FpUnit_l88_61 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_62 = (_zz_when_FpUnit_l88_61 <= _zz_when_FpUnit_l88_60);
-  assign _zz_when_FpUnit_l88_63 = (_zz_when_FpUnit_l88_62 ? (_zz__zz_when_FpUnit_l88_63 | 30'h00000001) : _zz__zz_when_FpUnit_l88_63_2);
-  assign _zz_when_FpUnit_l88_64 = (_zz__zz_when_FpUnit_l88_64 | _zz__zz_when_FpUnit_l88_64_3);
-  assign _zz_when_FpUnit_l88_65 = (_zz__zz_when_FpUnit_l88_65 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_66 = (_zz_when_FpUnit_l88_65 <= _zz_when_FpUnit_l88_64);
-  assign _zz_when_FpUnit_l88_67 = (_zz_when_FpUnit_l88_66 ? (_zz__zz_when_FpUnit_l88_67 | 30'h00000001) : _zz__zz_when_FpUnit_l88_67_2);
-  assign _zz_when_FpUnit_l88_68 = (_zz__zz_when_FpUnit_l88_68 | _zz__zz_when_FpUnit_l88_68_3);
-  assign _zz_when_FpUnit_l88_69 = (_zz__zz_when_FpUnit_l88_69 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_70 = (_zz_when_FpUnit_l88_69 <= _zz_when_FpUnit_l88_68);
-  assign _zz_when_FpUnit_l88_71 = (_zz_when_FpUnit_l88_70 ? (_zz__zz_when_FpUnit_l88_71 | 30'h00000001) : _zz__zz_when_FpUnit_l88_71_2);
-  assign _zz_when_FpUnit_l88_72 = (_zz__zz_when_FpUnit_l88_72 | _zz__zz_when_FpUnit_l88_72_3);
-  assign _zz_when_FpUnit_l88_73 = (_zz__zz_when_FpUnit_l88_73 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_74 = (_zz_when_FpUnit_l88_73 <= _zz_when_FpUnit_l88_72);
-  assign _zz_when_FpUnit_l88_75 = (_zz_when_FpUnit_l88_74 ? (_zz__zz_when_FpUnit_l88_75 | 30'h00000001) : _zz__zz_when_FpUnit_l88_75_2);
-  assign _zz_when_FpUnit_l88_76 = (_zz__zz_when_FpUnit_l88_76 | _zz__zz_when_FpUnit_l88_76_3);
-  assign _zz_when_FpUnit_l88_77 = (_zz__zz_when_FpUnit_l88_77 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_78 = (_zz_when_FpUnit_l88_77 <= _zz_when_FpUnit_l88_76);
-  assign _zz_when_FpUnit_l88_79 = (_zz_when_FpUnit_l88_78 ? (_zz__zz_when_FpUnit_l88_79 | 30'h00000001) : _zz__zz_when_FpUnit_l88_79_2);
-  assign _zz_when_FpUnit_l88_80 = (_zz__zz_when_FpUnit_l88_80 | _zz__zz_when_FpUnit_l88_80_3);
-  assign _zz_when_FpUnit_l88_81 = (_zz__zz_when_FpUnit_l88_81 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_82 = (_zz_when_FpUnit_l88_81 <= _zz_when_FpUnit_l88_80);
-  assign _zz_when_FpUnit_l88_83 = (_zz_when_FpUnit_l88_82 ? (_zz__zz_when_FpUnit_l88_83 | 30'h00000001) : _zz__zz_when_FpUnit_l88_83_2);
-  assign _zz_when_FpUnit_l88_84 = (_zz__zz_when_FpUnit_l88_84 | _zz__zz_when_FpUnit_l88_84_3);
-  assign _zz_when_FpUnit_l88_85 = (_zz__zz_when_FpUnit_l88_85 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_86 = (_zz_when_FpUnit_l88_85 <= _zz_when_FpUnit_l88_84);
-  assign _zz_when_FpUnit_l88_87 = (_zz_when_FpUnit_l88_86 ? (_zz__zz_when_FpUnit_l88_87 | 30'h00000001) : _zz__zz_when_FpUnit_l88_87_2);
-  assign _zz_when_FpUnit_l88_88 = (_zz__zz_when_FpUnit_l88_88 | _zz__zz_when_FpUnit_l88_88_3);
-  assign _zz_when_FpUnit_l88_89 = (_zz__zz_when_FpUnit_l88_89 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_90 = (_zz_when_FpUnit_l88_89 <= _zz_when_FpUnit_l88_88);
-  assign _zz_when_FpUnit_l88_91 = (_zz_when_FpUnit_l88_90 ? (_zz__zz_when_FpUnit_l88_91 | 30'h00000001) : _zz__zz_when_FpUnit_l88_91_2);
-  assign _zz_when_FpUnit_l88_92 = (_zz__zz_when_FpUnit_l88_92 | _zz__zz_when_FpUnit_l88_92_3);
-  assign _zz_when_FpUnit_l88_93 = (_zz__zz_when_FpUnit_l88_93 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_94 = (_zz_when_FpUnit_l88_93 <= _zz_when_FpUnit_l88_92);
-  assign _zz_when_FpUnit_l88_95 = (_zz_when_FpUnit_l88_94 ? (_zz__zz_when_FpUnit_l88_95 | 30'h00000001) : _zz__zz_when_FpUnit_l88_95_2);
-  assign _zz_when_FpUnit_l88_96 = (_zz__zz_when_FpUnit_l88_96 | _zz__zz_when_FpUnit_l88_96_3);
-  assign _zz_when_FpUnit_l88_97 = (_zz__zz_when_FpUnit_l88_97 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_98 = (_zz_when_FpUnit_l88_97 <= _zz_when_FpUnit_l88_96);
-  assign _zz_when_FpUnit_l88_99 = (_zz_when_FpUnit_l88_98 ? (_zz__zz_when_FpUnit_l88_99 | 30'h00000001) : _zz__zz_when_FpUnit_l88_99_2);
-  assign _zz_when_FpUnit_l88_100 = (_zz__zz_when_FpUnit_l88_100 | _zz__zz_when_FpUnit_l88_100_3);
-  assign _zz_when_FpUnit_l88_101 = (_zz__zz_when_FpUnit_l88_101 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_102 = (_zz_when_FpUnit_l88_101 <= _zz_when_FpUnit_l88_100);
-  assign _zz_when_FpUnit_l88_103 = (_zz_when_FpUnit_l88_102 ? (_zz__zz_when_FpUnit_l88_103 | 30'h00000001) : _zz__zz_when_FpUnit_l88_103_2);
-  assign _zz_when_FpUnit_l88_104 = (_zz__zz_when_FpUnit_l88_104 | _zz__zz_when_FpUnit_l88_104_3);
-  assign _zz_when_FpUnit_l88_105 = (_zz__zz_when_FpUnit_l88_105 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_106 = (_zz_when_FpUnit_l88_105 <= _zz_when_FpUnit_l88_104);
-  assign _zz_when_FpUnit_l88_107 = (_zz_when_FpUnit_l88_106 ? (_zz__zz_when_FpUnit_l88_107 | 30'h00000001) : _zz__zz_when_FpUnit_l88_107_2);
-  assign _zz_when_FpUnit_l88_108 = (_zz__zz_when_FpUnit_l88_108 | _zz__zz_when_FpUnit_l88_108_3);
-  assign _zz_when_FpUnit_l88_109 = (_zz__zz_when_FpUnit_l88_109 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_110 = (_zz_when_FpUnit_l88_109 <= _zz_when_FpUnit_l88_108);
-  assign _zz_when_FpUnit_l88_111 = (_zz_when_FpUnit_l88_110 ? (_zz__zz_when_FpUnit_l88_111 | 30'h00000001) : _zz__zz_when_FpUnit_l88_111_2);
-  assign _zz_when_FpUnit_l88_112 = (_zz__zz_when_FpUnit_l88_112 | _zz__zz_when_FpUnit_l88_112_3);
-  assign _zz_when_FpUnit_l88_113 = (_zz__zz_when_FpUnit_l88_113 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_114 = (_zz_when_FpUnit_l88_113 <= _zz_when_FpUnit_l88_112);
-  assign _zz_when_FpUnit_l88_115 = (_zz_when_FpUnit_l88_114 ? (_zz__zz_when_FpUnit_l88_115 | 30'h00000001) : _zz__zz_when_FpUnit_l88_115_2);
-  assign _zz_when_FpUnit_l88_116 = (_zz__zz_when_FpUnit_l88_116 | _zz__zz_when_FpUnit_l88_116_3);
-  assign _zz_when_FpUnit_l88_117 = (_zz__zz_when_FpUnit_l88_117 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_118 = (_zz_when_FpUnit_l88_117 <= _zz_when_FpUnit_l88_116);
-  assign _zz_when_FpUnit_l88_119 = (_zz_when_FpUnit_l88_118 ? (_zz__zz_when_FpUnit_l88_119 | 30'h00000001) : _zz__zz_when_FpUnit_l88_119_2);
-  assign _zz_when_FpUnit_l88_120 = (_zz__zz_when_FpUnit_l88_120 | _zz__zz_when_FpUnit_l88_120_3);
-  assign _zz_when_FpUnit_l88_121 = (_zz__zz_when_FpUnit_l88_121 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_122 = (_zz_when_FpUnit_l88_121 <= _zz_when_FpUnit_l88_120);
-  assign _zz_when_FpUnit_l88_123 = (_zz_when_FpUnit_l88_122 ? (_zz__zz_when_FpUnit_l88_123 | 30'h00000001) : _zz__zz_when_FpUnit_l88_123_2);
-  assign _zz_when_FpUnit_l88_124 = (_zz__zz_when_FpUnit_l88_124 | _zz__zz_when_FpUnit_l88_124_3);
-  assign _zz_when_FpUnit_l88_125 = (_zz__zz_when_FpUnit_l88_125 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_126 = (_zz_when_FpUnit_l88_125 <= _zz_when_FpUnit_l88_124);
-  assign _zz_when_FpUnit_l88_127 = (_zz_when_FpUnit_l88_126 ? (_zz__zz_when_FpUnit_l88_127 | 30'h00000001) : _zz__zz_when_FpUnit_l88_127_2);
-  assign _zz_when_FpUnit_l88_128 = (_zz__zz_when_FpUnit_l88_128 | _zz__zz_when_FpUnit_l88_128_3);
-  assign _zz_when_FpUnit_l88_129 = (_zz__zz_when_FpUnit_l88_129 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_130 = (_zz_when_FpUnit_l88_129 <= _zz_when_FpUnit_l88_128);
-  assign _zz_when_FpUnit_l88_131 = (_zz_when_FpUnit_l88_130 ? (_zz__zz_when_FpUnit_l88_131 | 30'h00000001) : _zz__zz_when_FpUnit_l88_131_2);
-  assign _zz_when_FpUnit_l88_132 = (_zz__zz_when_FpUnit_l88_132 | _zz__zz_when_FpUnit_l88_132_3);
-  assign _zz_when_FpUnit_l88_133 = (_zz__zz_when_FpUnit_l88_133 | 58'h000000000000001);
-  assign _zz_when_FpUnit_l88_134 = (_zz_when_FpUnit_l88_133 <= _zz_when_FpUnit_l88_132);
-  assign _zz_when_FpUnit_l88_135 = (_zz_when_FpUnit_l88_134 ? (_zz__zz_when_FpUnit_l88_135 | 30'h00000001) : _zz__zz_when_FpUnit_l88_135_2);
+  assign when_FpUnit_l303 = (when_FpUnit_l346 || when_FpUnit_l435);
+  assign when_FpUnit_l304 = ((when_FpUnit_l312 && when_FpUnit_l309) || (when_FpUnit_l248 && when_FpUnit_l249));
+  assign _zz_flagUF_58 = _zz_when_FpUnit_l218[0];
+  assign _zz_when_FpUnit_l88_24 = _zz__zz_when_FpUnit_l88_24[55:0];
+  assign _zz_when_FpUnit_l88_25 = 30'h0;
+  assign _zz_when_FpUnit_l88_26 = (_zz__zz_when_FpUnit_l88_26 | _zz__zz_when_FpUnit_l88_26_2);
+  assign _zz_when_FpUnit_l88_27 = (_zz__zz_when_FpUnit_l88_27 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_28 = (_zz_when_FpUnit_l88_27 <= _zz_when_FpUnit_l88_26);
+  assign _zz_when_FpUnit_l88_29 = (_zz_when_FpUnit_l88_28 ? (_zz__zz_when_FpUnit_l88_29 | 30'h00000001) : _zz__zz_when_FpUnit_l88_29_2);
+  assign _zz_when_FpUnit_l88_30 = (_zz__zz_when_FpUnit_l88_30 | _zz__zz_when_FpUnit_l88_30_3);
+  assign _zz_when_FpUnit_l88_31 = (_zz__zz_when_FpUnit_l88_31 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_32 = (_zz_when_FpUnit_l88_31 <= _zz_when_FpUnit_l88_30);
+  assign _zz_when_FpUnit_l88_33 = (_zz_when_FpUnit_l88_32 ? (_zz__zz_when_FpUnit_l88_33 | 30'h00000001) : _zz__zz_when_FpUnit_l88_33_2);
+  assign _zz_when_FpUnit_l88_34 = (_zz__zz_when_FpUnit_l88_34 | _zz__zz_when_FpUnit_l88_34_3);
+  assign _zz_when_FpUnit_l88_35 = (_zz__zz_when_FpUnit_l88_35 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_36 = (_zz_when_FpUnit_l88_35 <= _zz_when_FpUnit_l88_34);
+  assign _zz_when_FpUnit_l88_37 = (_zz_when_FpUnit_l88_36 ? (_zz__zz_when_FpUnit_l88_37 | 30'h00000001) : _zz__zz_when_FpUnit_l88_37_2);
+  assign _zz_when_FpUnit_l88_38 = (_zz__zz_when_FpUnit_l88_38 | _zz__zz_when_FpUnit_l88_38_3);
+  assign _zz_when_FpUnit_l88_39 = (_zz__zz_when_FpUnit_l88_39 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_40 = (_zz_when_FpUnit_l88_39 <= _zz_when_FpUnit_l88_38);
+  assign _zz_when_FpUnit_l88_41 = (_zz_when_FpUnit_l88_40 ? (_zz__zz_when_FpUnit_l88_41 | 30'h00000001) : _zz__zz_when_FpUnit_l88_41_2);
+  assign _zz_when_FpUnit_l88_42 = (_zz__zz_when_FpUnit_l88_42 | _zz__zz_when_FpUnit_l88_42_3);
+  assign _zz_when_FpUnit_l88_43 = (_zz__zz_when_FpUnit_l88_43 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_44 = (_zz_when_FpUnit_l88_43 <= _zz_when_FpUnit_l88_42);
+  assign _zz_when_FpUnit_l88_45 = (_zz_when_FpUnit_l88_44 ? (_zz__zz_when_FpUnit_l88_45 | 30'h00000001) : _zz__zz_when_FpUnit_l88_45_2);
+  assign _zz_when_FpUnit_l88_46 = (_zz__zz_when_FpUnit_l88_46 | _zz__zz_when_FpUnit_l88_46_3);
+  assign _zz_when_FpUnit_l88_47 = (_zz__zz_when_FpUnit_l88_47 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_48 = (_zz_when_FpUnit_l88_47 <= _zz_when_FpUnit_l88_46);
+  assign _zz_when_FpUnit_l88_49 = (_zz_when_FpUnit_l88_48 ? (_zz__zz_when_FpUnit_l88_49 | 30'h00000001) : _zz__zz_when_FpUnit_l88_49_2);
+  assign _zz_when_FpUnit_l88_50 = (_zz__zz_when_FpUnit_l88_50 | _zz__zz_when_FpUnit_l88_50_3);
+  assign _zz_when_FpUnit_l88_51 = (_zz__zz_when_FpUnit_l88_51 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_52 = (_zz_when_FpUnit_l88_51 <= _zz_when_FpUnit_l88_50);
+  assign _zz_when_FpUnit_l88_53 = (_zz_when_FpUnit_l88_52 ? (_zz__zz_when_FpUnit_l88_53 | 30'h00000001) : _zz__zz_when_FpUnit_l88_53_2);
+  assign _zz_when_FpUnit_l88_54 = (_zz__zz_when_FpUnit_l88_54 | _zz__zz_when_FpUnit_l88_54_3);
+  assign _zz_when_FpUnit_l88_55 = (_zz__zz_when_FpUnit_l88_55 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_56 = (_zz_when_FpUnit_l88_55 <= _zz_when_FpUnit_l88_54);
+  assign _zz_when_FpUnit_l88_57 = (_zz_when_FpUnit_l88_56 ? (_zz__zz_when_FpUnit_l88_57 | 30'h00000001) : _zz__zz_when_FpUnit_l88_57_2);
+  assign _zz_when_FpUnit_l88_58 = (_zz__zz_when_FpUnit_l88_58 | _zz__zz_when_FpUnit_l88_58_3);
+  assign _zz_when_FpUnit_l88_59 = (_zz__zz_when_FpUnit_l88_59 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_60 = (_zz_when_FpUnit_l88_59 <= _zz_when_FpUnit_l88_58);
+  assign _zz_when_FpUnit_l88_61 = (_zz_when_FpUnit_l88_60 ? (_zz__zz_when_FpUnit_l88_61 | 30'h00000001) : _zz__zz_when_FpUnit_l88_61_2);
+  assign _zz_when_FpUnit_l88_62 = (_zz__zz_when_FpUnit_l88_62 | _zz__zz_when_FpUnit_l88_62_3);
+  assign _zz_when_FpUnit_l88_63 = (_zz__zz_when_FpUnit_l88_63 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_64 = (_zz_when_FpUnit_l88_63 <= _zz_when_FpUnit_l88_62);
+  assign _zz_when_FpUnit_l88_65 = (_zz_when_FpUnit_l88_64 ? (_zz__zz_when_FpUnit_l88_65 | 30'h00000001) : _zz__zz_when_FpUnit_l88_65_2);
+  assign _zz_when_FpUnit_l88_66 = (_zz__zz_when_FpUnit_l88_66 | _zz__zz_when_FpUnit_l88_66_3);
+  assign _zz_when_FpUnit_l88_67 = (_zz__zz_when_FpUnit_l88_67 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_68 = (_zz_when_FpUnit_l88_67 <= _zz_when_FpUnit_l88_66);
+  assign _zz_when_FpUnit_l88_69 = (_zz_when_FpUnit_l88_68 ? (_zz__zz_when_FpUnit_l88_69 | 30'h00000001) : _zz__zz_when_FpUnit_l88_69_2);
+  assign _zz_when_FpUnit_l88_70 = (_zz__zz_when_FpUnit_l88_70 | _zz__zz_when_FpUnit_l88_70_3);
+  assign _zz_when_FpUnit_l88_71 = (_zz__zz_when_FpUnit_l88_71 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_72 = (_zz_when_FpUnit_l88_71 <= _zz_when_FpUnit_l88_70);
+  assign _zz_when_FpUnit_l88_73 = (_zz_when_FpUnit_l88_72 ? (_zz__zz_when_FpUnit_l88_73 | 30'h00000001) : _zz__zz_when_FpUnit_l88_73_2);
+  assign _zz_when_FpUnit_l88_74 = (_zz__zz_when_FpUnit_l88_74 | _zz__zz_when_FpUnit_l88_74_3);
+  assign _zz_when_FpUnit_l88_75 = (_zz__zz_when_FpUnit_l88_75 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_76 = (_zz_when_FpUnit_l88_75 <= _zz_when_FpUnit_l88_74);
+  assign _zz_when_FpUnit_l88_77 = (_zz_when_FpUnit_l88_76 ? (_zz__zz_when_FpUnit_l88_77 | 30'h00000001) : _zz__zz_when_FpUnit_l88_77_2);
+  assign _zz_when_FpUnit_l88_78 = (_zz__zz_when_FpUnit_l88_78 | _zz__zz_when_FpUnit_l88_78_3);
+  assign _zz_when_FpUnit_l88_79 = (_zz__zz_when_FpUnit_l88_79 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_80 = (_zz_when_FpUnit_l88_79 <= _zz_when_FpUnit_l88_78);
+  assign _zz_when_FpUnit_l88_81 = (_zz_when_FpUnit_l88_80 ? (_zz__zz_when_FpUnit_l88_81 | 30'h00000001) : _zz__zz_when_FpUnit_l88_81_2);
+  assign _zz_when_FpUnit_l88_82 = (_zz__zz_when_FpUnit_l88_82 | _zz__zz_when_FpUnit_l88_82_3);
+  assign _zz_when_FpUnit_l88_83 = (_zz__zz_when_FpUnit_l88_83 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_84 = (_zz_when_FpUnit_l88_83 <= _zz_when_FpUnit_l88_82);
+  assign _zz_when_FpUnit_l88_85 = (_zz_when_FpUnit_l88_84 ? (_zz__zz_when_FpUnit_l88_85 | 30'h00000001) : _zz__zz_when_FpUnit_l88_85_2);
+  assign _zz_when_FpUnit_l88_86 = (_zz__zz_when_FpUnit_l88_86 | _zz__zz_when_FpUnit_l88_86_3);
+  assign _zz_when_FpUnit_l88_87 = (_zz__zz_when_FpUnit_l88_87 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_88 = (_zz_when_FpUnit_l88_87 <= _zz_when_FpUnit_l88_86);
+  assign _zz_when_FpUnit_l88_89 = (_zz_when_FpUnit_l88_88 ? (_zz__zz_when_FpUnit_l88_89 | 30'h00000001) : _zz__zz_when_FpUnit_l88_89_2);
+  assign _zz_when_FpUnit_l88_90 = (_zz__zz_when_FpUnit_l88_90 | _zz__zz_when_FpUnit_l88_90_3);
+  assign _zz_when_FpUnit_l88_91 = (_zz__zz_when_FpUnit_l88_91 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_92 = (_zz_when_FpUnit_l88_91 <= _zz_when_FpUnit_l88_90);
+  assign _zz_when_FpUnit_l88_93 = (_zz_when_FpUnit_l88_92 ? (_zz__zz_when_FpUnit_l88_93 | 30'h00000001) : _zz__zz_when_FpUnit_l88_93_2);
+  assign _zz_when_FpUnit_l88_94 = (_zz__zz_when_FpUnit_l88_94 | _zz__zz_when_FpUnit_l88_94_3);
+  assign _zz_when_FpUnit_l88_95 = (_zz__zz_when_FpUnit_l88_95 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_96 = (_zz_when_FpUnit_l88_95 <= _zz_when_FpUnit_l88_94);
+  assign _zz_when_FpUnit_l88_97 = (_zz_when_FpUnit_l88_96 ? (_zz__zz_when_FpUnit_l88_97 | 30'h00000001) : _zz__zz_when_FpUnit_l88_97_2);
+  assign _zz_when_FpUnit_l88_98 = (_zz__zz_when_FpUnit_l88_98 | _zz__zz_when_FpUnit_l88_98_3);
+  assign _zz_when_FpUnit_l88_99 = (_zz__zz_when_FpUnit_l88_99 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_100 = (_zz_when_FpUnit_l88_99 <= _zz_when_FpUnit_l88_98);
+  assign _zz_when_FpUnit_l88_101 = (_zz_when_FpUnit_l88_100 ? (_zz__zz_when_FpUnit_l88_101 | 30'h00000001) : _zz__zz_when_FpUnit_l88_101_2);
+  assign _zz_when_FpUnit_l88_102 = (_zz__zz_when_FpUnit_l88_102 | _zz__zz_when_FpUnit_l88_102_3);
+  assign _zz_when_FpUnit_l88_103 = (_zz__zz_when_FpUnit_l88_103 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_104 = (_zz_when_FpUnit_l88_103 <= _zz_when_FpUnit_l88_102);
+  assign _zz_when_FpUnit_l88_105 = (_zz_when_FpUnit_l88_104 ? (_zz__zz_when_FpUnit_l88_105 | 30'h00000001) : _zz__zz_when_FpUnit_l88_105_2);
+  assign _zz_when_FpUnit_l88_106 = (_zz__zz_when_FpUnit_l88_106 | _zz__zz_when_FpUnit_l88_106_3);
+  assign _zz_when_FpUnit_l88_107 = (_zz__zz_when_FpUnit_l88_107 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_108 = (_zz_when_FpUnit_l88_107 <= _zz_when_FpUnit_l88_106);
+  assign _zz_when_FpUnit_l88_109 = (_zz_when_FpUnit_l88_108 ? (_zz__zz_when_FpUnit_l88_109 | 30'h00000001) : _zz__zz_when_FpUnit_l88_109_2);
+  assign _zz_when_FpUnit_l88_110 = (_zz__zz_when_FpUnit_l88_110 | _zz__zz_when_FpUnit_l88_110_3);
+  assign _zz_when_FpUnit_l88_111 = (_zz__zz_when_FpUnit_l88_111 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_112 = (_zz_when_FpUnit_l88_111 <= _zz_when_FpUnit_l88_110);
+  assign _zz_when_FpUnit_l88_113 = (_zz_when_FpUnit_l88_112 ? (_zz__zz_when_FpUnit_l88_113 | 30'h00000001) : _zz__zz_when_FpUnit_l88_113_2);
+  assign _zz_when_FpUnit_l88_114 = (_zz__zz_when_FpUnit_l88_114 | _zz__zz_when_FpUnit_l88_114_3);
+  assign _zz_when_FpUnit_l88_115 = (_zz__zz_when_FpUnit_l88_115 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_116 = (_zz_when_FpUnit_l88_115 <= _zz_when_FpUnit_l88_114);
+  assign _zz_when_FpUnit_l88_117 = (_zz_when_FpUnit_l88_116 ? (_zz__zz_when_FpUnit_l88_117 | 30'h00000001) : _zz__zz_when_FpUnit_l88_117_2);
+  assign _zz_when_FpUnit_l88_118 = (_zz__zz_when_FpUnit_l88_118 | _zz__zz_when_FpUnit_l88_118_3);
+  assign _zz_when_FpUnit_l88_119 = (_zz__zz_when_FpUnit_l88_119 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_120 = (_zz_when_FpUnit_l88_119 <= _zz_when_FpUnit_l88_118);
+  assign _zz_when_FpUnit_l88_121 = (_zz_when_FpUnit_l88_120 ? (_zz__zz_when_FpUnit_l88_121 | 30'h00000001) : _zz__zz_when_FpUnit_l88_121_2);
+  assign _zz_when_FpUnit_l88_122 = (_zz__zz_when_FpUnit_l88_122 | _zz__zz_when_FpUnit_l88_122_3);
+  assign _zz_when_FpUnit_l88_123 = (_zz__zz_when_FpUnit_l88_123 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_124 = (_zz_when_FpUnit_l88_123 <= _zz_when_FpUnit_l88_122);
+  assign _zz_when_FpUnit_l88_125 = (_zz_when_FpUnit_l88_124 ? (_zz__zz_when_FpUnit_l88_125 | 30'h00000001) : _zz__zz_when_FpUnit_l88_125_2);
+  assign _zz_when_FpUnit_l88_126 = (_zz__zz_when_FpUnit_l88_126 | _zz__zz_when_FpUnit_l88_126_3);
+  assign _zz_when_FpUnit_l88_127 = (_zz__zz_when_FpUnit_l88_127 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_128 = (_zz_when_FpUnit_l88_127 <= _zz_when_FpUnit_l88_126);
+  assign _zz_when_FpUnit_l88_129 = (_zz_when_FpUnit_l88_128 ? (_zz__zz_when_FpUnit_l88_129 | 30'h00000001) : _zz__zz_when_FpUnit_l88_129_2);
+  assign _zz_when_FpUnit_l88_130 = (_zz__zz_when_FpUnit_l88_130 | _zz__zz_when_FpUnit_l88_130_3);
+  assign _zz_when_FpUnit_l88_131 = (_zz__zz_when_FpUnit_l88_131 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_132 = (_zz_when_FpUnit_l88_131 <= _zz_when_FpUnit_l88_130);
+  assign _zz_when_FpUnit_l88_133 = (_zz_when_FpUnit_l88_132 ? (_zz__zz_when_FpUnit_l88_133 | 30'h00000001) : _zz__zz_when_FpUnit_l88_133_2);
+  assign _zz_when_FpUnit_l88_134 = (_zz__zz_when_FpUnit_l88_134 | _zz__zz_when_FpUnit_l88_134_3);
+  assign _zz_when_FpUnit_l88_135 = (_zz__zz_when_FpUnit_l88_135 | 58'h000000000000001);
+  assign _zz_when_FpUnit_l88_136 = (_zz_when_FpUnit_l88_135 <= _zz_when_FpUnit_l88_134);
+  assign _zz_when_FpUnit_l88_137 = (_zz_when_FpUnit_l88_136 ? (_zz__zz_when_FpUnit_l88_137 | 30'h00000001) : _zz__zz_when_FpUnit_l88_137_2);
   always @(*) begin
     _zz_when_FpUnit_l95_4 = 5'h0;
     if(when_FpUnit_l88_133) begin
@@ -27597,105 +27643,105 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88_133 = _zz_when_FpUnit_l88_135[0];
-  assign when_FpUnit_l88_134 = _zz_when_FpUnit_l88_135[1];
-  assign when_FpUnit_l88_135 = _zz_when_FpUnit_l88_135[2];
-  assign when_FpUnit_l88_136 = _zz_when_FpUnit_l88_135[3];
-  assign when_FpUnit_l88_137 = _zz_when_FpUnit_l88_135[4];
-  assign when_FpUnit_l88_138 = _zz_when_FpUnit_l88_135[5];
-  assign when_FpUnit_l88_139 = _zz_when_FpUnit_l88_135[6];
-  assign when_FpUnit_l88_140 = _zz_when_FpUnit_l88_135[7];
-  assign when_FpUnit_l88_141 = _zz_when_FpUnit_l88_135[8];
-  assign when_FpUnit_l88_142 = _zz_when_FpUnit_l88_135[9];
-  assign when_FpUnit_l88_143 = _zz_when_FpUnit_l88_135[10];
-  assign when_FpUnit_l88_144 = _zz_when_FpUnit_l88_135[11];
-  assign when_FpUnit_l88_145 = _zz_when_FpUnit_l88_135[12];
-  assign when_FpUnit_l88_146 = _zz_when_FpUnit_l88_135[13];
-  assign when_FpUnit_l88_147 = _zz_when_FpUnit_l88_135[14];
-  assign when_FpUnit_l88_148 = _zz_when_FpUnit_l88_135[15];
-  assign when_FpUnit_l88_149 = _zz_when_FpUnit_l88_135[16];
-  assign when_FpUnit_l88_150 = _zz_when_FpUnit_l88_135[17];
-  assign when_FpUnit_l88_151 = _zz_when_FpUnit_l88_135[18];
-  assign when_FpUnit_l88_152 = _zz_when_FpUnit_l88_135[19];
-  assign when_FpUnit_l88_153 = _zz_when_FpUnit_l88_135[20];
-  assign when_FpUnit_l88_154 = _zz_when_FpUnit_l88_135[21];
-  assign when_FpUnit_l88_155 = _zz_when_FpUnit_l88_135[22];
-  assign when_FpUnit_l88_156 = _zz_when_FpUnit_l88_135[23];
-  assign when_FpUnit_l88_157 = _zz_when_FpUnit_l88_135[24];
-  assign when_FpUnit_l88_158 = _zz_when_FpUnit_l88_135[25];
-  assign when_FpUnit_l88_159 = _zz_when_FpUnit_l88_135[26];
-  assign when_FpUnit_l88_160 = _zz_when_FpUnit_l88_135[27];
-  assign when_FpUnit_l88_161 = _zz_when_FpUnit_l88_135[28];
-  assign when_FpUnit_l88_162 = _zz_when_FpUnit_l88_135[29];
+  assign when_FpUnit_l88_133 = _zz_when_FpUnit_l88_137[0];
+  assign when_FpUnit_l88_134 = _zz_when_FpUnit_l88_137[1];
+  assign when_FpUnit_l88_135 = _zz_when_FpUnit_l88_137[2];
+  assign when_FpUnit_l88_136 = _zz_when_FpUnit_l88_137[3];
+  assign when_FpUnit_l88_137 = _zz_when_FpUnit_l88_137[4];
+  assign when_FpUnit_l88_138 = _zz_when_FpUnit_l88_137[5];
+  assign when_FpUnit_l88_139 = _zz_when_FpUnit_l88_137[6];
+  assign when_FpUnit_l88_140 = _zz_when_FpUnit_l88_137[7];
+  assign when_FpUnit_l88_141 = _zz_when_FpUnit_l88_137[8];
+  assign when_FpUnit_l88_142 = _zz_when_FpUnit_l88_137[9];
+  assign when_FpUnit_l88_143 = _zz_when_FpUnit_l88_137[10];
+  assign when_FpUnit_l88_144 = _zz_when_FpUnit_l88_137[11];
+  assign when_FpUnit_l88_145 = _zz_when_FpUnit_l88_137[12];
+  assign when_FpUnit_l88_146 = _zz_when_FpUnit_l88_137[13];
+  assign when_FpUnit_l88_147 = _zz_when_FpUnit_l88_137[14];
+  assign when_FpUnit_l88_148 = _zz_when_FpUnit_l88_137[15];
+  assign when_FpUnit_l88_149 = _zz_when_FpUnit_l88_137[16];
+  assign when_FpUnit_l88_150 = _zz_when_FpUnit_l88_137[17];
+  assign when_FpUnit_l88_151 = _zz_when_FpUnit_l88_137[18];
+  assign when_FpUnit_l88_152 = _zz_when_FpUnit_l88_137[19];
+  assign when_FpUnit_l88_153 = _zz_when_FpUnit_l88_137[20];
+  assign when_FpUnit_l88_154 = _zz_when_FpUnit_l88_137[21];
+  assign when_FpUnit_l88_155 = _zz_when_FpUnit_l88_137[22];
+  assign when_FpUnit_l88_156 = _zz_when_FpUnit_l88_137[23];
+  assign when_FpUnit_l88_157 = _zz_when_FpUnit_l88_137[24];
+  assign when_FpUnit_l88_158 = _zz_when_FpUnit_l88_137[25];
+  assign when_FpUnit_l88_159 = _zz_when_FpUnit_l88_137[26];
+  assign when_FpUnit_l88_160 = _zz_when_FpUnit_l88_137[27];
+  assign when_FpUnit_l88_161 = _zz_when_FpUnit_l88_137[28];
+  assign when_FpUnit_l88_162 = _zz_when_FpUnit_l88_137[29];
   always @(*) begin
-    _zz_flagUF_57 = 27'h0;
+    _zz_flagUF_59 = 27'h0;
     if(when_FpUnit_l94_4) begin
       if(when_FpUnit_l95_4) begin
-        _zz_flagUF_57 = _zz__zz_flagUF_57;
+        _zz_flagUF_59 = _zz__zz_flagUF_59;
       end else begin
-        _zz_flagUF_57 = _zz__zz_flagUF_57_2;
+        _zz_flagUF_59 = _zz__zz_flagUF_59_2;
       end
     end
   end
 
   always @(*) begin
-    _zz_flagUF_58 = 1'b0;
+    _zz_flagUF_60 = 1'b0;
     if(when_FpUnit_l94_4) begin
       if(when_FpUnit_l95_4) begin
-        _zz_flagUF_58 = (|(_zz_when_FpUnit_l88_135 & _zz__zz_flagUF_58));
+        _zz_flagUF_60 = (|(_zz_when_FpUnit_l88_137 & _zz__zz_flagUF_60));
       end else begin
-        _zz_flagUF_58 = 1'b0;
+        _zz_flagUF_60 = 1'b0;
       end
     end
   end
 
-  assign _zz_flagUF_59 = ($signed(_zz__zz_flagUF_59) + $signed(_zz__zz_flagUF_59_2));
-  assign when_FpUnit_l94_4 = (_zz_when_FpUnit_l88_135 != 30'h0);
+  assign _zz_flagUF_61 = ($signed(_zz__zz_flagUF_61) + $signed(_zz__zz_flagUF_61_2));
+  assign when_FpUnit_l94_4 = (_zz_when_FpUnit_l88_137 != 30'h0);
   assign when_FpUnit_l95_4 = (5'h1a < _zz_when_FpUnit_l95_4);
-  assign _zz_flagUF_60 = (_zz_when_FpUnit_l95_4 - 5'h1a);
+  assign _zz_flagUF_62 = (_zz_when_FpUnit_l95_4 - 5'h1a);
   assign _zz_res_21 = 1'b0;
-  assign _zz_flagUF_61 = _zz__zz_flagUF_61;
-  assign _zz_flagUF_62 = _zz_flagUF_61;
-  assign _zz_flagUF_63 = ((_zz_flagUF_58 || ((_zz_when_FpUnit_l88_134 ? _zz__zz_flagUF_63 : _zz_when_FpUnit_l88_132) != 58'h0)) || (|(_zz_flagUF_61 & 29'h0)));
-  assign _zz_flagUF_64 = ($signed(_zz__zz_flagUF_64) < $signed(12'h001));
-  assign _zz_when_FpUnit_l147_4 = (_zz_flagUF_64 ? _zz__zz_when_FpUnit_l147_4 : 12'h0);
+  assign _zz_flagUF_63 = _zz__zz_flagUF_63;
+  assign _zz_flagUF_64 = _zz_flagUF_63;
+  assign _zz_flagUF_65 = ((_zz_flagUF_60 || ((_zz_when_FpUnit_l88_136 ? _zz__zz_flagUF_65 : _zz_when_FpUnit_l88_134) != 58'h0)) || (|(_zz_flagUF_63 & 29'h0)));
+  assign _zz_flagUF_66 = ($signed(_zz__zz_flagUF_66) < $signed(12'h001));
+  assign _zz_when_FpUnit_l147_4 = (_zz_flagUF_66 ? _zz__zz_when_FpUnit_l147_4 : 12'h0);
   assign _zz_when_FpUnit_l150_4 = _zz_when_FpUnit_l147_4;
   assign when_FpUnit_l147_4 = ($signed(_zz_when_FpUnit_l147_4) <= $signed(12'h0));
   always @(*) begin
     if(when_FpUnit_l147_4) begin
-      _zz_flagUF_65 = _zz__zz_flagUF_65;
+      _zz_flagUF_67 = _zz__zz_flagUF_67;
     end else begin
       if(when_FpUnit_l150_4) begin
-        _zz_flagUF_65 = 27'h0;
+        _zz_flagUF_67 = 27'h0;
       end else begin
-        _zz_flagUF_65 = _zz__zz_flagUF_65_1;
+        _zz_flagUF_67 = _zz__zz_flagUF_67_1;
       end
     end
   end
 
   always @(*) begin
     if(when_FpUnit_l147_4) begin
-      _zz_flagUF_66 = _zz_flagUF_63;
+      _zz_flagUF_68 = _zz_flagUF_65;
     end else begin
       if(when_FpUnit_l150_4) begin
-        _zz_flagUF_66 = ((|_zz_flagUF_62) || _zz_flagUF_63);
+        _zz_flagUF_68 = ((|_zz_flagUF_64) || _zz_flagUF_65);
       end else begin
-        _zz_flagUF_66 = ((|(_zz_flagUF_62 & _zz__zz_flagUF_66)) || _zz_flagUF_63);
+        _zz_flagUF_68 = ((|(_zz_flagUF_64 & _zz__zz_flagUF_68)) || _zz_flagUF_65);
       end
     end
   end
 
   assign when_FpUnit_l150_4 = (12'h01b <= _zz_when_FpUnit_l150_4);
-  assign _zz_when_FpUnit_l186_12 = (_zz_flagUF_64 ? 12'hf82 : _zz_flagUF_59);
-  assign _zz_flagUF_67 = _zz_flagUF_65[2];
-  assign _zz_flagUF_68 = _zz_flagUF_65[1];
-  assign _zz_flagUF_69 = (_zz_flagUF_65[0] || _zz_flagUF_66);
-  assign _zz_when_FpUnit_l190_12 = _zz_flagUF_65[26 : 3];
+  assign _zz_when_FpUnit_l186_12 = (_zz_flagUF_66 ? 12'hf82 : _zz_flagUF_61);
+  assign _zz_flagUF_69 = _zz_flagUF_67[2];
+  assign _zz_flagUF_70 = _zz_flagUF_67[1];
+  assign _zz_flagUF_71 = (_zz_flagUF_67[0] || _zz_flagUF_68);
+  assign _zz_when_FpUnit_l190_12 = _zz_flagUF_67[26 : 3];
   assign _zz_when_FpUnit_l190_13 = (_zz__zz_when_FpUnit_l190_13 + _zz__zz_when_FpUnit_l190_13_2);
   assign _zz_when_FpUnit_l186_13 = _zz_when_FpUnit_l190_13[24];
   assign _zz_when_FpUnit_l190_14 = (_zz_when_FpUnit_l186_13 ? _zz__zz_when_FpUnit_l190_14 : _zz__zz_when_FpUnit_l190_14_1);
   assign _zz_when_FpUnit_l186_14 = ($signed(_zz__zz_when_FpUnit_l186_14) + $signed(12'h07f));
-  assign _zz_flagUF_70 = ((_zz_flagUF_67 || _zz_flagUF_68) || _zz_flagUF_69);
+  assign _zz_flagUF_72 = ((_zz_flagUF_69 || _zz_flagUF_70) || _zz_flagUF_71);
   assign when_FpUnit_l186_4 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_14));
   assign _zz_res_22 = {_zz_res_21,8'hff,23'h0};
   assign _zz_res_23 = {_zz_res_21,8'hfe,23'h7fffff};
@@ -27716,47 +27762,47 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l190_4 = (_zz_flagUF_64 && (_zz_when_FpUnit_l190_14 == 24'h0));
-  assign when_FpUnit_l192_4 = ((_zz_flagUF_64 && (_zz_when_FpUnit_l190_14 != 24'h0)) && (! _zz_when_FpUnit_l190_14[23]));
+  assign when_FpUnit_l190_4 = (_zz_flagUF_66 && (_zz_when_FpUnit_l190_14 == 24'h0));
+  assign when_FpUnit_l192_4 = ((_zz_flagUF_66 && (_zz_when_FpUnit_l190_14 != 24'h0)) && (! _zz_when_FpUnit_l190_14[23]));
   always @(*) begin
     _zz_res_25 = _zz_res_24;
-    if(when_FpUnit_l342) begin
+    if(when_FpUnit_l346) begin
       _zz_res_25 = 32'h7fc00000;
     end else begin
-      if(when_FpUnit_l343) begin
+      if(when_FpUnit_l347) begin
         _zz_res_25 = 32'h7fc00000;
       end else begin
-        if(when_FpUnit_l244) begin
+        if(when_FpUnit_l248) begin
           _zz_res_25 = {1'b0,8'hff,23'h0};
         end else begin
-          if(when_FpUnit_l308) begin
-            _zz_res_25 = {when_FpUnit_l519,8'h0,23'h0};
+          if(when_FpUnit_l312) begin
+            _zz_res_25 = {when_FpUnit_l530,8'h0,23'h0};
           end
         end
       end
     end
   end
 
-  assign when_FpUnit_l343 = (when_FpUnit_l519 && (! when_FpUnit_l308));
-  assign when_FpUnit_l434 = 1'b0;
-  assign when_FpUnit_l432 = (when_FpUnit_l308 && when_FpUnit_l305);
+  assign when_FpUnit_l347 = (when_FpUnit_l530 && (! when_FpUnit_l312));
+  assign when_FpUnit_l438 = 1'b0;
+  assign when_FpUnit_l436 = (when_FpUnit_l312 && when_FpUnit_l309);
   assign _zz_res_26 = (($signed(_zz_when_FpUnit_l218) < $signed(_zz_when_FpUnit_l218_1)) || (($signed(_zz_when_FpUnit_l218) == $signed(_zz_when_FpUnit_l218_1)) && (_zz_when_FpUnit_l88 < _zz_when_FpUnit_l88_1)));
-  assign _zz_res_27 = ((when_FpUnit_l519 == _zz_when_FpUnit_l243) ? (when_FpUnit_l519 ? ((! _zz_res_26) && (! (($signed(_zz_when_FpUnit_l218) == $signed(_zz_when_FpUnit_l218_1)) && (_zz_when_FpUnit_l88 == _zz_when_FpUnit_l88_1)))) : _zz_res_26) : when_FpUnit_l519);
+  assign _zz_res_27 = ((when_FpUnit_l530 == _zz_when_FpUnit_l247) ? (when_FpUnit_l530 ? ((! _zz_res_26) && (! (($signed(_zz_when_FpUnit_l218) == $signed(_zz_when_FpUnit_l218_1)) && (_zz_when_FpUnit_l88 == _zz_when_FpUnit_l88_1)))) : _zz_res_26) : when_FpUnit_l530);
   always @(*) begin
     _zz_res_28 = io_a[31 : 0];
-    if(when_FpUnit_l429) begin
+    if(when_FpUnit_l433) begin
       _zz_res_28 = 32'h7fc00000;
     end else begin
-      if(when_FpUnit_l342) begin
+      if(when_FpUnit_l346) begin
         _zz_res_28 = io_b[31 : 0];
       end else begin
-        if(when_FpUnit_l431) begin
+        if(when_FpUnit_l435) begin
           _zz_res_28 = io_a[31 : 0];
         end else begin
-          if(when_FpUnit_l432) begin
-            _zz_res_28 = {(when_FpUnit_l434 ? 1'b0 : 1'b1),8'h0,23'h0};
+          if(when_FpUnit_l436) begin
+            _zz_res_28 = {(when_FpUnit_l438 ? 1'b0 : 1'b1),8'h0,23'h0};
           end else begin
-            if(when_FpUnit_l434) begin
+            if(when_FpUnit_l438) begin
               _zz_res_28 = (_zz_res_27 ? io_b[31 : 0] : io_a[31 : 0]);
             end else begin
               _zz_res_28 = (_zz_res_27 ? io_a[31 : 0] : io_b[31 : 0]);
@@ -27767,26 +27813,26 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l429 = (when_FpUnit_l342 && when_FpUnit_l431);
-  assign when_FpUnit_l434_1 = 1'b1;
-  assign when_FpUnit_l432_1 = (when_FpUnit_l308 && when_FpUnit_l305);
+  assign when_FpUnit_l433 = (when_FpUnit_l346 && when_FpUnit_l435);
+  assign when_FpUnit_l438_1 = 1'b1;
+  assign when_FpUnit_l436_1 = (when_FpUnit_l312 && when_FpUnit_l309);
   assign _zz_res_29 = (($signed(_zz_when_FpUnit_l218) < $signed(_zz_when_FpUnit_l218_1)) || (($signed(_zz_when_FpUnit_l218) == $signed(_zz_when_FpUnit_l218_1)) && (_zz_when_FpUnit_l88 < _zz_when_FpUnit_l88_1)));
-  assign _zz_res_30 = ((when_FpUnit_l519 == _zz_when_FpUnit_l243) ? (when_FpUnit_l519 ? ((! _zz_res_29) && (! (($signed(_zz_when_FpUnit_l218) == $signed(_zz_when_FpUnit_l218_1)) && (_zz_when_FpUnit_l88 == _zz_when_FpUnit_l88_1)))) : _zz_res_29) : when_FpUnit_l519);
+  assign _zz_res_30 = ((when_FpUnit_l530 == _zz_when_FpUnit_l247) ? (when_FpUnit_l530 ? ((! _zz_res_29) && (! (($signed(_zz_when_FpUnit_l218) == $signed(_zz_when_FpUnit_l218_1)) && (_zz_when_FpUnit_l88 == _zz_when_FpUnit_l88_1)))) : _zz_res_29) : when_FpUnit_l530);
   always @(*) begin
     _zz_res_31 = io_a[31 : 0];
-    if(when_FpUnit_l429_1) begin
+    if(when_FpUnit_l433_1) begin
       _zz_res_31 = 32'h7fc00000;
     end else begin
-      if(when_FpUnit_l342) begin
+      if(when_FpUnit_l346) begin
         _zz_res_31 = io_b[31 : 0];
       end else begin
-        if(when_FpUnit_l431) begin
+        if(when_FpUnit_l435) begin
           _zz_res_31 = io_a[31 : 0];
         end else begin
-          if(when_FpUnit_l432_1) begin
-            _zz_res_31 = {(when_FpUnit_l434_1 ? 1'b0 : 1'b1),8'h0,23'h0};
+          if(when_FpUnit_l436_1) begin
+            _zz_res_31 = {(when_FpUnit_l438_1 ? 1'b0 : 1'b1),8'h0,23'h0};
           end else begin
-            if(when_FpUnit_l434_1) begin
+            if(when_FpUnit_l438_1) begin
               _zz_res_31 = (_zz_res_30 ? io_b[31 : 0] : io_a[31 : 0]);
             end else begin
               _zz_res_31 = (_zz_res_30 ? io_a[31 : 0] : io_b[31 : 0]);
@@ -27797,7 +27843,7 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l429_1 = (when_FpUnit_l342 && when_FpUnit_l431);
+  assign when_FpUnit_l433_1 = (when_FpUnit_l346 && when_FpUnit_l435);
   always @(*) begin
     _zz_res_32 = io_a[31 : 0];
     case(io_op)
@@ -27815,19 +27861,22 @@ module FpUnit (
     endcase
   end
 
-  assign _zz_res_33 = (((! when_FpUnit_l342) && (! when_FpUnit_l431)) && ((when_FpUnit_l308 && when_FpUnit_l305) || (((when_FpUnit_l519 == _zz_when_FpUnit_l243) && ($signed(_zz_when_FpUnit_l218) == $signed(_zz_when_FpUnit_l218_1))) && (_zz_when_FpUnit_l88 == _zz_when_FpUnit_l88_1))));
-  assign _zz_res_34 = ((((! when_FpUnit_l342) && (! when_FpUnit_l431)) && (! (when_FpUnit_l308 && when_FpUnit_l305))) && ((when_FpUnit_l519 != _zz_when_FpUnit_l243) ? when_FpUnit_l519 : (when_FpUnit_l519 ? ($signed(_zz_when_FpUnit_l218_1) < $signed(_zz_when_FpUnit_l218)) : ($signed(_zz_when_FpUnit_l218) < $signed(_zz_when_FpUnit_l218_1)))));
+  assign _zz_res_33 = (($signed(_zz_when_FpUnit_l218) < $signed(_zz_when_FpUnit_l218_1)) || (($signed(_zz_when_FpUnit_l218) == $signed(_zz_when_FpUnit_l218_1)) && (_zz_when_FpUnit_l88 < _zz_when_FpUnit_l88_1)));
+  assign _zz_res_34 = (($signed(_zz_when_FpUnit_l218) == $signed(_zz_when_FpUnit_l218_1)) && (_zz_when_FpUnit_l88 == _zz_when_FpUnit_l88_1));
+  assign _zz_res_35 = (when_FpUnit_l312 && when_FpUnit_l309);
+  assign _zz_res_36 = (((! when_FpUnit_l346) && (! when_FpUnit_l435)) && (_zz_res_35 || ((when_FpUnit_l530 == _zz_when_FpUnit_l247) && _zz_res_34)));
+  assign _zz_res_37 = ((((! when_FpUnit_l346) && (! when_FpUnit_l435)) && (! _zz_res_35)) && ((when_FpUnit_l530 != _zz_when_FpUnit_l247) ? when_FpUnit_l530 : (when_FpUnit_l530 ? ((! _zz_res_33) && (! _zz_res_34)) : _zz_res_33)));
   always @(*) begin
-    _zz_res_35 = 32'h0;
+    _zz_res_38 = 32'h0;
     case(io_op)
       6'h0a : begin
-        _zz_res_35[0] = _zz_res_33;
+        _zz_res_38[0] = _zz_res_36;
       end
       6'h0b : begin
-        _zz_res_35[0] = _zz_res_34;
+        _zz_res_38[0] = _zz_res_37;
       end
       6'h0c : begin
-        _zz_res_35[0] = (_zz_res_33 || _zz_res_34);
+        _zz_res_38[0] = (_zz_res_36 || _zz_res_37);
       end
       default : begin
       end
@@ -27835,86 +27884,86 @@ module FpUnit (
   end
 
   always @(*) begin
-    _zz_res_36 = 10'h0;
-    _zz_res_36[0] = (when_FpUnit_l519 && when_FpUnit_l244);
-    _zz_res_36[1] = ((((when_FpUnit_l519 && (! when_FpUnit_l244)) && (! when_FpUnit_l342)) && (! when_FpUnit_l308)) && (! _zz_res));
-    _zz_res_36[2] = (when_FpUnit_l519 && _zz_res);
-    _zz_res_36[3] = (when_FpUnit_l519 && when_FpUnit_l308);
-    _zz_res_36[4] = ((! when_FpUnit_l519) && when_FpUnit_l308);
-    _zz_res_36[5] = ((! when_FpUnit_l519) && _zz_res);
-    _zz_res_36[6] = (((((! when_FpUnit_l519) && (! when_FpUnit_l244)) && (! when_FpUnit_l342)) && (! when_FpUnit_l308)) && (! _zz_res));
-    _zz_res_36[7] = ((! when_FpUnit_l519) && when_FpUnit_l244);
-    _zz_res_36[8] = _zz_flagNV;
-    _zz_res_36[9] = (when_FpUnit_l342 && (! _zz_flagNV));
+    _zz_res_39 = 10'h0;
+    _zz_res_39[0] = (when_FpUnit_l530 && when_FpUnit_l248);
+    _zz_res_39[1] = ((((when_FpUnit_l530 && (! when_FpUnit_l248)) && (! when_FpUnit_l346)) && (! when_FpUnit_l312)) && (! _zz_res));
+    _zz_res_39[2] = (when_FpUnit_l530 && _zz_res);
+    _zz_res_39[3] = (when_FpUnit_l530 && when_FpUnit_l312);
+    _zz_res_39[4] = ((! when_FpUnit_l530) && when_FpUnit_l312);
+    _zz_res_39[5] = ((! when_FpUnit_l530) && _zz_res);
+    _zz_res_39[6] = (((((! when_FpUnit_l530) && (! when_FpUnit_l248)) && (! when_FpUnit_l346)) && (! when_FpUnit_l312)) && (! _zz_res));
+    _zz_res_39[7] = ((! when_FpUnit_l530) && when_FpUnit_l248);
+    _zz_res_39[8] = _zz_flagNV;
+    _zz_res_39[9] = (when_FpUnit_l346 && (! _zz_flagNV));
   end
 
-  assign _zz_when_FpUnit_l397_1 = ((when_FpUnit_l519 ^ _zz_when_FpUnit_l243) ^ 1'b0);
-  assign _zz_when_FpUnit_l397_2 = (_zz_when_FpUnit_l397 ^ 1'b0);
-  assign _zz_when_FpUnit_l88_136 = (_zz_when_FpUnit_l88 * _zz_when_FpUnit_l88_1);
-  assign _zz_when_FpUnit_l367_2 = ($signed(_zz__zz_when_FpUnit_l367_2) - $signed(12'h02e));
-  assign _zz_when_FpUnit_l367_3 = ($signed(_zz__zz_when_FpUnit_l367_3) - $signed(12'h017));
-  assign _zz_when_FpUnit_l367_4 = (($signed(_zz_when_FpUnit_l367_3) <= $signed(_zz_when_FpUnit_l367_2)) ? _zz_when_FpUnit_l367_2 : _zz_when_FpUnit_l367_3);
-  assign _zz_when_FpUnit_l367_5 = ($signed(_zz_when_FpUnit_l367_4) - $signed(_zz_when_FpUnit_l367_2));
-  assign _zz_when_FpUnit_l368 = _zz_when_FpUnit_l367_5;
-  assign when_FpUnit_l367 = ($signed(_zz_when_FpUnit_l367_5) <= $signed(12'h0));
+  assign _zz_when_FpUnit_l401_1 = ((when_FpUnit_l530 ^ _zz_when_FpUnit_l247) ^ 1'b0);
+  assign _zz_when_FpUnit_l401_2 = (_zz_when_FpUnit_l401 ^ 1'b0);
+  assign _zz_when_FpUnit_l88_138 = (_zz_when_FpUnit_l88 * _zz_when_FpUnit_l88_1);
+  assign _zz_when_FpUnit_l371_2 = ($signed(_zz__zz_when_FpUnit_l371_2) - $signed(12'h02e));
+  assign _zz_when_FpUnit_l371_3 = ($signed(_zz__zz_when_FpUnit_l371_3) - $signed(12'h017));
+  assign _zz_when_FpUnit_l371_4 = (($signed(_zz_when_FpUnit_l371_3) <= $signed(_zz_when_FpUnit_l371_2)) ? _zz_when_FpUnit_l371_2 : _zz_when_FpUnit_l371_3);
+  assign _zz_when_FpUnit_l371_5 = ($signed(_zz_when_FpUnit_l371_4) - $signed(_zz_when_FpUnit_l371_2));
+  assign _zz_when_FpUnit_l372 = _zz_when_FpUnit_l371_5;
+  assign when_FpUnit_l371 = ($signed(_zz_when_FpUnit_l371_5) <= $signed(12'h0));
   always @(*) begin
-    if(when_FpUnit_l367) begin
-      _zz_when_FpUnit_l88_137 = _zz__zz_when_FpUnit_l88_137;
+    if(when_FpUnit_l371) begin
+      _zz_when_FpUnit_l88_139 = _zz__zz_when_FpUnit_l88_139;
     end else begin
-      if(when_FpUnit_l368) begin
-        _zz_when_FpUnit_l88_137 = 54'h0;
+      if(when_FpUnit_l372) begin
+        _zz_when_FpUnit_l88_139 = 54'h0;
       end else begin
-        _zz_when_FpUnit_l88_137 = _zz__zz_when_FpUnit_l88_137_1;
+        _zz_when_FpUnit_l88_139 = _zz__zz_when_FpUnit_l88_139_1;
       end
     end
   end
 
   always @(*) begin
-    if(when_FpUnit_l367) begin
-      _zz_flagUF_71 = 1'b0;
+    if(when_FpUnit_l371) begin
+      _zz_flagUF_73 = 1'b0;
     end else begin
-      if(when_FpUnit_l368) begin
-        _zz_flagUF_71 = (|_zz_when_FpUnit_l88_136);
+      if(when_FpUnit_l372) begin
+        _zz_flagUF_73 = (|_zz_when_FpUnit_l88_138);
       end else begin
-        _zz_flagUF_71 = (|(_zz__zz_flagUF_71 & _zz__zz_flagUF_71_1));
+        _zz_flagUF_73 = (|(_zz__zz_flagUF_73 & _zz__zz_flagUF_73_1));
       end
     end
   end
 
-  assign when_FpUnit_l368 = (12'h036 <= _zz_when_FpUnit_l368);
-  assign _zz_when_FpUnit_l367_6 = ($signed(_zz_when_FpUnit_l367_4) - $signed(_zz_when_FpUnit_l367_3));
-  assign _zz_when_FpUnit_l368_1 = _zz_when_FpUnit_l367_6;
-  assign when_FpUnit_l367_1 = ($signed(_zz_when_FpUnit_l367_6) <= $signed(12'h0));
+  assign when_FpUnit_l372 = (12'h036 <= _zz_when_FpUnit_l372);
+  assign _zz_when_FpUnit_l371_6 = ($signed(_zz_when_FpUnit_l371_4) - $signed(_zz_when_FpUnit_l371_3));
+  assign _zz_when_FpUnit_l372_1 = _zz_when_FpUnit_l371_6;
+  assign when_FpUnit_l371_1 = ($signed(_zz_when_FpUnit_l371_6) <= $signed(12'h0));
   always @(*) begin
-    if(when_FpUnit_l367_1) begin
-      _zz_when_FpUnit_l88_138 = _zz__zz_when_FpUnit_l88_138;
+    if(when_FpUnit_l371_1) begin
+      _zz_when_FpUnit_l88_140 = _zz__zz_when_FpUnit_l88_140;
     end else begin
-      if(when_FpUnit_l368_1) begin
-        _zz_when_FpUnit_l88_138 = 54'h0;
+      if(when_FpUnit_l372_1) begin
+        _zz_when_FpUnit_l88_140 = 54'h0;
       end else begin
-        _zz_when_FpUnit_l88_138 = _zz__zz_when_FpUnit_l88_138_1;
+        _zz_when_FpUnit_l88_140 = _zz__zz_when_FpUnit_l88_140_1;
       end
     end
   end
 
   always @(*) begin
-    if(when_FpUnit_l367_1) begin
-      _zz_flagUF_72 = 1'b0;
+    if(when_FpUnit_l371_1) begin
+      _zz_flagUF_74 = 1'b0;
     end else begin
-      if(when_FpUnit_l368_1) begin
-        _zz_flagUF_72 = (|_zz_when_FpUnit_l88_2);
+      if(when_FpUnit_l372_1) begin
+        _zz_flagUF_74 = (|_zz_when_FpUnit_l88_2);
       end else begin
-        _zz_flagUF_72 = (|(_zz__zz_flagUF_72 & _zz__zz_flagUF_72_1));
+        _zz_flagUF_74 = (|(_zz__zz_flagUF_74 & _zz__zz_flagUF_74_1));
       end
     end
   end
 
-  assign when_FpUnit_l368_1 = (12'h036 <= _zz_when_FpUnit_l368_1);
-  assign _zz_when_FpUnit_l88_139 = _zz__zz_when_FpUnit_l88_139;
-  assign _zz_when_FpUnit_l88_140 = _zz__zz_when_FpUnit_l88_140;
-  assign _zz_when_FpUnit_l88_141 = ($signed(_zz__zz_when_FpUnit_l88_141) + $signed(_zz__zz_when_FpUnit_l88_141_3));
-  assign _zz_when_FpUnit_l88_142 = _zz_when_FpUnit_l88_141[55];
-  assign _zz_when_FpUnit_l88_143 = (_zz_when_FpUnit_l88_142 ? _zz__zz_when_FpUnit_l88_143 : _zz_when_FpUnit_l88_141);
+  assign when_FpUnit_l372_1 = (12'h036 <= _zz_when_FpUnit_l372_1);
+  assign _zz_when_FpUnit_l88_141 = _zz__zz_when_FpUnit_l88_141;
+  assign _zz_when_FpUnit_l88_142 = _zz__zz_when_FpUnit_l88_142;
+  assign _zz_when_FpUnit_l88_143 = ($signed(_zz__zz_when_FpUnit_l88_143) + $signed(_zz__zz_when_FpUnit_l88_143_3));
+  assign _zz_when_FpUnit_l88_144 = _zz_when_FpUnit_l88_143[55];
+  assign _zz_when_FpUnit_l88_145 = (_zz_when_FpUnit_l88_144 ? _zz__zz_when_FpUnit_l88_145 : _zz_when_FpUnit_l88_143);
   always @(*) begin
     _zz_when_FpUnit_l95_5 = 6'h0;
     if(when_FpUnit_l88_163) begin
@@ -28087,168 +28136,168 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88_163 = _zz_when_FpUnit_l88_143[0];
-  assign when_FpUnit_l88_164 = _zz_when_FpUnit_l88_143[1];
-  assign when_FpUnit_l88_165 = _zz_when_FpUnit_l88_143[2];
-  assign when_FpUnit_l88_166 = _zz_when_FpUnit_l88_143[3];
-  assign when_FpUnit_l88_167 = _zz_when_FpUnit_l88_143[4];
-  assign when_FpUnit_l88_168 = _zz_when_FpUnit_l88_143[5];
-  assign when_FpUnit_l88_169 = _zz_when_FpUnit_l88_143[6];
-  assign when_FpUnit_l88_170 = _zz_when_FpUnit_l88_143[7];
-  assign when_FpUnit_l88_171 = _zz_when_FpUnit_l88_143[8];
-  assign when_FpUnit_l88_172 = _zz_when_FpUnit_l88_143[9];
-  assign when_FpUnit_l88_173 = _zz_when_FpUnit_l88_143[10];
-  assign when_FpUnit_l88_174 = _zz_when_FpUnit_l88_143[11];
-  assign when_FpUnit_l88_175 = _zz_when_FpUnit_l88_143[12];
-  assign when_FpUnit_l88_176 = _zz_when_FpUnit_l88_143[13];
-  assign when_FpUnit_l88_177 = _zz_when_FpUnit_l88_143[14];
-  assign when_FpUnit_l88_178 = _zz_when_FpUnit_l88_143[15];
-  assign when_FpUnit_l88_179 = _zz_when_FpUnit_l88_143[16];
-  assign when_FpUnit_l88_180 = _zz_when_FpUnit_l88_143[17];
-  assign when_FpUnit_l88_181 = _zz_when_FpUnit_l88_143[18];
-  assign when_FpUnit_l88_182 = _zz_when_FpUnit_l88_143[19];
-  assign when_FpUnit_l88_183 = _zz_when_FpUnit_l88_143[20];
-  assign when_FpUnit_l88_184 = _zz_when_FpUnit_l88_143[21];
-  assign when_FpUnit_l88_185 = _zz_when_FpUnit_l88_143[22];
-  assign when_FpUnit_l88_186 = _zz_when_FpUnit_l88_143[23];
-  assign when_FpUnit_l88_187 = _zz_when_FpUnit_l88_143[24];
-  assign when_FpUnit_l88_188 = _zz_when_FpUnit_l88_143[25];
-  assign when_FpUnit_l88_189 = _zz_when_FpUnit_l88_143[26];
-  assign when_FpUnit_l88_190 = _zz_when_FpUnit_l88_143[27];
-  assign when_FpUnit_l88_191 = _zz_when_FpUnit_l88_143[28];
-  assign when_FpUnit_l88_192 = _zz_when_FpUnit_l88_143[29];
-  assign when_FpUnit_l88_193 = _zz_when_FpUnit_l88_143[30];
-  assign when_FpUnit_l88_194 = _zz_when_FpUnit_l88_143[31];
-  assign when_FpUnit_l88_195 = _zz_when_FpUnit_l88_143[32];
-  assign when_FpUnit_l88_196 = _zz_when_FpUnit_l88_143[33];
-  assign when_FpUnit_l88_197 = _zz_when_FpUnit_l88_143[34];
-  assign when_FpUnit_l88_198 = _zz_when_FpUnit_l88_143[35];
-  assign when_FpUnit_l88_199 = _zz_when_FpUnit_l88_143[36];
-  assign when_FpUnit_l88_200 = _zz_when_FpUnit_l88_143[37];
-  assign when_FpUnit_l88_201 = _zz_when_FpUnit_l88_143[38];
-  assign when_FpUnit_l88_202 = _zz_when_FpUnit_l88_143[39];
-  assign when_FpUnit_l88_203 = _zz_when_FpUnit_l88_143[40];
-  assign when_FpUnit_l88_204 = _zz_when_FpUnit_l88_143[41];
-  assign when_FpUnit_l88_205 = _zz_when_FpUnit_l88_143[42];
-  assign when_FpUnit_l88_206 = _zz_when_FpUnit_l88_143[43];
-  assign when_FpUnit_l88_207 = _zz_when_FpUnit_l88_143[44];
-  assign when_FpUnit_l88_208 = _zz_when_FpUnit_l88_143[45];
-  assign when_FpUnit_l88_209 = _zz_when_FpUnit_l88_143[46];
-  assign when_FpUnit_l88_210 = _zz_when_FpUnit_l88_143[47];
-  assign when_FpUnit_l88_211 = _zz_when_FpUnit_l88_143[48];
-  assign when_FpUnit_l88_212 = _zz_when_FpUnit_l88_143[49];
-  assign when_FpUnit_l88_213 = _zz_when_FpUnit_l88_143[50];
-  assign when_FpUnit_l88_214 = _zz_when_FpUnit_l88_143[51];
-  assign when_FpUnit_l88_215 = _zz_when_FpUnit_l88_143[52];
-  assign when_FpUnit_l88_216 = _zz_when_FpUnit_l88_143[53];
-  assign when_FpUnit_l88_217 = _zz_when_FpUnit_l88_143[54];
-  assign when_FpUnit_l88_218 = _zz_when_FpUnit_l88_143[55];
+  assign when_FpUnit_l88_163 = _zz_when_FpUnit_l88_145[0];
+  assign when_FpUnit_l88_164 = _zz_when_FpUnit_l88_145[1];
+  assign when_FpUnit_l88_165 = _zz_when_FpUnit_l88_145[2];
+  assign when_FpUnit_l88_166 = _zz_when_FpUnit_l88_145[3];
+  assign when_FpUnit_l88_167 = _zz_when_FpUnit_l88_145[4];
+  assign when_FpUnit_l88_168 = _zz_when_FpUnit_l88_145[5];
+  assign when_FpUnit_l88_169 = _zz_when_FpUnit_l88_145[6];
+  assign when_FpUnit_l88_170 = _zz_when_FpUnit_l88_145[7];
+  assign when_FpUnit_l88_171 = _zz_when_FpUnit_l88_145[8];
+  assign when_FpUnit_l88_172 = _zz_when_FpUnit_l88_145[9];
+  assign when_FpUnit_l88_173 = _zz_when_FpUnit_l88_145[10];
+  assign when_FpUnit_l88_174 = _zz_when_FpUnit_l88_145[11];
+  assign when_FpUnit_l88_175 = _zz_when_FpUnit_l88_145[12];
+  assign when_FpUnit_l88_176 = _zz_when_FpUnit_l88_145[13];
+  assign when_FpUnit_l88_177 = _zz_when_FpUnit_l88_145[14];
+  assign when_FpUnit_l88_178 = _zz_when_FpUnit_l88_145[15];
+  assign when_FpUnit_l88_179 = _zz_when_FpUnit_l88_145[16];
+  assign when_FpUnit_l88_180 = _zz_when_FpUnit_l88_145[17];
+  assign when_FpUnit_l88_181 = _zz_when_FpUnit_l88_145[18];
+  assign when_FpUnit_l88_182 = _zz_when_FpUnit_l88_145[19];
+  assign when_FpUnit_l88_183 = _zz_when_FpUnit_l88_145[20];
+  assign when_FpUnit_l88_184 = _zz_when_FpUnit_l88_145[21];
+  assign when_FpUnit_l88_185 = _zz_when_FpUnit_l88_145[22];
+  assign when_FpUnit_l88_186 = _zz_when_FpUnit_l88_145[23];
+  assign when_FpUnit_l88_187 = _zz_when_FpUnit_l88_145[24];
+  assign when_FpUnit_l88_188 = _zz_when_FpUnit_l88_145[25];
+  assign when_FpUnit_l88_189 = _zz_when_FpUnit_l88_145[26];
+  assign when_FpUnit_l88_190 = _zz_when_FpUnit_l88_145[27];
+  assign when_FpUnit_l88_191 = _zz_when_FpUnit_l88_145[28];
+  assign when_FpUnit_l88_192 = _zz_when_FpUnit_l88_145[29];
+  assign when_FpUnit_l88_193 = _zz_when_FpUnit_l88_145[30];
+  assign when_FpUnit_l88_194 = _zz_when_FpUnit_l88_145[31];
+  assign when_FpUnit_l88_195 = _zz_when_FpUnit_l88_145[32];
+  assign when_FpUnit_l88_196 = _zz_when_FpUnit_l88_145[33];
+  assign when_FpUnit_l88_197 = _zz_when_FpUnit_l88_145[34];
+  assign when_FpUnit_l88_198 = _zz_when_FpUnit_l88_145[35];
+  assign when_FpUnit_l88_199 = _zz_when_FpUnit_l88_145[36];
+  assign when_FpUnit_l88_200 = _zz_when_FpUnit_l88_145[37];
+  assign when_FpUnit_l88_201 = _zz_when_FpUnit_l88_145[38];
+  assign when_FpUnit_l88_202 = _zz_when_FpUnit_l88_145[39];
+  assign when_FpUnit_l88_203 = _zz_when_FpUnit_l88_145[40];
+  assign when_FpUnit_l88_204 = _zz_when_FpUnit_l88_145[41];
+  assign when_FpUnit_l88_205 = _zz_when_FpUnit_l88_145[42];
+  assign when_FpUnit_l88_206 = _zz_when_FpUnit_l88_145[43];
+  assign when_FpUnit_l88_207 = _zz_when_FpUnit_l88_145[44];
+  assign when_FpUnit_l88_208 = _zz_when_FpUnit_l88_145[45];
+  assign when_FpUnit_l88_209 = _zz_when_FpUnit_l88_145[46];
+  assign when_FpUnit_l88_210 = _zz_when_FpUnit_l88_145[47];
+  assign when_FpUnit_l88_211 = _zz_when_FpUnit_l88_145[48];
+  assign when_FpUnit_l88_212 = _zz_when_FpUnit_l88_145[49];
+  assign when_FpUnit_l88_213 = _zz_when_FpUnit_l88_145[50];
+  assign when_FpUnit_l88_214 = _zz_when_FpUnit_l88_145[51];
+  assign when_FpUnit_l88_215 = _zz_when_FpUnit_l88_145[52];
+  assign when_FpUnit_l88_216 = _zz_when_FpUnit_l88_145[53];
+  assign when_FpUnit_l88_217 = _zz_when_FpUnit_l88_145[54];
+  assign when_FpUnit_l88_218 = _zz_when_FpUnit_l88_145[55];
   always @(*) begin
-    _zz_flagUF_73 = 27'h0;
+    _zz_flagUF_75 = 27'h0;
     if(when_FpUnit_l94_5) begin
       if(when_FpUnit_l95_5) begin
-        _zz_flagUF_73 = _zz__zz_flagUF_73;
+        _zz_flagUF_75 = _zz__zz_flagUF_75;
       end else begin
-        _zz_flagUF_73 = _zz__zz_flagUF_73_2;
+        _zz_flagUF_75 = _zz__zz_flagUF_75_2;
       end
     end
   end
 
   always @(*) begin
-    _zz_flagUF_74 = 1'b0;
+    _zz_flagUF_76 = 1'b0;
     if(when_FpUnit_l94_5) begin
       if(when_FpUnit_l95_5) begin
-        _zz_flagUF_74 = (|(_zz_when_FpUnit_l88_143 & _zz__zz_flagUF_74));
+        _zz_flagUF_76 = (|(_zz_when_FpUnit_l88_145 & _zz__zz_flagUF_76));
       end else begin
-        _zz_flagUF_74 = 1'b0;
+        _zz_flagUF_76 = 1'b0;
       end
     end
   end
 
-  assign _zz_flagUF_75 = ($signed(_zz__zz_flagUF_75) + $signed(_zz_when_FpUnit_l367_4));
-  assign when_FpUnit_l94_5 = (_zz_when_FpUnit_l88_143 != 56'h0);
+  assign _zz_flagUF_77 = ($signed(_zz__zz_flagUF_77) + $signed(_zz_when_FpUnit_l371_4));
+  assign when_FpUnit_l94_5 = (_zz_when_FpUnit_l88_145 != 56'h0);
   assign when_FpUnit_l95_5 = (6'h1a < _zz_when_FpUnit_l95_5);
-  assign _zz_flagUF_76 = (_zz_when_FpUnit_l95_5 - 6'h1a);
-  assign _zz_flagUF_77 = _zz__zz_flagUF_77;
-  assign _zz_flagUF_78 = _zz_flagUF_77;
-  assign _zz_flagUF_79 = (((_zz_flagUF_74 || _zz_flagUF_71) || _zz_flagUF_72) || (|(_zz_flagUF_77 & 29'h0)));
-  assign _zz_flagUF_80 = ($signed(_zz__zz_flagUF_80) < $signed(12'h001));
-  assign _zz_when_FpUnit_l147_5 = (_zz_flagUF_80 ? _zz__zz_when_FpUnit_l147_5 : 12'h0);
+  assign _zz_flagUF_78 = (_zz_when_FpUnit_l95_5 - 6'h1a);
+  assign _zz_flagUF_79 = _zz__zz_flagUF_79;
+  assign _zz_flagUF_80 = _zz_flagUF_79;
+  assign _zz_flagUF_81 = (((_zz_flagUF_76 || _zz_flagUF_73) || _zz_flagUF_74) || (|(_zz_flagUF_79 & 29'h0)));
+  assign _zz_flagUF_82 = ($signed(_zz__zz_flagUF_82) < $signed(12'h001));
+  assign _zz_when_FpUnit_l147_5 = (_zz_flagUF_82 ? _zz__zz_when_FpUnit_l147_5 : 12'h0);
   assign _zz_when_FpUnit_l150_5 = _zz_when_FpUnit_l147_5;
   assign when_FpUnit_l147_5 = ($signed(_zz_when_FpUnit_l147_5) <= $signed(12'h0));
   always @(*) begin
     if(when_FpUnit_l147_5) begin
-      _zz_flagUF_81 = _zz__zz_flagUF_81;
+      _zz_flagUF_83 = _zz__zz_flagUF_83;
     end else begin
       if(when_FpUnit_l150_5) begin
-        _zz_flagUF_81 = 27'h0;
+        _zz_flagUF_83 = 27'h0;
       end else begin
-        _zz_flagUF_81 = _zz__zz_flagUF_81_1;
+        _zz_flagUF_83 = _zz__zz_flagUF_83_1;
       end
     end
   end
 
   always @(*) begin
     if(when_FpUnit_l147_5) begin
-      _zz_flagUF_82 = _zz_flagUF_79;
+      _zz_flagUF_84 = _zz_flagUF_81;
     end else begin
       if(when_FpUnit_l150_5) begin
-        _zz_flagUF_82 = ((|_zz_flagUF_78) || _zz_flagUF_79);
+        _zz_flagUF_84 = ((|_zz_flagUF_80) || _zz_flagUF_81);
       end else begin
-        _zz_flagUF_82 = ((|(_zz_flagUF_78 & _zz__zz_flagUF_82)) || _zz_flagUF_79);
+        _zz_flagUF_84 = ((|(_zz_flagUF_80 & _zz__zz_flagUF_84)) || _zz_flagUF_81);
       end
     end
   end
 
   assign when_FpUnit_l150_5 = (12'h01b <= _zz_when_FpUnit_l150_5);
-  assign _zz_when_FpUnit_l186_15 = (_zz_flagUF_80 ? 12'hf82 : _zz_flagUF_75);
-  assign _zz_flagUF_83 = _zz_flagUF_81[2];
-  assign _zz_flagUF_84 = _zz_flagUF_81[1];
-  assign _zz_flagUF_85 = (_zz_flagUF_81[0] || _zz_flagUF_82);
-  assign _zz_when_FpUnit_l190_15 = _zz_flagUF_81[26 : 3];
+  assign _zz_when_FpUnit_l186_15 = (_zz_flagUF_82 ? 12'hf82 : _zz_flagUF_77);
+  assign _zz_flagUF_85 = _zz_flagUF_83[2];
+  assign _zz_flagUF_86 = _zz_flagUF_83[1];
+  assign _zz_flagUF_87 = (_zz_flagUF_83[0] || _zz_flagUF_84);
+  assign _zz_when_FpUnit_l190_15 = _zz_flagUF_83[26 : 3];
   assign _zz_when_FpUnit_l190_16 = (_zz__zz_when_FpUnit_l190_16 + _zz__zz_when_FpUnit_l190_16_2);
   assign _zz_when_FpUnit_l186_16 = _zz_when_FpUnit_l190_16[24];
   assign _zz_when_FpUnit_l190_17 = (_zz_when_FpUnit_l186_16 ? _zz__zz_when_FpUnit_l190_17 : _zz__zz_when_FpUnit_l190_17_1);
   assign _zz_when_FpUnit_l186_17 = ($signed(_zz__zz_when_FpUnit_l186_17) + $signed(12'h07f));
-  assign _zz_flagUF_86 = ((_zz_flagUF_83 || _zz_flagUF_84) || _zz_flagUF_85);
+  assign _zz_flagUF_88 = ((_zz_flagUF_85 || _zz_flagUF_86) || _zz_flagUF_87);
   assign when_FpUnit_l186_5 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_17));
-  assign _zz_res_37 = {_zz_when_FpUnit_l88_142,8'hff,23'h0};
-  assign _zz_res_38 = {_zz_when_FpUnit_l88_142,8'hfe,23'h7fffff};
+  assign _zz_res_40 = {_zz_when_FpUnit_l88_144,8'hff,23'h0};
+  assign _zz_res_41 = {_zz_when_FpUnit_l88_144,8'hfe,23'h7fffff};
   always @(*) begin
-    _zz_res_39 = 32'h0;
+    _zz_res_42 = 32'h0;
     if(when_FpUnit_l186_5) begin
-      _zz_res_39 = ((io_rm == 3'b001) ? _zz_res_38 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_142 ? _zz_res_37 : _zz_res_38) : ((io_rm == 3'b011) ? (_zz_when_FpUnit_l88_142 ? _zz_res_38 : _zz_res_37) : _zz_res_37)));
+      _zz_res_42 = ((io_rm == 3'b001) ? _zz_res_41 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_144 ? _zz_res_40 : _zz_res_41) : ((io_rm == 3'b011) ? (_zz_when_FpUnit_l88_144 ? _zz_res_41 : _zz_res_40) : _zz_res_40)));
     end else begin
       if(when_FpUnit_l190_5) begin
-        _zz_res_39 = {_zz_when_FpUnit_l88_142,8'h0,23'h0};
+        _zz_res_42 = {_zz_when_FpUnit_l88_144,8'h0,23'h0};
       end else begin
         if(when_FpUnit_l192_5) begin
-          _zz_res_39 = {_zz_when_FpUnit_l88_142,8'h0,_zz_when_FpUnit_l190_17[22 : 0]};
+          _zz_res_42 = {_zz_when_FpUnit_l88_144,8'h0,_zz_when_FpUnit_l190_17[22 : 0]};
         end else begin
-          _zz_res_39 = {_zz_when_FpUnit_l88_142,_zz__zz_res_39,_zz_when_FpUnit_l190_17[22 : 0]};
+          _zz_res_42 = {_zz_when_FpUnit_l88_144,_zz__zz_res_42,_zz_when_FpUnit_l190_17[22 : 0]};
         end
       end
     end
   end
 
-  assign when_FpUnit_l190_5 = (_zz_flagUF_80 && (_zz_when_FpUnit_l190_17 == 24'h0));
-  assign when_FpUnit_l192_5 = ((_zz_flagUF_80 && (_zz_when_FpUnit_l190_17 != 24'h0)) && (! _zz_when_FpUnit_l190_17[23]));
+  assign when_FpUnit_l190_5 = (_zz_flagUF_82 && (_zz_when_FpUnit_l190_17 == 24'h0));
+  assign when_FpUnit_l192_5 = ((_zz_flagUF_82 && (_zz_when_FpUnit_l190_17 != 24'h0)) && (! _zz_when_FpUnit_l190_17[23]));
   always @(*) begin
-    _zz_res_40 = _zz_res_39;
-    if(when_FpUnit_l395) begin
-      _zz_res_40 = 32'h7fc00000;
+    _zz_res_43 = _zz_res_42;
+    if(when_FpUnit_l399) begin
+      _zz_res_43 = 32'h7fc00000;
     end else begin
-      if(when_FpUnit_l396) begin
-        _zz_res_40 = 32'h7fc00000;
+      if(when_FpUnit_l400) begin
+        _zz_res_43 = 32'h7fc00000;
       end else begin
-        if(when_FpUnit_l397) begin
-          _zz_res_40 = 32'h7fc00000;
+        if(when_FpUnit_l401) begin
+          _zz_res_43 = 32'h7fc00000;
         end else begin
-          if(when_FpUnit_l398) begin
-            _zz_res_40 = {_zz_when_FpUnit_l397_1,8'hff,23'h0};
+          if(when_FpUnit_l402) begin
+            _zz_res_43 = {_zz_when_FpUnit_l401_1,8'hff,23'h0};
           end else begin
-            if(when_FpUnit_l399) begin
-              _zz_res_40 = {_zz_when_FpUnit_l397_2,8'hff,23'h0};
+            if(when_FpUnit_l403) begin
+              _zz_res_43 = {_zz_when_FpUnit_l401_2,8'hff,23'h0};
             end
           end
         end
@@ -28256,77 +28305,77 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l395 = ((when_FpUnit_l342 || when_FpUnit_l431) || _zz_when_FpUnit_l395);
-  assign when_FpUnit_l396 = ((when_FpUnit_l244 && when_FpUnit_l305) || (when_FpUnit_l308 && when_FpUnit_l245));
-  assign when_FpUnit_l397 = (((when_FpUnit_l244 || when_FpUnit_l245) && when_FpUnit_l399) && (_zz_when_FpUnit_l397_1 != _zz_when_FpUnit_l397_2));
-  assign when_FpUnit_l398 = (when_FpUnit_l244 || when_FpUnit_l245);
-  assign _zz_when_FpUnit_l397_3 = ((when_FpUnit_l519 ^ _zz_when_FpUnit_l243) ^ 1'b0);
-  assign _zz_when_FpUnit_l397_4 = (_zz_when_FpUnit_l397 ^ 1'b1);
-  assign _zz_when_FpUnit_l88_144 = (_zz_when_FpUnit_l88 * _zz_when_FpUnit_l88_1);
-  assign _zz_when_FpUnit_l367_7 = ($signed(_zz__zz_when_FpUnit_l367_7) - $signed(12'h02e));
-  assign _zz_when_FpUnit_l367_8 = ($signed(_zz__zz_when_FpUnit_l367_8) - $signed(12'h017));
-  assign _zz_when_FpUnit_l367_9 = (($signed(_zz_when_FpUnit_l367_8) <= $signed(_zz_when_FpUnit_l367_7)) ? _zz_when_FpUnit_l367_7 : _zz_when_FpUnit_l367_8);
-  assign _zz_when_FpUnit_l367_10 = ($signed(_zz_when_FpUnit_l367_9) - $signed(_zz_when_FpUnit_l367_7));
-  assign _zz_when_FpUnit_l368_2 = _zz_when_FpUnit_l367_10;
-  assign when_FpUnit_l367_2 = ($signed(_zz_when_FpUnit_l367_10) <= $signed(12'h0));
+  assign when_FpUnit_l399 = ((when_FpUnit_l346 || when_FpUnit_l435) || _zz_when_FpUnit_l399);
+  assign when_FpUnit_l400 = ((when_FpUnit_l248 && when_FpUnit_l309) || (when_FpUnit_l312 && when_FpUnit_l249));
+  assign when_FpUnit_l401 = (((when_FpUnit_l248 || when_FpUnit_l249) && when_FpUnit_l403) && (_zz_when_FpUnit_l401_1 != _zz_when_FpUnit_l401_2));
+  assign when_FpUnit_l402 = (when_FpUnit_l248 || when_FpUnit_l249);
+  assign _zz_when_FpUnit_l401_3 = ((when_FpUnit_l530 ^ _zz_when_FpUnit_l247) ^ 1'b0);
+  assign _zz_when_FpUnit_l401_4 = (_zz_when_FpUnit_l401 ^ 1'b1);
+  assign _zz_when_FpUnit_l88_146 = (_zz_when_FpUnit_l88 * _zz_when_FpUnit_l88_1);
+  assign _zz_when_FpUnit_l371_7 = ($signed(_zz__zz_when_FpUnit_l371_7) - $signed(12'h02e));
+  assign _zz_when_FpUnit_l371_8 = ($signed(_zz__zz_when_FpUnit_l371_8) - $signed(12'h017));
+  assign _zz_when_FpUnit_l371_9 = (($signed(_zz_when_FpUnit_l371_8) <= $signed(_zz_when_FpUnit_l371_7)) ? _zz_when_FpUnit_l371_7 : _zz_when_FpUnit_l371_8);
+  assign _zz_when_FpUnit_l371_10 = ($signed(_zz_when_FpUnit_l371_9) - $signed(_zz_when_FpUnit_l371_7));
+  assign _zz_when_FpUnit_l372_2 = _zz_when_FpUnit_l371_10;
+  assign when_FpUnit_l371_2 = ($signed(_zz_when_FpUnit_l371_10) <= $signed(12'h0));
   always @(*) begin
-    if(when_FpUnit_l367_2) begin
-      _zz_when_FpUnit_l88_145 = _zz__zz_when_FpUnit_l88_145;
+    if(when_FpUnit_l371_2) begin
+      _zz_when_FpUnit_l88_147 = _zz__zz_when_FpUnit_l88_147;
     end else begin
-      if(when_FpUnit_l368_2) begin
-        _zz_when_FpUnit_l88_145 = 54'h0;
+      if(when_FpUnit_l372_2) begin
+        _zz_when_FpUnit_l88_147 = 54'h0;
       end else begin
-        _zz_when_FpUnit_l88_145 = _zz__zz_when_FpUnit_l88_145_1;
+        _zz_when_FpUnit_l88_147 = _zz__zz_when_FpUnit_l88_147_1;
       end
     end
   end
 
   always @(*) begin
-    if(when_FpUnit_l367_2) begin
-      _zz_flagUF_87 = 1'b0;
+    if(when_FpUnit_l371_2) begin
+      _zz_flagUF_89 = 1'b0;
     end else begin
-      if(when_FpUnit_l368_2) begin
-        _zz_flagUF_87 = (|_zz_when_FpUnit_l88_144);
+      if(when_FpUnit_l372_2) begin
+        _zz_flagUF_89 = (|_zz_when_FpUnit_l88_146);
       end else begin
-        _zz_flagUF_87 = (|(_zz__zz_flagUF_87 & _zz__zz_flagUF_87_1));
+        _zz_flagUF_89 = (|(_zz__zz_flagUF_89 & _zz__zz_flagUF_89_1));
       end
     end
   end
 
-  assign when_FpUnit_l368_2 = (12'h036 <= _zz_when_FpUnit_l368_2);
-  assign _zz_when_FpUnit_l367_11 = ($signed(_zz_when_FpUnit_l367_9) - $signed(_zz_when_FpUnit_l367_8));
-  assign _zz_when_FpUnit_l368_3 = _zz_when_FpUnit_l367_11;
-  assign when_FpUnit_l367_3 = ($signed(_zz_when_FpUnit_l367_11) <= $signed(12'h0));
+  assign when_FpUnit_l372_2 = (12'h036 <= _zz_when_FpUnit_l372_2);
+  assign _zz_when_FpUnit_l371_11 = ($signed(_zz_when_FpUnit_l371_9) - $signed(_zz_when_FpUnit_l371_8));
+  assign _zz_when_FpUnit_l372_3 = _zz_when_FpUnit_l371_11;
+  assign when_FpUnit_l371_3 = ($signed(_zz_when_FpUnit_l371_11) <= $signed(12'h0));
   always @(*) begin
-    if(when_FpUnit_l367_3) begin
-      _zz_when_FpUnit_l88_146 = _zz__zz_when_FpUnit_l88_146;
+    if(when_FpUnit_l371_3) begin
+      _zz_when_FpUnit_l88_148 = _zz__zz_when_FpUnit_l88_148;
     end else begin
-      if(when_FpUnit_l368_3) begin
-        _zz_when_FpUnit_l88_146 = 54'h0;
+      if(when_FpUnit_l372_3) begin
+        _zz_when_FpUnit_l88_148 = 54'h0;
       end else begin
-        _zz_when_FpUnit_l88_146 = _zz__zz_when_FpUnit_l88_146_1;
+        _zz_when_FpUnit_l88_148 = _zz__zz_when_FpUnit_l88_148_1;
       end
     end
   end
 
   always @(*) begin
-    if(when_FpUnit_l367_3) begin
-      _zz_flagUF_88 = 1'b0;
+    if(when_FpUnit_l371_3) begin
+      _zz_flagUF_90 = 1'b0;
     end else begin
-      if(when_FpUnit_l368_3) begin
-        _zz_flagUF_88 = (|_zz_when_FpUnit_l88_2);
+      if(when_FpUnit_l372_3) begin
+        _zz_flagUF_90 = (|_zz_when_FpUnit_l88_2);
       end else begin
-        _zz_flagUF_88 = (|(_zz__zz_flagUF_88 & _zz__zz_flagUF_88_1));
+        _zz_flagUF_90 = (|(_zz__zz_flagUF_90 & _zz__zz_flagUF_90_1));
       end
     end
   end
 
-  assign when_FpUnit_l368_3 = (12'h036 <= _zz_when_FpUnit_l368_3);
-  assign _zz_when_FpUnit_l88_147 = _zz__zz_when_FpUnit_l88_147;
-  assign _zz_when_FpUnit_l88_148 = _zz__zz_when_FpUnit_l88_148;
-  assign _zz_when_FpUnit_l88_149 = ($signed(_zz__zz_when_FpUnit_l88_149) + $signed(_zz__zz_when_FpUnit_l88_149_3));
-  assign _zz_when_FpUnit_l88_150 = _zz_when_FpUnit_l88_149[55];
-  assign _zz_when_FpUnit_l88_151 = (_zz_when_FpUnit_l88_150 ? _zz__zz_when_FpUnit_l88_151 : _zz_when_FpUnit_l88_149);
+  assign when_FpUnit_l372_3 = (12'h036 <= _zz_when_FpUnit_l372_3);
+  assign _zz_when_FpUnit_l88_149 = _zz__zz_when_FpUnit_l88_149;
+  assign _zz_when_FpUnit_l88_150 = _zz__zz_when_FpUnit_l88_150;
+  assign _zz_when_FpUnit_l88_151 = ($signed(_zz__zz_when_FpUnit_l88_151) + $signed(_zz__zz_when_FpUnit_l88_151_3));
+  assign _zz_when_FpUnit_l88_152 = _zz_when_FpUnit_l88_151[55];
+  assign _zz_when_FpUnit_l88_153 = (_zz_when_FpUnit_l88_152 ? _zz__zz_when_FpUnit_l88_153 : _zz_when_FpUnit_l88_151);
   always @(*) begin
     _zz_when_FpUnit_l95_6 = 6'h0;
     if(when_FpUnit_l88_219) begin
@@ -28499,168 +28548,168 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88_219 = _zz_when_FpUnit_l88_151[0];
-  assign when_FpUnit_l88_220 = _zz_when_FpUnit_l88_151[1];
-  assign when_FpUnit_l88_221 = _zz_when_FpUnit_l88_151[2];
-  assign when_FpUnit_l88_222 = _zz_when_FpUnit_l88_151[3];
-  assign when_FpUnit_l88_223 = _zz_when_FpUnit_l88_151[4];
-  assign when_FpUnit_l88_224 = _zz_when_FpUnit_l88_151[5];
-  assign when_FpUnit_l88_225 = _zz_when_FpUnit_l88_151[6];
-  assign when_FpUnit_l88_226 = _zz_when_FpUnit_l88_151[7];
-  assign when_FpUnit_l88_227 = _zz_when_FpUnit_l88_151[8];
-  assign when_FpUnit_l88_228 = _zz_when_FpUnit_l88_151[9];
-  assign when_FpUnit_l88_229 = _zz_when_FpUnit_l88_151[10];
-  assign when_FpUnit_l88_230 = _zz_when_FpUnit_l88_151[11];
-  assign when_FpUnit_l88_231 = _zz_when_FpUnit_l88_151[12];
-  assign when_FpUnit_l88_232 = _zz_when_FpUnit_l88_151[13];
-  assign when_FpUnit_l88_233 = _zz_when_FpUnit_l88_151[14];
-  assign when_FpUnit_l88_234 = _zz_when_FpUnit_l88_151[15];
-  assign when_FpUnit_l88_235 = _zz_when_FpUnit_l88_151[16];
-  assign when_FpUnit_l88_236 = _zz_when_FpUnit_l88_151[17];
-  assign when_FpUnit_l88_237 = _zz_when_FpUnit_l88_151[18];
-  assign when_FpUnit_l88_238 = _zz_when_FpUnit_l88_151[19];
-  assign when_FpUnit_l88_239 = _zz_when_FpUnit_l88_151[20];
-  assign when_FpUnit_l88_240 = _zz_when_FpUnit_l88_151[21];
-  assign when_FpUnit_l88_241 = _zz_when_FpUnit_l88_151[22];
-  assign when_FpUnit_l88_242 = _zz_when_FpUnit_l88_151[23];
-  assign when_FpUnit_l88_243 = _zz_when_FpUnit_l88_151[24];
-  assign when_FpUnit_l88_244 = _zz_when_FpUnit_l88_151[25];
-  assign when_FpUnit_l88_245 = _zz_when_FpUnit_l88_151[26];
-  assign when_FpUnit_l88_246 = _zz_when_FpUnit_l88_151[27];
-  assign when_FpUnit_l88_247 = _zz_when_FpUnit_l88_151[28];
-  assign when_FpUnit_l88_248 = _zz_when_FpUnit_l88_151[29];
-  assign when_FpUnit_l88_249 = _zz_when_FpUnit_l88_151[30];
-  assign when_FpUnit_l88_250 = _zz_when_FpUnit_l88_151[31];
-  assign when_FpUnit_l88_251 = _zz_when_FpUnit_l88_151[32];
-  assign when_FpUnit_l88_252 = _zz_when_FpUnit_l88_151[33];
-  assign when_FpUnit_l88_253 = _zz_when_FpUnit_l88_151[34];
-  assign when_FpUnit_l88_254 = _zz_when_FpUnit_l88_151[35];
-  assign when_FpUnit_l88_255 = _zz_when_FpUnit_l88_151[36];
-  assign when_FpUnit_l88_256 = _zz_when_FpUnit_l88_151[37];
-  assign when_FpUnit_l88_257 = _zz_when_FpUnit_l88_151[38];
-  assign when_FpUnit_l88_258 = _zz_when_FpUnit_l88_151[39];
-  assign when_FpUnit_l88_259 = _zz_when_FpUnit_l88_151[40];
-  assign when_FpUnit_l88_260 = _zz_when_FpUnit_l88_151[41];
-  assign when_FpUnit_l88_261 = _zz_when_FpUnit_l88_151[42];
-  assign when_FpUnit_l88_262 = _zz_when_FpUnit_l88_151[43];
-  assign when_FpUnit_l88_263 = _zz_when_FpUnit_l88_151[44];
-  assign when_FpUnit_l88_264 = _zz_when_FpUnit_l88_151[45];
-  assign when_FpUnit_l88_265 = _zz_when_FpUnit_l88_151[46];
-  assign when_FpUnit_l88_266 = _zz_when_FpUnit_l88_151[47];
-  assign when_FpUnit_l88_267 = _zz_when_FpUnit_l88_151[48];
-  assign when_FpUnit_l88_268 = _zz_when_FpUnit_l88_151[49];
-  assign when_FpUnit_l88_269 = _zz_when_FpUnit_l88_151[50];
-  assign when_FpUnit_l88_270 = _zz_when_FpUnit_l88_151[51];
-  assign when_FpUnit_l88_271 = _zz_when_FpUnit_l88_151[52];
-  assign when_FpUnit_l88_272 = _zz_when_FpUnit_l88_151[53];
-  assign when_FpUnit_l88_273 = _zz_when_FpUnit_l88_151[54];
-  assign when_FpUnit_l88_274 = _zz_when_FpUnit_l88_151[55];
+  assign when_FpUnit_l88_219 = _zz_when_FpUnit_l88_153[0];
+  assign when_FpUnit_l88_220 = _zz_when_FpUnit_l88_153[1];
+  assign when_FpUnit_l88_221 = _zz_when_FpUnit_l88_153[2];
+  assign when_FpUnit_l88_222 = _zz_when_FpUnit_l88_153[3];
+  assign when_FpUnit_l88_223 = _zz_when_FpUnit_l88_153[4];
+  assign when_FpUnit_l88_224 = _zz_when_FpUnit_l88_153[5];
+  assign when_FpUnit_l88_225 = _zz_when_FpUnit_l88_153[6];
+  assign when_FpUnit_l88_226 = _zz_when_FpUnit_l88_153[7];
+  assign when_FpUnit_l88_227 = _zz_when_FpUnit_l88_153[8];
+  assign when_FpUnit_l88_228 = _zz_when_FpUnit_l88_153[9];
+  assign when_FpUnit_l88_229 = _zz_when_FpUnit_l88_153[10];
+  assign when_FpUnit_l88_230 = _zz_when_FpUnit_l88_153[11];
+  assign when_FpUnit_l88_231 = _zz_when_FpUnit_l88_153[12];
+  assign when_FpUnit_l88_232 = _zz_when_FpUnit_l88_153[13];
+  assign when_FpUnit_l88_233 = _zz_when_FpUnit_l88_153[14];
+  assign when_FpUnit_l88_234 = _zz_when_FpUnit_l88_153[15];
+  assign when_FpUnit_l88_235 = _zz_when_FpUnit_l88_153[16];
+  assign when_FpUnit_l88_236 = _zz_when_FpUnit_l88_153[17];
+  assign when_FpUnit_l88_237 = _zz_when_FpUnit_l88_153[18];
+  assign when_FpUnit_l88_238 = _zz_when_FpUnit_l88_153[19];
+  assign when_FpUnit_l88_239 = _zz_when_FpUnit_l88_153[20];
+  assign when_FpUnit_l88_240 = _zz_when_FpUnit_l88_153[21];
+  assign when_FpUnit_l88_241 = _zz_when_FpUnit_l88_153[22];
+  assign when_FpUnit_l88_242 = _zz_when_FpUnit_l88_153[23];
+  assign when_FpUnit_l88_243 = _zz_when_FpUnit_l88_153[24];
+  assign when_FpUnit_l88_244 = _zz_when_FpUnit_l88_153[25];
+  assign when_FpUnit_l88_245 = _zz_when_FpUnit_l88_153[26];
+  assign when_FpUnit_l88_246 = _zz_when_FpUnit_l88_153[27];
+  assign when_FpUnit_l88_247 = _zz_when_FpUnit_l88_153[28];
+  assign when_FpUnit_l88_248 = _zz_when_FpUnit_l88_153[29];
+  assign when_FpUnit_l88_249 = _zz_when_FpUnit_l88_153[30];
+  assign when_FpUnit_l88_250 = _zz_when_FpUnit_l88_153[31];
+  assign when_FpUnit_l88_251 = _zz_when_FpUnit_l88_153[32];
+  assign when_FpUnit_l88_252 = _zz_when_FpUnit_l88_153[33];
+  assign when_FpUnit_l88_253 = _zz_when_FpUnit_l88_153[34];
+  assign when_FpUnit_l88_254 = _zz_when_FpUnit_l88_153[35];
+  assign when_FpUnit_l88_255 = _zz_when_FpUnit_l88_153[36];
+  assign when_FpUnit_l88_256 = _zz_when_FpUnit_l88_153[37];
+  assign when_FpUnit_l88_257 = _zz_when_FpUnit_l88_153[38];
+  assign when_FpUnit_l88_258 = _zz_when_FpUnit_l88_153[39];
+  assign when_FpUnit_l88_259 = _zz_when_FpUnit_l88_153[40];
+  assign when_FpUnit_l88_260 = _zz_when_FpUnit_l88_153[41];
+  assign when_FpUnit_l88_261 = _zz_when_FpUnit_l88_153[42];
+  assign when_FpUnit_l88_262 = _zz_when_FpUnit_l88_153[43];
+  assign when_FpUnit_l88_263 = _zz_when_FpUnit_l88_153[44];
+  assign when_FpUnit_l88_264 = _zz_when_FpUnit_l88_153[45];
+  assign when_FpUnit_l88_265 = _zz_when_FpUnit_l88_153[46];
+  assign when_FpUnit_l88_266 = _zz_when_FpUnit_l88_153[47];
+  assign when_FpUnit_l88_267 = _zz_when_FpUnit_l88_153[48];
+  assign when_FpUnit_l88_268 = _zz_when_FpUnit_l88_153[49];
+  assign when_FpUnit_l88_269 = _zz_when_FpUnit_l88_153[50];
+  assign when_FpUnit_l88_270 = _zz_when_FpUnit_l88_153[51];
+  assign when_FpUnit_l88_271 = _zz_when_FpUnit_l88_153[52];
+  assign when_FpUnit_l88_272 = _zz_when_FpUnit_l88_153[53];
+  assign when_FpUnit_l88_273 = _zz_when_FpUnit_l88_153[54];
+  assign when_FpUnit_l88_274 = _zz_when_FpUnit_l88_153[55];
   always @(*) begin
-    _zz_flagUF_89 = 27'h0;
+    _zz_flagUF_91 = 27'h0;
     if(when_FpUnit_l94_6) begin
       if(when_FpUnit_l95_6) begin
-        _zz_flagUF_89 = _zz__zz_flagUF_89;
+        _zz_flagUF_91 = _zz__zz_flagUF_91;
       end else begin
-        _zz_flagUF_89 = _zz__zz_flagUF_89_2;
+        _zz_flagUF_91 = _zz__zz_flagUF_91_2;
       end
     end
   end
 
   always @(*) begin
-    _zz_flagUF_90 = 1'b0;
+    _zz_flagUF_92 = 1'b0;
     if(when_FpUnit_l94_6) begin
       if(when_FpUnit_l95_6) begin
-        _zz_flagUF_90 = (|(_zz_when_FpUnit_l88_151 & _zz__zz_flagUF_90));
+        _zz_flagUF_92 = (|(_zz_when_FpUnit_l88_153 & _zz__zz_flagUF_92));
       end else begin
-        _zz_flagUF_90 = 1'b0;
+        _zz_flagUF_92 = 1'b0;
       end
     end
   end
 
-  assign _zz_flagUF_91 = ($signed(_zz__zz_flagUF_91) + $signed(_zz_when_FpUnit_l367_9));
-  assign when_FpUnit_l94_6 = (_zz_when_FpUnit_l88_151 != 56'h0);
+  assign _zz_flagUF_93 = ($signed(_zz__zz_flagUF_93) + $signed(_zz_when_FpUnit_l371_9));
+  assign when_FpUnit_l94_6 = (_zz_when_FpUnit_l88_153 != 56'h0);
   assign when_FpUnit_l95_6 = (6'h1a < _zz_when_FpUnit_l95_6);
-  assign _zz_flagUF_92 = (_zz_when_FpUnit_l95_6 - 6'h1a);
-  assign _zz_flagUF_93 = _zz__zz_flagUF_93;
-  assign _zz_flagUF_94 = _zz_flagUF_93;
-  assign _zz_flagUF_95 = (((_zz_flagUF_90 || _zz_flagUF_87) || _zz_flagUF_88) || (|(_zz_flagUF_93 & 29'h0)));
-  assign _zz_flagUF_96 = ($signed(_zz__zz_flagUF_96) < $signed(12'h001));
-  assign _zz_when_FpUnit_l147_6 = (_zz_flagUF_96 ? _zz__zz_when_FpUnit_l147_6 : 12'h0);
+  assign _zz_flagUF_94 = (_zz_when_FpUnit_l95_6 - 6'h1a);
+  assign _zz_flagUF_95 = _zz__zz_flagUF_95;
+  assign _zz_flagUF_96 = _zz_flagUF_95;
+  assign _zz_flagUF_97 = (((_zz_flagUF_92 || _zz_flagUF_89) || _zz_flagUF_90) || (|(_zz_flagUF_95 & 29'h0)));
+  assign _zz_flagUF_98 = ($signed(_zz__zz_flagUF_98) < $signed(12'h001));
+  assign _zz_when_FpUnit_l147_6 = (_zz_flagUF_98 ? _zz__zz_when_FpUnit_l147_6 : 12'h0);
   assign _zz_when_FpUnit_l150_6 = _zz_when_FpUnit_l147_6;
   assign when_FpUnit_l147_6 = ($signed(_zz_when_FpUnit_l147_6) <= $signed(12'h0));
   always @(*) begin
     if(when_FpUnit_l147_6) begin
-      _zz_flagUF_97 = _zz__zz_flagUF_97;
+      _zz_flagUF_99 = _zz__zz_flagUF_99;
     end else begin
       if(when_FpUnit_l150_6) begin
-        _zz_flagUF_97 = 27'h0;
+        _zz_flagUF_99 = 27'h0;
       end else begin
-        _zz_flagUF_97 = _zz__zz_flagUF_97_1;
+        _zz_flagUF_99 = _zz__zz_flagUF_99_1;
       end
     end
   end
 
   always @(*) begin
     if(when_FpUnit_l147_6) begin
-      _zz_flagUF_98 = _zz_flagUF_95;
+      _zz_flagUF_100 = _zz_flagUF_97;
     end else begin
       if(when_FpUnit_l150_6) begin
-        _zz_flagUF_98 = ((|_zz_flagUF_94) || _zz_flagUF_95);
+        _zz_flagUF_100 = ((|_zz_flagUF_96) || _zz_flagUF_97);
       end else begin
-        _zz_flagUF_98 = ((|(_zz_flagUF_94 & _zz__zz_flagUF_98)) || _zz_flagUF_95);
+        _zz_flagUF_100 = ((|(_zz_flagUF_96 & _zz__zz_flagUF_100)) || _zz_flagUF_97);
       end
     end
   end
 
   assign when_FpUnit_l150_6 = (12'h01b <= _zz_when_FpUnit_l150_6);
-  assign _zz_when_FpUnit_l186_18 = (_zz_flagUF_96 ? 12'hf82 : _zz_flagUF_91);
-  assign _zz_flagUF_99 = _zz_flagUF_97[2];
-  assign _zz_flagUF_100 = _zz_flagUF_97[1];
-  assign _zz_flagUF_101 = (_zz_flagUF_97[0] || _zz_flagUF_98);
-  assign _zz_when_FpUnit_l190_18 = _zz_flagUF_97[26 : 3];
+  assign _zz_when_FpUnit_l186_18 = (_zz_flagUF_98 ? 12'hf82 : _zz_flagUF_93);
+  assign _zz_flagUF_101 = _zz_flagUF_99[2];
+  assign _zz_flagUF_102 = _zz_flagUF_99[1];
+  assign _zz_flagUF_103 = (_zz_flagUF_99[0] || _zz_flagUF_100);
+  assign _zz_when_FpUnit_l190_18 = _zz_flagUF_99[26 : 3];
   assign _zz_when_FpUnit_l190_19 = (_zz__zz_when_FpUnit_l190_19 + _zz__zz_when_FpUnit_l190_19_2);
   assign _zz_when_FpUnit_l186_19 = _zz_when_FpUnit_l190_19[24];
   assign _zz_when_FpUnit_l190_20 = (_zz_when_FpUnit_l186_19 ? _zz__zz_when_FpUnit_l190_20 : _zz__zz_when_FpUnit_l190_20_1);
   assign _zz_when_FpUnit_l186_20 = ($signed(_zz__zz_when_FpUnit_l186_20) + $signed(12'h07f));
-  assign _zz_flagUF_102 = ((_zz_flagUF_99 || _zz_flagUF_100) || _zz_flagUF_101);
+  assign _zz_flagUF_104 = ((_zz_flagUF_101 || _zz_flagUF_102) || _zz_flagUF_103);
   assign when_FpUnit_l186_6 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_20));
-  assign _zz_res_41 = {_zz_when_FpUnit_l88_150,8'hff,23'h0};
-  assign _zz_res_42 = {_zz_when_FpUnit_l88_150,8'hfe,23'h7fffff};
+  assign _zz_res_44 = {_zz_when_FpUnit_l88_152,8'hff,23'h0};
+  assign _zz_res_45 = {_zz_when_FpUnit_l88_152,8'hfe,23'h7fffff};
   always @(*) begin
-    _zz_res_43 = 32'h0;
+    _zz_res_46 = 32'h0;
     if(when_FpUnit_l186_6) begin
-      _zz_res_43 = ((io_rm == 3'b001) ? _zz_res_42 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_150 ? _zz_res_41 : _zz_res_42) : ((io_rm == 3'b011) ? (_zz_when_FpUnit_l88_150 ? _zz_res_42 : _zz_res_41) : _zz_res_41)));
+      _zz_res_46 = ((io_rm == 3'b001) ? _zz_res_45 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_152 ? _zz_res_44 : _zz_res_45) : ((io_rm == 3'b011) ? (_zz_when_FpUnit_l88_152 ? _zz_res_45 : _zz_res_44) : _zz_res_44)));
     end else begin
       if(when_FpUnit_l190_6) begin
-        _zz_res_43 = {_zz_when_FpUnit_l88_150,8'h0,23'h0};
+        _zz_res_46 = {_zz_when_FpUnit_l88_152,8'h0,23'h0};
       end else begin
         if(when_FpUnit_l192_6) begin
-          _zz_res_43 = {_zz_when_FpUnit_l88_150,8'h0,_zz_when_FpUnit_l190_20[22 : 0]};
+          _zz_res_46 = {_zz_when_FpUnit_l88_152,8'h0,_zz_when_FpUnit_l190_20[22 : 0]};
         end else begin
-          _zz_res_43 = {_zz_when_FpUnit_l88_150,_zz__zz_res_43,_zz_when_FpUnit_l190_20[22 : 0]};
+          _zz_res_46 = {_zz_when_FpUnit_l88_152,_zz__zz_res_46,_zz_when_FpUnit_l190_20[22 : 0]};
         end
       end
     end
   end
 
-  assign when_FpUnit_l190_6 = (_zz_flagUF_96 && (_zz_when_FpUnit_l190_20 == 24'h0));
-  assign when_FpUnit_l192_6 = ((_zz_flagUF_96 && (_zz_when_FpUnit_l190_20 != 24'h0)) && (! _zz_when_FpUnit_l190_20[23]));
+  assign when_FpUnit_l190_6 = (_zz_flagUF_98 && (_zz_when_FpUnit_l190_20 == 24'h0));
+  assign when_FpUnit_l192_6 = ((_zz_flagUF_98 && (_zz_when_FpUnit_l190_20 != 24'h0)) && (! _zz_when_FpUnit_l190_20[23]));
   always @(*) begin
-    _zz_res_44 = _zz_res_43;
-    if(when_FpUnit_l395_1) begin
-      _zz_res_44 = 32'h7fc00000;
+    _zz_res_47 = _zz_res_46;
+    if(when_FpUnit_l399_1) begin
+      _zz_res_47 = 32'h7fc00000;
     end else begin
-      if(when_FpUnit_l396_1) begin
-        _zz_res_44 = 32'h7fc00000;
+      if(when_FpUnit_l400_1) begin
+        _zz_res_47 = 32'h7fc00000;
       end else begin
-        if(when_FpUnit_l397_1) begin
-          _zz_res_44 = 32'h7fc00000;
+        if(when_FpUnit_l401_1) begin
+          _zz_res_47 = 32'h7fc00000;
         end else begin
-          if(when_FpUnit_l398_1) begin
-            _zz_res_44 = {_zz_when_FpUnit_l397_3,8'hff,23'h0};
+          if(when_FpUnit_l402_1) begin
+            _zz_res_47 = {_zz_when_FpUnit_l401_3,8'hff,23'h0};
           end else begin
-            if(when_FpUnit_l399) begin
-              _zz_res_44 = {_zz_when_FpUnit_l397_4,8'hff,23'h0};
+            if(when_FpUnit_l403) begin
+              _zz_res_47 = {_zz_when_FpUnit_l401_4,8'hff,23'h0};
             end
           end
         end
@@ -28668,77 +28717,77 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l395_1 = ((when_FpUnit_l342 || when_FpUnit_l431) || _zz_when_FpUnit_l395);
-  assign when_FpUnit_l396_1 = ((when_FpUnit_l244 && when_FpUnit_l305) || (when_FpUnit_l308 && when_FpUnit_l245));
-  assign when_FpUnit_l397_1 = (((when_FpUnit_l244 || when_FpUnit_l245) && when_FpUnit_l399) && (_zz_when_FpUnit_l397_3 != _zz_when_FpUnit_l397_4));
-  assign when_FpUnit_l398_1 = (when_FpUnit_l244 || when_FpUnit_l245);
-  assign _zz_when_FpUnit_l397_5 = ((when_FpUnit_l519 ^ _zz_when_FpUnit_l243) ^ 1'b1);
-  assign _zz_when_FpUnit_l397_6 = (_zz_when_FpUnit_l397 ^ 1'b0);
-  assign _zz_when_FpUnit_l88_152 = (_zz_when_FpUnit_l88 * _zz_when_FpUnit_l88_1);
-  assign _zz_when_FpUnit_l367_12 = ($signed(_zz__zz_when_FpUnit_l367_12) - $signed(12'h02e));
-  assign _zz_when_FpUnit_l367_13 = ($signed(_zz__zz_when_FpUnit_l367_13) - $signed(12'h017));
-  assign _zz_when_FpUnit_l367_14 = (($signed(_zz_when_FpUnit_l367_13) <= $signed(_zz_when_FpUnit_l367_12)) ? _zz_when_FpUnit_l367_12 : _zz_when_FpUnit_l367_13);
-  assign _zz_when_FpUnit_l367_15 = ($signed(_zz_when_FpUnit_l367_14) - $signed(_zz_when_FpUnit_l367_12));
-  assign _zz_when_FpUnit_l368_4 = _zz_when_FpUnit_l367_15;
-  assign when_FpUnit_l367_4 = ($signed(_zz_when_FpUnit_l367_15) <= $signed(12'h0));
+  assign when_FpUnit_l399_1 = ((when_FpUnit_l346 || when_FpUnit_l435) || _zz_when_FpUnit_l399);
+  assign when_FpUnit_l400_1 = ((when_FpUnit_l248 && when_FpUnit_l309) || (when_FpUnit_l312 && when_FpUnit_l249));
+  assign when_FpUnit_l401_1 = (((when_FpUnit_l248 || when_FpUnit_l249) && when_FpUnit_l403) && (_zz_when_FpUnit_l401_3 != _zz_when_FpUnit_l401_4));
+  assign when_FpUnit_l402_1 = (when_FpUnit_l248 || when_FpUnit_l249);
+  assign _zz_when_FpUnit_l401_5 = ((when_FpUnit_l530 ^ _zz_when_FpUnit_l247) ^ 1'b1);
+  assign _zz_when_FpUnit_l401_6 = (_zz_when_FpUnit_l401 ^ 1'b0);
+  assign _zz_when_FpUnit_l88_154 = (_zz_when_FpUnit_l88 * _zz_when_FpUnit_l88_1);
+  assign _zz_when_FpUnit_l371_12 = ($signed(_zz__zz_when_FpUnit_l371_12) - $signed(12'h02e));
+  assign _zz_when_FpUnit_l371_13 = ($signed(_zz__zz_when_FpUnit_l371_13) - $signed(12'h017));
+  assign _zz_when_FpUnit_l371_14 = (($signed(_zz_when_FpUnit_l371_13) <= $signed(_zz_when_FpUnit_l371_12)) ? _zz_when_FpUnit_l371_12 : _zz_when_FpUnit_l371_13);
+  assign _zz_when_FpUnit_l371_15 = ($signed(_zz_when_FpUnit_l371_14) - $signed(_zz_when_FpUnit_l371_12));
+  assign _zz_when_FpUnit_l372_4 = _zz_when_FpUnit_l371_15;
+  assign when_FpUnit_l371_4 = ($signed(_zz_when_FpUnit_l371_15) <= $signed(12'h0));
   always @(*) begin
-    if(when_FpUnit_l367_4) begin
-      _zz_when_FpUnit_l88_153 = _zz__zz_when_FpUnit_l88_153;
+    if(when_FpUnit_l371_4) begin
+      _zz_when_FpUnit_l88_155 = _zz__zz_when_FpUnit_l88_155;
     end else begin
-      if(when_FpUnit_l368_4) begin
-        _zz_when_FpUnit_l88_153 = 54'h0;
+      if(when_FpUnit_l372_4) begin
+        _zz_when_FpUnit_l88_155 = 54'h0;
       end else begin
-        _zz_when_FpUnit_l88_153 = _zz__zz_when_FpUnit_l88_153_1;
+        _zz_when_FpUnit_l88_155 = _zz__zz_when_FpUnit_l88_155_1;
       end
     end
   end
 
   always @(*) begin
-    if(when_FpUnit_l367_4) begin
-      _zz_flagUF_103 = 1'b0;
+    if(when_FpUnit_l371_4) begin
+      _zz_flagUF_105 = 1'b0;
     end else begin
-      if(when_FpUnit_l368_4) begin
-        _zz_flagUF_103 = (|_zz_when_FpUnit_l88_152);
+      if(when_FpUnit_l372_4) begin
+        _zz_flagUF_105 = (|_zz_when_FpUnit_l88_154);
       end else begin
-        _zz_flagUF_103 = (|(_zz__zz_flagUF_103 & _zz__zz_flagUF_103_1));
+        _zz_flagUF_105 = (|(_zz__zz_flagUF_105 & _zz__zz_flagUF_105_1));
       end
     end
   end
 
-  assign when_FpUnit_l368_4 = (12'h036 <= _zz_when_FpUnit_l368_4);
-  assign _zz_when_FpUnit_l367_16 = ($signed(_zz_when_FpUnit_l367_14) - $signed(_zz_when_FpUnit_l367_13));
-  assign _zz_when_FpUnit_l368_5 = _zz_when_FpUnit_l367_16;
-  assign when_FpUnit_l367_5 = ($signed(_zz_when_FpUnit_l367_16) <= $signed(12'h0));
+  assign when_FpUnit_l372_4 = (12'h036 <= _zz_when_FpUnit_l372_4);
+  assign _zz_when_FpUnit_l371_16 = ($signed(_zz_when_FpUnit_l371_14) - $signed(_zz_when_FpUnit_l371_13));
+  assign _zz_when_FpUnit_l372_5 = _zz_when_FpUnit_l371_16;
+  assign when_FpUnit_l371_5 = ($signed(_zz_when_FpUnit_l371_16) <= $signed(12'h0));
   always @(*) begin
-    if(when_FpUnit_l367_5) begin
-      _zz_when_FpUnit_l88_154 = _zz__zz_when_FpUnit_l88_154;
+    if(when_FpUnit_l371_5) begin
+      _zz_when_FpUnit_l88_156 = _zz__zz_when_FpUnit_l88_156;
     end else begin
-      if(when_FpUnit_l368_5) begin
-        _zz_when_FpUnit_l88_154 = 54'h0;
+      if(when_FpUnit_l372_5) begin
+        _zz_when_FpUnit_l88_156 = 54'h0;
       end else begin
-        _zz_when_FpUnit_l88_154 = _zz__zz_when_FpUnit_l88_154_1;
+        _zz_when_FpUnit_l88_156 = _zz__zz_when_FpUnit_l88_156_1;
       end
     end
   end
 
   always @(*) begin
-    if(when_FpUnit_l367_5) begin
-      _zz_flagUF_104 = 1'b0;
+    if(when_FpUnit_l371_5) begin
+      _zz_flagUF_106 = 1'b0;
     end else begin
-      if(when_FpUnit_l368_5) begin
-        _zz_flagUF_104 = (|_zz_when_FpUnit_l88_2);
+      if(when_FpUnit_l372_5) begin
+        _zz_flagUF_106 = (|_zz_when_FpUnit_l88_2);
       end else begin
-        _zz_flagUF_104 = (|(_zz__zz_flagUF_104 & _zz__zz_flagUF_104_1));
+        _zz_flagUF_106 = (|(_zz__zz_flagUF_106 & _zz__zz_flagUF_106_1));
       end
     end
   end
 
-  assign when_FpUnit_l368_5 = (12'h036 <= _zz_when_FpUnit_l368_5);
-  assign _zz_when_FpUnit_l88_155 = _zz__zz_when_FpUnit_l88_155;
-  assign _zz_when_FpUnit_l88_156 = _zz__zz_when_FpUnit_l88_156;
-  assign _zz_when_FpUnit_l88_157 = ($signed(_zz__zz_when_FpUnit_l88_157) + $signed(_zz__zz_when_FpUnit_l88_157_3));
-  assign _zz_when_FpUnit_l88_158 = _zz_when_FpUnit_l88_157[55];
-  assign _zz_when_FpUnit_l88_159 = (_zz_when_FpUnit_l88_158 ? _zz__zz_when_FpUnit_l88_159 : _zz_when_FpUnit_l88_157);
+  assign when_FpUnit_l372_5 = (12'h036 <= _zz_when_FpUnit_l372_5);
+  assign _zz_when_FpUnit_l88_157 = _zz__zz_when_FpUnit_l88_157;
+  assign _zz_when_FpUnit_l88_158 = _zz__zz_when_FpUnit_l88_158;
+  assign _zz_when_FpUnit_l88_159 = ($signed(_zz__zz_when_FpUnit_l88_159) + $signed(_zz__zz_when_FpUnit_l88_159_3));
+  assign _zz_when_FpUnit_l88_160 = _zz_when_FpUnit_l88_159[55];
+  assign _zz_when_FpUnit_l88_161 = (_zz_when_FpUnit_l88_160 ? _zz__zz_when_FpUnit_l88_161 : _zz_when_FpUnit_l88_159);
   always @(*) begin
     _zz_when_FpUnit_l95_7 = 6'h0;
     if(when_FpUnit_l88_275) begin
@@ -28911,168 +28960,168 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88_275 = _zz_when_FpUnit_l88_159[0];
-  assign when_FpUnit_l88_276 = _zz_when_FpUnit_l88_159[1];
-  assign when_FpUnit_l88_277 = _zz_when_FpUnit_l88_159[2];
-  assign when_FpUnit_l88_278 = _zz_when_FpUnit_l88_159[3];
-  assign when_FpUnit_l88_279 = _zz_when_FpUnit_l88_159[4];
-  assign when_FpUnit_l88_280 = _zz_when_FpUnit_l88_159[5];
-  assign when_FpUnit_l88_281 = _zz_when_FpUnit_l88_159[6];
-  assign when_FpUnit_l88_282 = _zz_when_FpUnit_l88_159[7];
-  assign when_FpUnit_l88_283 = _zz_when_FpUnit_l88_159[8];
-  assign when_FpUnit_l88_284 = _zz_when_FpUnit_l88_159[9];
-  assign when_FpUnit_l88_285 = _zz_when_FpUnit_l88_159[10];
-  assign when_FpUnit_l88_286 = _zz_when_FpUnit_l88_159[11];
-  assign when_FpUnit_l88_287 = _zz_when_FpUnit_l88_159[12];
-  assign when_FpUnit_l88_288 = _zz_when_FpUnit_l88_159[13];
-  assign when_FpUnit_l88_289 = _zz_when_FpUnit_l88_159[14];
-  assign when_FpUnit_l88_290 = _zz_when_FpUnit_l88_159[15];
-  assign when_FpUnit_l88_291 = _zz_when_FpUnit_l88_159[16];
-  assign when_FpUnit_l88_292 = _zz_when_FpUnit_l88_159[17];
-  assign when_FpUnit_l88_293 = _zz_when_FpUnit_l88_159[18];
-  assign when_FpUnit_l88_294 = _zz_when_FpUnit_l88_159[19];
-  assign when_FpUnit_l88_295 = _zz_when_FpUnit_l88_159[20];
-  assign when_FpUnit_l88_296 = _zz_when_FpUnit_l88_159[21];
-  assign when_FpUnit_l88_297 = _zz_when_FpUnit_l88_159[22];
-  assign when_FpUnit_l88_298 = _zz_when_FpUnit_l88_159[23];
-  assign when_FpUnit_l88_299 = _zz_when_FpUnit_l88_159[24];
-  assign when_FpUnit_l88_300 = _zz_when_FpUnit_l88_159[25];
-  assign when_FpUnit_l88_301 = _zz_when_FpUnit_l88_159[26];
-  assign when_FpUnit_l88_302 = _zz_when_FpUnit_l88_159[27];
-  assign when_FpUnit_l88_303 = _zz_when_FpUnit_l88_159[28];
-  assign when_FpUnit_l88_304 = _zz_when_FpUnit_l88_159[29];
-  assign when_FpUnit_l88_305 = _zz_when_FpUnit_l88_159[30];
-  assign when_FpUnit_l88_306 = _zz_when_FpUnit_l88_159[31];
-  assign when_FpUnit_l88_307 = _zz_when_FpUnit_l88_159[32];
-  assign when_FpUnit_l88_308 = _zz_when_FpUnit_l88_159[33];
-  assign when_FpUnit_l88_309 = _zz_when_FpUnit_l88_159[34];
-  assign when_FpUnit_l88_310 = _zz_when_FpUnit_l88_159[35];
-  assign when_FpUnit_l88_311 = _zz_when_FpUnit_l88_159[36];
-  assign when_FpUnit_l88_312 = _zz_when_FpUnit_l88_159[37];
-  assign when_FpUnit_l88_313 = _zz_when_FpUnit_l88_159[38];
-  assign when_FpUnit_l88_314 = _zz_when_FpUnit_l88_159[39];
-  assign when_FpUnit_l88_315 = _zz_when_FpUnit_l88_159[40];
-  assign when_FpUnit_l88_316 = _zz_when_FpUnit_l88_159[41];
-  assign when_FpUnit_l88_317 = _zz_when_FpUnit_l88_159[42];
-  assign when_FpUnit_l88_318 = _zz_when_FpUnit_l88_159[43];
-  assign when_FpUnit_l88_319 = _zz_when_FpUnit_l88_159[44];
-  assign when_FpUnit_l88_320 = _zz_when_FpUnit_l88_159[45];
-  assign when_FpUnit_l88_321 = _zz_when_FpUnit_l88_159[46];
-  assign when_FpUnit_l88_322 = _zz_when_FpUnit_l88_159[47];
-  assign when_FpUnit_l88_323 = _zz_when_FpUnit_l88_159[48];
-  assign when_FpUnit_l88_324 = _zz_when_FpUnit_l88_159[49];
-  assign when_FpUnit_l88_325 = _zz_when_FpUnit_l88_159[50];
-  assign when_FpUnit_l88_326 = _zz_when_FpUnit_l88_159[51];
-  assign when_FpUnit_l88_327 = _zz_when_FpUnit_l88_159[52];
-  assign when_FpUnit_l88_328 = _zz_when_FpUnit_l88_159[53];
-  assign when_FpUnit_l88_329 = _zz_when_FpUnit_l88_159[54];
-  assign when_FpUnit_l88_330 = _zz_when_FpUnit_l88_159[55];
+  assign when_FpUnit_l88_275 = _zz_when_FpUnit_l88_161[0];
+  assign when_FpUnit_l88_276 = _zz_when_FpUnit_l88_161[1];
+  assign when_FpUnit_l88_277 = _zz_when_FpUnit_l88_161[2];
+  assign when_FpUnit_l88_278 = _zz_when_FpUnit_l88_161[3];
+  assign when_FpUnit_l88_279 = _zz_when_FpUnit_l88_161[4];
+  assign when_FpUnit_l88_280 = _zz_when_FpUnit_l88_161[5];
+  assign when_FpUnit_l88_281 = _zz_when_FpUnit_l88_161[6];
+  assign when_FpUnit_l88_282 = _zz_when_FpUnit_l88_161[7];
+  assign when_FpUnit_l88_283 = _zz_when_FpUnit_l88_161[8];
+  assign when_FpUnit_l88_284 = _zz_when_FpUnit_l88_161[9];
+  assign when_FpUnit_l88_285 = _zz_when_FpUnit_l88_161[10];
+  assign when_FpUnit_l88_286 = _zz_when_FpUnit_l88_161[11];
+  assign when_FpUnit_l88_287 = _zz_when_FpUnit_l88_161[12];
+  assign when_FpUnit_l88_288 = _zz_when_FpUnit_l88_161[13];
+  assign when_FpUnit_l88_289 = _zz_when_FpUnit_l88_161[14];
+  assign when_FpUnit_l88_290 = _zz_when_FpUnit_l88_161[15];
+  assign when_FpUnit_l88_291 = _zz_when_FpUnit_l88_161[16];
+  assign when_FpUnit_l88_292 = _zz_when_FpUnit_l88_161[17];
+  assign when_FpUnit_l88_293 = _zz_when_FpUnit_l88_161[18];
+  assign when_FpUnit_l88_294 = _zz_when_FpUnit_l88_161[19];
+  assign when_FpUnit_l88_295 = _zz_when_FpUnit_l88_161[20];
+  assign when_FpUnit_l88_296 = _zz_when_FpUnit_l88_161[21];
+  assign when_FpUnit_l88_297 = _zz_when_FpUnit_l88_161[22];
+  assign when_FpUnit_l88_298 = _zz_when_FpUnit_l88_161[23];
+  assign when_FpUnit_l88_299 = _zz_when_FpUnit_l88_161[24];
+  assign when_FpUnit_l88_300 = _zz_when_FpUnit_l88_161[25];
+  assign when_FpUnit_l88_301 = _zz_when_FpUnit_l88_161[26];
+  assign when_FpUnit_l88_302 = _zz_when_FpUnit_l88_161[27];
+  assign when_FpUnit_l88_303 = _zz_when_FpUnit_l88_161[28];
+  assign when_FpUnit_l88_304 = _zz_when_FpUnit_l88_161[29];
+  assign when_FpUnit_l88_305 = _zz_when_FpUnit_l88_161[30];
+  assign when_FpUnit_l88_306 = _zz_when_FpUnit_l88_161[31];
+  assign when_FpUnit_l88_307 = _zz_when_FpUnit_l88_161[32];
+  assign when_FpUnit_l88_308 = _zz_when_FpUnit_l88_161[33];
+  assign when_FpUnit_l88_309 = _zz_when_FpUnit_l88_161[34];
+  assign when_FpUnit_l88_310 = _zz_when_FpUnit_l88_161[35];
+  assign when_FpUnit_l88_311 = _zz_when_FpUnit_l88_161[36];
+  assign when_FpUnit_l88_312 = _zz_when_FpUnit_l88_161[37];
+  assign when_FpUnit_l88_313 = _zz_when_FpUnit_l88_161[38];
+  assign when_FpUnit_l88_314 = _zz_when_FpUnit_l88_161[39];
+  assign when_FpUnit_l88_315 = _zz_when_FpUnit_l88_161[40];
+  assign when_FpUnit_l88_316 = _zz_when_FpUnit_l88_161[41];
+  assign when_FpUnit_l88_317 = _zz_when_FpUnit_l88_161[42];
+  assign when_FpUnit_l88_318 = _zz_when_FpUnit_l88_161[43];
+  assign when_FpUnit_l88_319 = _zz_when_FpUnit_l88_161[44];
+  assign when_FpUnit_l88_320 = _zz_when_FpUnit_l88_161[45];
+  assign when_FpUnit_l88_321 = _zz_when_FpUnit_l88_161[46];
+  assign when_FpUnit_l88_322 = _zz_when_FpUnit_l88_161[47];
+  assign when_FpUnit_l88_323 = _zz_when_FpUnit_l88_161[48];
+  assign when_FpUnit_l88_324 = _zz_when_FpUnit_l88_161[49];
+  assign when_FpUnit_l88_325 = _zz_when_FpUnit_l88_161[50];
+  assign when_FpUnit_l88_326 = _zz_when_FpUnit_l88_161[51];
+  assign when_FpUnit_l88_327 = _zz_when_FpUnit_l88_161[52];
+  assign when_FpUnit_l88_328 = _zz_when_FpUnit_l88_161[53];
+  assign when_FpUnit_l88_329 = _zz_when_FpUnit_l88_161[54];
+  assign when_FpUnit_l88_330 = _zz_when_FpUnit_l88_161[55];
   always @(*) begin
-    _zz_flagUF_105 = 27'h0;
+    _zz_flagUF_107 = 27'h0;
     if(when_FpUnit_l94_7) begin
       if(when_FpUnit_l95_7) begin
-        _zz_flagUF_105 = _zz__zz_flagUF_105;
+        _zz_flagUF_107 = _zz__zz_flagUF_107;
       end else begin
-        _zz_flagUF_105 = _zz__zz_flagUF_105_2;
+        _zz_flagUF_107 = _zz__zz_flagUF_107_2;
       end
     end
   end
 
   always @(*) begin
-    _zz_flagUF_106 = 1'b0;
+    _zz_flagUF_108 = 1'b0;
     if(when_FpUnit_l94_7) begin
       if(when_FpUnit_l95_7) begin
-        _zz_flagUF_106 = (|(_zz_when_FpUnit_l88_159 & _zz__zz_flagUF_106));
+        _zz_flagUF_108 = (|(_zz_when_FpUnit_l88_161 & _zz__zz_flagUF_108));
       end else begin
-        _zz_flagUF_106 = 1'b0;
+        _zz_flagUF_108 = 1'b0;
       end
     end
   end
 
-  assign _zz_flagUF_107 = ($signed(_zz__zz_flagUF_107) + $signed(_zz_when_FpUnit_l367_14));
-  assign when_FpUnit_l94_7 = (_zz_when_FpUnit_l88_159 != 56'h0);
+  assign _zz_flagUF_109 = ($signed(_zz__zz_flagUF_109) + $signed(_zz_when_FpUnit_l371_14));
+  assign when_FpUnit_l94_7 = (_zz_when_FpUnit_l88_161 != 56'h0);
   assign when_FpUnit_l95_7 = (6'h1a < _zz_when_FpUnit_l95_7);
-  assign _zz_flagUF_108 = (_zz_when_FpUnit_l95_7 - 6'h1a);
-  assign _zz_flagUF_109 = _zz__zz_flagUF_109;
-  assign _zz_flagUF_110 = _zz_flagUF_109;
-  assign _zz_flagUF_111 = (((_zz_flagUF_106 || _zz_flagUF_103) || _zz_flagUF_104) || (|(_zz_flagUF_109 & 29'h0)));
-  assign _zz_flagUF_112 = ($signed(_zz__zz_flagUF_112) < $signed(12'h001));
-  assign _zz_when_FpUnit_l147_7 = (_zz_flagUF_112 ? _zz__zz_when_FpUnit_l147_7 : 12'h0);
+  assign _zz_flagUF_110 = (_zz_when_FpUnit_l95_7 - 6'h1a);
+  assign _zz_flagUF_111 = _zz__zz_flagUF_111;
+  assign _zz_flagUF_112 = _zz_flagUF_111;
+  assign _zz_flagUF_113 = (((_zz_flagUF_108 || _zz_flagUF_105) || _zz_flagUF_106) || (|(_zz_flagUF_111 & 29'h0)));
+  assign _zz_flagUF_114 = ($signed(_zz__zz_flagUF_114) < $signed(12'h001));
+  assign _zz_when_FpUnit_l147_7 = (_zz_flagUF_114 ? _zz__zz_when_FpUnit_l147_7 : 12'h0);
   assign _zz_when_FpUnit_l150_7 = _zz_when_FpUnit_l147_7;
   assign when_FpUnit_l147_7 = ($signed(_zz_when_FpUnit_l147_7) <= $signed(12'h0));
   always @(*) begin
     if(when_FpUnit_l147_7) begin
-      _zz_flagUF_113 = _zz__zz_flagUF_113;
+      _zz_flagUF_115 = _zz__zz_flagUF_115;
     end else begin
       if(when_FpUnit_l150_7) begin
-        _zz_flagUF_113 = 27'h0;
+        _zz_flagUF_115 = 27'h0;
       end else begin
-        _zz_flagUF_113 = _zz__zz_flagUF_113_1;
+        _zz_flagUF_115 = _zz__zz_flagUF_115_1;
       end
     end
   end
 
   always @(*) begin
     if(when_FpUnit_l147_7) begin
-      _zz_flagUF_114 = _zz_flagUF_111;
+      _zz_flagUF_116 = _zz_flagUF_113;
     end else begin
       if(when_FpUnit_l150_7) begin
-        _zz_flagUF_114 = ((|_zz_flagUF_110) || _zz_flagUF_111);
+        _zz_flagUF_116 = ((|_zz_flagUF_112) || _zz_flagUF_113);
       end else begin
-        _zz_flagUF_114 = ((|(_zz_flagUF_110 & _zz__zz_flagUF_114)) || _zz_flagUF_111);
+        _zz_flagUF_116 = ((|(_zz_flagUF_112 & _zz__zz_flagUF_116)) || _zz_flagUF_113);
       end
     end
   end
 
   assign when_FpUnit_l150_7 = (12'h01b <= _zz_when_FpUnit_l150_7);
-  assign _zz_when_FpUnit_l186_21 = (_zz_flagUF_112 ? 12'hf82 : _zz_flagUF_107);
-  assign _zz_flagUF_115 = _zz_flagUF_113[2];
-  assign _zz_flagUF_116 = _zz_flagUF_113[1];
-  assign _zz_flagUF_117 = (_zz_flagUF_113[0] || _zz_flagUF_114);
-  assign _zz_when_FpUnit_l190_21 = _zz_flagUF_113[26 : 3];
+  assign _zz_when_FpUnit_l186_21 = (_zz_flagUF_114 ? 12'hf82 : _zz_flagUF_109);
+  assign _zz_flagUF_117 = _zz_flagUF_115[2];
+  assign _zz_flagUF_118 = _zz_flagUF_115[1];
+  assign _zz_flagUF_119 = (_zz_flagUF_115[0] || _zz_flagUF_116);
+  assign _zz_when_FpUnit_l190_21 = _zz_flagUF_115[26 : 3];
   assign _zz_when_FpUnit_l190_22 = (_zz__zz_when_FpUnit_l190_22 + _zz__zz_when_FpUnit_l190_22_2);
   assign _zz_when_FpUnit_l186_22 = _zz_when_FpUnit_l190_22[24];
   assign _zz_when_FpUnit_l190_23 = (_zz_when_FpUnit_l186_22 ? _zz__zz_when_FpUnit_l190_23 : _zz__zz_when_FpUnit_l190_23_1);
   assign _zz_when_FpUnit_l186_23 = ($signed(_zz__zz_when_FpUnit_l186_23) + $signed(12'h07f));
-  assign _zz_flagUF_118 = ((_zz_flagUF_115 || _zz_flagUF_116) || _zz_flagUF_117);
+  assign _zz_flagUF_120 = ((_zz_flagUF_117 || _zz_flagUF_118) || _zz_flagUF_119);
   assign when_FpUnit_l186_7 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_23));
-  assign _zz_res_45 = {_zz_when_FpUnit_l88_158,8'hff,23'h0};
-  assign _zz_res_46 = {_zz_when_FpUnit_l88_158,8'hfe,23'h7fffff};
+  assign _zz_res_48 = {_zz_when_FpUnit_l88_160,8'hff,23'h0};
+  assign _zz_res_49 = {_zz_when_FpUnit_l88_160,8'hfe,23'h7fffff};
   always @(*) begin
-    _zz_res_47 = 32'h0;
+    _zz_res_50 = 32'h0;
     if(when_FpUnit_l186_7) begin
-      _zz_res_47 = ((io_rm == 3'b001) ? _zz_res_46 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_158 ? _zz_res_45 : _zz_res_46) : ((io_rm == 3'b011) ? (_zz_when_FpUnit_l88_158 ? _zz_res_46 : _zz_res_45) : _zz_res_45)));
+      _zz_res_50 = ((io_rm == 3'b001) ? _zz_res_49 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_160 ? _zz_res_48 : _zz_res_49) : ((io_rm == 3'b011) ? (_zz_when_FpUnit_l88_160 ? _zz_res_49 : _zz_res_48) : _zz_res_48)));
     end else begin
       if(when_FpUnit_l190_7) begin
-        _zz_res_47 = {_zz_when_FpUnit_l88_158,8'h0,23'h0};
+        _zz_res_50 = {_zz_when_FpUnit_l88_160,8'h0,23'h0};
       end else begin
         if(when_FpUnit_l192_7) begin
-          _zz_res_47 = {_zz_when_FpUnit_l88_158,8'h0,_zz_when_FpUnit_l190_23[22 : 0]};
+          _zz_res_50 = {_zz_when_FpUnit_l88_160,8'h0,_zz_when_FpUnit_l190_23[22 : 0]};
         end else begin
-          _zz_res_47 = {_zz_when_FpUnit_l88_158,_zz__zz_res_47,_zz_when_FpUnit_l190_23[22 : 0]};
+          _zz_res_50 = {_zz_when_FpUnit_l88_160,_zz__zz_res_50,_zz_when_FpUnit_l190_23[22 : 0]};
         end
       end
     end
   end
 
-  assign when_FpUnit_l190_7 = (_zz_flagUF_112 && (_zz_when_FpUnit_l190_23 == 24'h0));
-  assign when_FpUnit_l192_7 = ((_zz_flagUF_112 && (_zz_when_FpUnit_l190_23 != 24'h0)) && (! _zz_when_FpUnit_l190_23[23]));
+  assign when_FpUnit_l190_7 = (_zz_flagUF_114 && (_zz_when_FpUnit_l190_23 == 24'h0));
+  assign when_FpUnit_l192_7 = ((_zz_flagUF_114 && (_zz_when_FpUnit_l190_23 != 24'h0)) && (! _zz_when_FpUnit_l190_23[23]));
   always @(*) begin
-    _zz_res_48 = _zz_res_47;
-    if(when_FpUnit_l395_2) begin
-      _zz_res_48 = 32'h7fc00000;
+    _zz_res_51 = _zz_res_50;
+    if(when_FpUnit_l399_2) begin
+      _zz_res_51 = 32'h7fc00000;
     end else begin
-      if(when_FpUnit_l396_2) begin
-        _zz_res_48 = 32'h7fc00000;
+      if(when_FpUnit_l400_2) begin
+        _zz_res_51 = 32'h7fc00000;
       end else begin
-        if(when_FpUnit_l397_2) begin
-          _zz_res_48 = 32'h7fc00000;
+        if(when_FpUnit_l401_2) begin
+          _zz_res_51 = 32'h7fc00000;
         end else begin
-          if(when_FpUnit_l398_2) begin
-            _zz_res_48 = {_zz_when_FpUnit_l397_5,8'hff,23'h0};
+          if(when_FpUnit_l402_2) begin
+            _zz_res_51 = {_zz_when_FpUnit_l401_5,8'hff,23'h0};
           end else begin
-            if(when_FpUnit_l399) begin
-              _zz_res_48 = {_zz_when_FpUnit_l397_6,8'hff,23'h0};
+            if(when_FpUnit_l403) begin
+              _zz_res_51 = {_zz_when_FpUnit_l401_6,8'hff,23'h0};
             end
           end
         end
@@ -29080,77 +29129,77 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l395_2 = ((when_FpUnit_l342 || when_FpUnit_l431) || _zz_when_FpUnit_l395);
-  assign when_FpUnit_l396_2 = ((when_FpUnit_l244 && when_FpUnit_l305) || (when_FpUnit_l308 && when_FpUnit_l245));
-  assign when_FpUnit_l397_2 = (((when_FpUnit_l244 || when_FpUnit_l245) && when_FpUnit_l399) && (_zz_when_FpUnit_l397_5 != _zz_when_FpUnit_l397_6));
-  assign when_FpUnit_l398_2 = (when_FpUnit_l244 || when_FpUnit_l245);
-  assign _zz_when_FpUnit_l397_7 = ((when_FpUnit_l519 ^ _zz_when_FpUnit_l243) ^ 1'b1);
-  assign _zz_when_FpUnit_l397_8 = (_zz_when_FpUnit_l397 ^ 1'b1);
-  assign _zz_when_FpUnit_l88_160 = (_zz_when_FpUnit_l88 * _zz_when_FpUnit_l88_1);
-  assign _zz_when_FpUnit_l367_17 = ($signed(_zz__zz_when_FpUnit_l367_17) - $signed(12'h02e));
-  assign _zz_when_FpUnit_l367_18 = ($signed(_zz__zz_when_FpUnit_l367_18) - $signed(12'h017));
-  assign _zz_when_FpUnit_l367_19 = (($signed(_zz_when_FpUnit_l367_18) <= $signed(_zz_when_FpUnit_l367_17)) ? _zz_when_FpUnit_l367_17 : _zz_when_FpUnit_l367_18);
-  assign _zz_when_FpUnit_l367_20 = ($signed(_zz_when_FpUnit_l367_19) - $signed(_zz_when_FpUnit_l367_17));
-  assign _zz_when_FpUnit_l368_6 = _zz_when_FpUnit_l367_20;
-  assign when_FpUnit_l367_6 = ($signed(_zz_when_FpUnit_l367_20) <= $signed(12'h0));
+  assign when_FpUnit_l399_2 = ((when_FpUnit_l346 || when_FpUnit_l435) || _zz_when_FpUnit_l399);
+  assign when_FpUnit_l400_2 = ((when_FpUnit_l248 && when_FpUnit_l309) || (when_FpUnit_l312 && when_FpUnit_l249));
+  assign when_FpUnit_l401_2 = (((when_FpUnit_l248 || when_FpUnit_l249) && when_FpUnit_l403) && (_zz_when_FpUnit_l401_5 != _zz_when_FpUnit_l401_6));
+  assign when_FpUnit_l402_2 = (when_FpUnit_l248 || when_FpUnit_l249);
+  assign _zz_when_FpUnit_l401_7 = ((when_FpUnit_l530 ^ _zz_when_FpUnit_l247) ^ 1'b1);
+  assign _zz_when_FpUnit_l401_8 = (_zz_when_FpUnit_l401 ^ 1'b1);
+  assign _zz_when_FpUnit_l88_162 = (_zz_when_FpUnit_l88 * _zz_when_FpUnit_l88_1);
+  assign _zz_when_FpUnit_l371_17 = ($signed(_zz__zz_when_FpUnit_l371_17) - $signed(12'h02e));
+  assign _zz_when_FpUnit_l371_18 = ($signed(_zz__zz_when_FpUnit_l371_18) - $signed(12'h017));
+  assign _zz_when_FpUnit_l371_19 = (($signed(_zz_when_FpUnit_l371_18) <= $signed(_zz_when_FpUnit_l371_17)) ? _zz_when_FpUnit_l371_17 : _zz_when_FpUnit_l371_18);
+  assign _zz_when_FpUnit_l371_20 = ($signed(_zz_when_FpUnit_l371_19) - $signed(_zz_when_FpUnit_l371_17));
+  assign _zz_when_FpUnit_l372_6 = _zz_when_FpUnit_l371_20;
+  assign when_FpUnit_l371_6 = ($signed(_zz_when_FpUnit_l371_20) <= $signed(12'h0));
   always @(*) begin
-    if(when_FpUnit_l367_6) begin
-      _zz_when_FpUnit_l88_161 = _zz__zz_when_FpUnit_l88_161;
+    if(when_FpUnit_l371_6) begin
+      _zz_when_FpUnit_l88_163 = _zz__zz_when_FpUnit_l88_163;
     end else begin
-      if(when_FpUnit_l368_6) begin
-        _zz_when_FpUnit_l88_161 = 54'h0;
+      if(when_FpUnit_l372_6) begin
+        _zz_when_FpUnit_l88_163 = 54'h0;
       end else begin
-        _zz_when_FpUnit_l88_161 = _zz__zz_when_FpUnit_l88_161_1;
+        _zz_when_FpUnit_l88_163 = _zz__zz_when_FpUnit_l88_163_1;
       end
     end
   end
 
   always @(*) begin
-    if(when_FpUnit_l367_6) begin
-      _zz_flagUF_119 = 1'b0;
+    if(when_FpUnit_l371_6) begin
+      _zz_flagUF_121 = 1'b0;
     end else begin
-      if(when_FpUnit_l368_6) begin
-        _zz_flagUF_119 = (|_zz_when_FpUnit_l88_160);
+      if(when_FpUnit_l372_6) begin
+        _zz_flagUF_121 = (|_zz_when_FpUnit_l88_162);
       end else begin
-        _zz_flagUF_119 = (|(_zz__zz_flagUF_119 & _zz__zz_flagUF_119_1));
+        _zz_flagUF_121 = (|(_zz__zz_flagUF_121 & _zz__zz_flagUF_121_1));
       end
     end
   end
 
-  assign when_FpUnit_l368_6 = (12'h036 <= _zz_when_FpUnit_l368_6);
-  assign _zz_when_FpUnit_l367_21 = ($signed(_zz_when_FpUnit_l367_19) - $signed(_zz_when_FpUnit_l367_18));
-  assign _zz_when_FpUnit_l368_7 = _zz_when_FpUnit_l367_21;
-  assign when_FpUnit_l367_7 = ($signed(_zz_when_FpUnit_l367_21) <= $signed(12'h0));
+  assign when_FpUnit_l372_6 = (12'h036 <= _zz_when_FpUnit_l372_6);
+  assign _zz_when_FpUnit_l371_21 = ($signed(_zz_when_FpUnit_l371_19) - $signed(_zz_when_FpUnit_l371_18));
+  assign _zz_when_FpUnit_l372_7 = _zz_when_FpUnit_l371_21;
+  assign when_FpUnit_l371_7 = ($signed(_zz_when_FpUnit_l371_21) <= $signed(12'h0));
   always @(*) begin
-    if(when_FpUnit_l367_7) begin
-      _zz_when_FpUnit_l88_162 = _zz__zz_when_FpUnit_l88_162;
+    if(when_FpUnit_l371_7) begin
+      _zz_when_FpUnit_l88_164 = _zz__zz_when_FpUnit_l88_164;
     end else begin
-      if(when_FpUnit_l368_7) begin
-        _zz_when_FpUnit_l88_162 = 54'h0;
+      if(when_FpUnit_l372_7) begin
+        _zz_when_FpUnit_l88_164 = 54'h0;
       end else begin
-        _zz_when_FpUnit_l88_162 = _zz__zz_when_FpUnit_l88_162_1;
+        _zz_when_FpUnit_l88_164 = _zz__zz_when_FpUnit_l88_164_1;
       end
     end
   end
 
   always @(*) begin
-    if(when_FpUnit_l367_7) begin
-      _zz_flagUF_120 = 1'b0;
+    if(when_FpUnit_l371_7) begin
+      _zz_flagUF_122 = 1'b0;
     end else begin
-      if(when_FpUnit_l368_7) begin
-        _zz_flagUF_120 = (|_zz_when_FpUnit_l88_2);
+      if(when_FpUnit_l372_7) begin
+        _zz_flagUF_122 = (|_zz_when_FpUnit_l88_2);
       end else begin
-        _zz_flagUF_120 = (|(_zz__zz_flagUF_120 & _zz__zz_flagUF_120_1));
+        _zz_flagUF_122 = (|(_zz__zz_flagUF_122 & _zz__zz_flagUF_122_1));
       end
     end
   end
 
-  assign when_FpUnit_l368_7 = (12'h036 <= _zz_when_FpUnit_l368_7);
-  assign _zz_when_FpUnit_l88_163 = _zz__zz_when_FpUnit_l88_163;
-  assign _zz_when_FpUnit_l88_164 = _zz__zz_when_FpUnit_l88_164;
-  assign _zz_when_FpUnit_l88_165 = ($signed(_zz__zz_when_FpUnit_l88_165) + $signed(_zz__zz_when_FpUnit_l88_165_3));
-  assign _zz_when_FpUnit_l88_166 = _zz_when_FpUnit_l88_165[55];
-  assign _zz_when_FpUnit_l88_167 = (_zz_when_FpUnit_l88_166 ? _zz__zz_when_FpUnit_l88_167 : _zz_when_FpUnit_l88_165);
+  assign when_FpUnit_l372_7 = (12'h036 <= _zz_when_FpUnit_l372_7);
+  assign _zz_when_FpUnit_l88_165 = _zz__zz_when_FpUnit_l88_165;
+  assign _zz_when_FpUnit_l88_166 = _zz__zz_when_FpUnit_l88_166;
+  assign _zz_when_FpUnit_l88_167 = ($signed(_zz__zz_when_FpUnit_l88_167) + $signed(_zz__zz_when_FpUnit_l88_167_3));
+  assign _zz_when_FpUnit_l88_168 = _zz_when_FpUnit_l88_167[55];
+  assign _zz_when_FpUnit_l88_169 = (_zz_when_FpUnit_l88_168 ? _zz__zz_when_FpUnit_l88_169 : _zz_when_FpUnit_l88_167);
   always @(*) begin
     _zz_when_FpUnit_l95_8 = 6'h0;
     if(when_FpUnit_l88_331) begin
@@ -29323,168 +29372,168 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88_331 = _zz_when_FpUnit_l88_167[0];
-  assign when_FpUnit_l88_332 = _zz_when_FpUnit_l88_167[1];
-  assign when_FpUnit_l88_333 = _zz_when_FpUnit_l88_167[2];
-  assign when_FpUnit_l88_334 = _zz_when_FpUnit_l88_167[3];
-  assign when_FpUnit_l88_335 = _zz_when_FpUnit_l88_167[4];
-  assign when_FpUnit_l88_336 = _zz_when_FpUnit_l88_167[5];
-  assign when_FpUnit_l88_337 = _zz_when_FpUnit_l88_167[6];
-  assign when_FpUnit_l88_338 = _zz_when_FpUnit_l88_167[7];
-  assign when_FpUnit_l88_339 = _zz_when_FpUnit_l88_167[8];
-  assign when_FpUnit_l88_340 = _zz_when_FpUnit_l88_167[9];
-  assign when_FpUnit_l88_341 = _zz_when_FpUnit_l88_167[10];
-  assign when_FpUnit_l88_342 = _zz_when_FpUnit_l88_167[11];
-  assign when_FpUnit_l88_343 = _zz_when_FpUnit_l88_167[12];
-  assign when_FpUnit_l88_344 = _zz_when_FpUnit_l88_167[13];
-  assign when_FpUnit_l88_345 = _zz_when_FpUnit_l88_167[14];
-  assign when_FpUnit_l88_346 = _zz_when_FpUnit_l88_167[15];
-  assign when_FpUnit_l88_347 = _zz_when_FpUnit_l88_167[16];
-  assign when_FpUnit_l88_348 = _zz_when_FpUnit_l88_167[17];
-  assign when_FpUnit_l88_349 = _zz_when_FpUnit_l88_167[18];
-  assign when_FpUnit_l88_350 = _zz_when_FpUnit_l88_167[19];
-  assign when_FpUnit_l88_351 = _zz_when_FpUnit_l88_167[20];
-  assign when_FpUnit_l88_352 = _zz_when_FpUnit_l88_167[21];
-  assign when_FpUnit_l88_353 = _zz_when_FpUnit_l88_167[22];
-  assign when_FpUnit_l88_354 = _zz_when_FpUnit_l88_167[23];
-  assign when_FpUnit_l88_355 = _zz_when_FpUnit_l88_167[24];
-  assign when_FpUnit_l88_356 = _zz_when_FpUnit_l88_167[25];
-  assign when_FpUnit_l88_357 = _zz_when_FpUnit_l88_167[26];
-  assign when_FpUnit_l88_358 = _zz_when_FpUnit_l88_167[27];
-  assign when_FpUnit_l88_359 = _zz_when_FpUnit_l88_167[28];
-  assign when_FpUnit_l88_360 = _zz_when_FpUnit_l88_167[29];
-  assign when_FpUnit_l88_361 = _zz_when_FpUnit_l88_167[30];
-  assign when_FpUnit_l88_362 = _zz_when_FpUnit_l88_167[31];
-  assign when_FpUnit_l88_363 = _zz_when_FpUnit_l88_167[32];
-  assign when_FpUnit_l88_364 = _zz_when_FpUnit_l88_167[33];
-  assign when_FpUnit_l88_365 = _zz_when_FpUnit_l88_167[34];
-  assign when_FpUnit_l88_366 = _zz_when_FpUnit_l88_167[35];
-  assign when_FpUnit_l88_367 = _zz_when_FpUnit_l88_167[36];
-  assign when_FpUnit_l88_368 = _zz_when_FpUnit_l88_167[37];
-  assign when_FpUnit_l88_369 = _zz_when_FpUnit_l88_167[38];
-  assign when_FpUnit_l88_370 = _zz_when_FpUnit_l88_167[39];
-  assign when_FpUnit_l88_371 = _zz_when_FpUnit_l88_167[40];
-  assign when_FpUnit_l88_372 = _zz_when_FpUnit_l88_167[41];
-  assign when_FpUnit_l88_373 = _zz_when_FpUnit_l88_167[42];
-  assign when_FpUnit_l88_374 = _zz_when_FpUnit_l88_167[43];
-  assign when_FpUnit_l88_375 = _zz_when_FpUnit_l88_167[44];
-  assign when_FpUnit_l88_376 = _zz_when_FpUnit_l88_167[45];
-  assign when_FpUnit_l88_377 = _zz_when_FpUnit_l88_167[46];
-  assign when_FpUnit_l88_378 = _zz_when_FpUnit_l88_167[47];
-  assign when_FpUnit_l88_379 = _zz_when_FpUnit_l88_167[48];
-  assign when_FpUnit_l88_380 = _zz_when_FpUnit_l88_167[49];
-  assign when_FpUnit_l88_381 = _zz_when_FpUnit_l88_167[50];
-  assign when_FpUnit_l88_382 = _zz_when_FpUnit_l88_167[51];
-  assign when_FpUnit_l88_383 = _zz_when_FpUnit_l88_167[52];
-  assign when_FpUnit_l88_384 = _zz_when_FpUnit_l88_167[53];
-  assign when_FpUnit_l88_385 = _zz_when_FpUnit_l88_167[54];
-  assign when_FpUnit_l88_386 = _zz_when_FpUnit_l88_167[55];
+  assign when_FpUnit_l88_331 = _zz_when_FpUnit_l88_169[0];
+  assign when_FpUnit_l88_332 = _zz_when_FpUnit_l88_169[1];
+  assign when_FpUnit_l88_333 = _zz_when_FpUnit_l88_169[2];
+  assign when_FpUnit_l88_334 = _zz_when_FpUnit_l88_169[3];
+  assign when_FpUnit_l88_335 = _zz_when_FpUnit_l88_169[4];
+  assign when_FpUnit_l88_336 = _zz_when_FpUnit_l88_169[5];
+  assign when_FpUnit_l88_337 = _zz_when_FpUnit_l88_169[6];
+  assign when_FpUnit_l88_338 = _zz_when_FpUnit_l88_169[7];
+  assign when_FpUnit_l88_339 = _zz_when_FpUnit_l88_169[8];
+  assign when_FpUnit_l88_340 = _zz_when_FpUnit_l88_169[9];
+  assign when_FpUnit_l88_341 = _zz_when_FpUnit_l88_169[10];
+  assign when_FpUnit_l88_342 = _zz_when_FpUnit_l88_169[11];
+  assign when_FpUnit_l88_343 = _zz_when_FpUnit_l88_169[12];
+  assign when_FpUnit_l88_344 = _zz_when_FpUnit_l88_169[13];
+  assign when_FpUnit_l88_345 = _zz_when_FpUnit_l88_169[14];
+  assign when_FpUnit_l88_346 = _zz_when_FpUnit_l88_169[15];
+  assign when_FpUnit_l88_347 = _zz_when_FpUnit_l88_169[16];
+  assign when_FpUnit_l88_348 = _zz_when_FpUnit_l88_169[17];
+  assign when_FpUnit_l88_349 = _zz_when_FpUnit_l88_169[18];
+  assign when_FpUnit_l88_350 = _zz_when_FpUnit_l88_169[19];
+  assign when_FpUnit_l88_351 = _zz_when_FpUnit_l88_169[20];
+  assign when_FpUnit_l88_352 = _zz_when_FpUnit_l88_169[21];
+  assign when_FpUnit_l88_353 = _zz_when_FpUnit_l88_169[22];
+  assign when_FpUnit_l88_354 = _zz_when_FpUnit_l88_169[23];
+  assign when_FpUnit_l88_355 = _zz_when_FpUnit_l88_169[24];
+  assign when_FpUnit_l88_356 = _zz_when_FpUnit_l88_169[25];
+  assign when_FpUnit_l88_357 = _zz_when_FpUnit_l88_169[26];
+  assign when_FpUnit_l88_358 = _zz_when_FpUnit_l88_169[27];
+  assign when_FpUnit_l88_359 = _zz_when_FpUnit_l88_169[28];
+  assign when_FpUnit_l88_360 = _zz_when_FpUnit_l88_169[29];
+  assign when_FpUnit_l88_361 = _zz_when_FpUnit_l88_169[30];
+  assign when_FpUnit_l88_362 = _zz_when_FpUnit_l88_169[31];
+  assign when_FpUnit_l88_363 = _zz_when_FpUnit_l88_169[32];
+  assign when_FpUnit_l88_364 = _zz_when_FpUnit_l88_169[33];
+  assign when_FpUnit_l88_365 = _zz_when_FpUnit_l88_169[34];
+  assign when_FpUnit_l88_366 = _zz_when_FpUnit_l88_169[35];
+  assign when_FpUnit_l88_367 = _zz_when_FpUnit_l88_169[36];
+  assign when_FpUnit_l88_368 = _zz_when_FpUnit_l88_169[37];
+  assign when_FpUnit_l88_369 = _zz_when_FpUnit_l88_169[38];
+  assign when_FpUnit_l88_370 = _zz_when_FpUnit_l88_169[39];
+  assign when_FpUnit_l88_371 = _zz_when_FpUnit_l88_169[40];
+  assign when_FpUnit_l88_372 = _zz_when_FpUnit_l88_169[41];
+  assign when_FpUnit_l88_373 = _zz_when_FpUnit_l88_169[42];
+  assign when_FpUnit_l88_374 = _zz_when_FpUnit_l88_169[43];
+  assign when_FpUnit_l88_375 = _zz_when_FpUnit_l88_169[44];
+  assign when_FpUnit_l88_376 = _zz_when_FpUnit_l88_169[45];
+  assign when_FpUnit_l88_377 = _zz_when_FpUnit_l88_169[46];
+  assign when_FpUnit_l88_378 = _zz_when_FpUnit_l88_169[47];
+  assign when_FpUnit_l88_379 = _zz_when_FpUnit_l88_169[48];
+  assign when_FpUnit_l88_380 = _zz_when_FpUnit_l88_169[49];
+  assign when_FpUnit_l88_381 = _zz_when_FpUnit_l88_169[50];
+  assign when_FpUnit_l88_382 = _zz_when_FpUnit_l88_169[51];
+  assign when_FpUnit_l88_383 = _zz_when_FpUnit_l88_169[52];
+  assign when_FpUnit_l88_384 = _zz_when_FpUnit_l88_169[53];
+  assign when_FpUnit_l88_385 = _zz_when_FpUnit_l88_169[54];
+  assign when_FpUnit_l88_386 = _zz_when_FpUnit_l88_169[55];
   always @(*) begin
-    _zz_flagUF_121 = 27'h0;
+    _zz_flagUF_123 = 27'h0;
     if(when_FpUnit_l94_8) begin
       if(when_FpUnit_l95_8) begin
-        _zz_flagUF_121 = _zz__zz_flagUF_121;
+        _zz_flagUF_123 = _zz__zz_flagUF_123;
       end else begin
-        _zz_flagUF_121 = _zz__zz_flagUF_121_2;
+        _zz_flagUF_123 = _zz__zz_flagUF_123_2;
       end
     end
   end
 
   always @(*) begin
-    _zz_flagUF_122 = 1'b0;
+    _zz_flagUF_124 = 1'b0;
     if(when_FpUnit_l94_8) begin
       if(when_FpUnit_l95_8) begin
-        _zz_flagUF_122 = (|(_zz_when_FpUnit_l88_167 & _zz__zz_flagUF_122));
+        _zz_flagUF_124 = (|(_zz_when_FpUnit_l88_169 & _zz__zz_flagUF_124));
       end else begin
-        _zz_flagUF_122 = 1'b0;
+        _zz_flagUF_124 = 1'b0;
       end
     end
   end
 
-  assign _zz_flagUF_123 = ($signed(_zz__zz_flagUF_123) + $signed(_zz_when_FpUnit_l367_19));
-  assign when_FpUnit_l94_8 = (_zz_when_FpUnit_l88_167 != 56'h0);
+  assign _zz_flagUF_125 = ($signed(_zz__zz_flagUF_125) + $signed(_zz_when_FpUnit_l371_19));
+  assign when_FpUnit_l94_8 = (_zz_when_FpUnit_l88_169 != 56'h0);
   assign when_FpUnit_l95_8 = (6'h1a < _zz_when_FpUnit_l95_8);
-  assign _zz_flagUF_124 = (_zz_when_FpUnit_l95_8 - 6'h1a);
-  assign _zz_flagUF_125 = _zz__zz_flagUF_125;
-  assign _zz_flagUF_126 = _zz_flagUF_125;
-  assign _zz_flagUF_127 = (((_zz_flagUF_122 || _zz_flagUF_119) || _zz_flagUF_120) || (|(_zz_flagUF_125 & 29'h0)));
-  assign _zz_flagUF_128 = ($signed(_zz__zz_flagUF_128) < $signed(12'h001));
-  assign _zz_when_FpUnit_l147_8 = (_zz_flagUF_128 ? _zz__zz_when_FpUnit_l147_8 : 12'h0);
+  assign _zz_flagUF_126 = (_zz_when_FpUnit_l95_8 - 6'h1a);
+  assign _zz_flagUF_127 = _zz__zz_flagUF_127;
+  assign _zz_flagUF_128 = _zz_flagUF_127;
+  assign _zz_flagUF_129 = (((_zz_flagUF_124 || _zz_flagUF_121) || _zz_flagUF_122) || (|(_zz_flagUF_127 & 29'h0)));
+  assign _zz_flagUF_130 = ($signed(_zz__zz_flagUF_130) < $signed(12'h001));
+  assign _zz_when_FpUnit_l147_8 = (_zz_flagUF_130 ? _zz__zz_when_FpUnit_l147_8 : 12'h0);
   assign _zz_when_FpUnit_l150_8 = _zz_when_FpUnit_l147_8;
   assign when_FpUnit_l147_8 = ($signed(_zz_when_FpUnit_l147_8) <= $signed(12'h0));
   always @(*) begin
     if(when_FpUnit_l147_8) begin
-      _zz_flagUF_129 = _zz__zz_flagUF_129;
+      _zz_flagUF_131 = _zz__zz_flagUF_131;
     end else begin
       if(when_FpUnit_l150_8) begin
-        _zz_flagUF_129 = 27'h0;
+        _zz_flagUF_131 = 27'h0;
       end else begin
-        _zz_flagUF_129 = _zz__zz_flagUF_129_1;
+        _zz_flagUF_131 = _zz__zz_flagUF_131_1;
       end
     end
   end
 
   always @(*) begin
     if(when_FpUnit_l147_8) begin
-      _zz_flagUF_130 = _zz_flagUF_127;
+      _zz_flagUF_132 = _zz_flagUF_129;
     end else begin
       if(when_FpUnit_l150_8) begin
-        _zz_flagUF_130 = ((|_zz_flagUF_126) || _zz_flagUF_127);
+        _zz_flagUF_132 = ((|_zz_flagUF_128) || _zz_flagUF_129);
       end else begin
-        _zz_flagUF_130 = ((|(_zz_flagUF_126 & _zz__zz_flagUF_130)) || _zz_flagUF_127);
+        _zz_flagUF_132 = ((|(_zz_flagUF_128 & _zz__zz_flagUF_132)) || _zz_flagUF_129);
       end
     end
   end
 
   assign when_FpUnit_l150_8 = (12'h01b <= _zz_when_FpUnit_l150_8);
-  assign _zz_when_FpUnit_l186_24 = (_zz_flagUF_128 ? 12'hf82 : _zz_flagUF_123);
-  assign _zz_flagUF_131 = _zz_flagUF_129[2];
-  assign _zz_flagUF_132 = _zz_flagUF_129[1];
-  assign _zz_flagUF_133 = (_zz_flagUF_129[0] || _zz_flagUF_130);
-  assign _zz_when_FpUnit_l190_24 = _zz_flagUF_129[26 : 3];
+  assign _zz_when_FpUnit_l186_24 = (_zz_flagUF_130 ? 12'hf82 : _zz_flagUF_125);
+  assign _zz_flagUF_133 = _zz_flagUF_131[2];
+  assign _zz_flagUF_134 = _zz_flagUF_131[1];
+  assign _zz_flagUF_135 = (_zz_flagUF_131[0] || _zz_flagUF_132);
+  assign _zz_when_FpUnit_l190_24 = _zz_flagUF_131[26 : 3];
   assign _zz_when_FpUnit_l190_25 = (_zz__zz_when_FpUnit_l190_25 + _zz__zz_when_FpUnit_l190_25_2);
   assign _zz_when_FpUnit_l186_25 = _zz_when_FpUnit_l190_25[24];
   assign _zz_when_FpUnit_l190_26 = (_zz_when_FpUnit_l186_25 ? _zz__zz_when_FpUnit_l190_26 : _zz__zz_when_FpUnit_l190_26_1);
   assign _zz_when_FpUnit_l186_26 = ($signed(_zz__zz_when_FpUnit_l186_26) + $signed(12'h07f));
-  assign _zz_flagUF_134 = ((_zz_flagUF_131 || _zz_flagUF_132) || _zz_flagUF_133);
+  assign _zz_flagUF_136 = ((_zz_flagUF_133 || _zz_flagUF_134) || _zz_flagUF_135);
   assign when_FpUnit_l186_8 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_26));
-  assign _zz_res_49 = {_zz_when_FpUnit_l88_166,8'hff,23'h0};
-  assign _zz_res_50 = {_zz_when_FpUnit_l88_166,8'hfe,23'h7fffff};
+  assign _zz_res_52 = {_zz_when_FpUnit_l88_168,8'hff,23'h0};
+  assign _zz_res_53 = {_zz_when_FpUnit_l88_168,8'hfe,23'h7fffff};
   always @(*) begin
-    _zz_res_51 = 32'h0;
+    _zz_res_54 = 32'h0;
     if(when_FpUnit_l186_8) begin
-      _zz_res_51 = ((io_rm == 3'b001) ? _zz_res_50 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_166 ? _zz_res_49 : _zz_res_50) : ((io_rm == 3'b011) ? (_zz_when_FpUnit_l88_166 ? _zz_res_50 : _zz_res_49) : _zz_res_49)));
+      _zz_res_54 = ((io_rm == 3'b001) ? _zz_res_53 : ((io_rm == 3'b010) ? (_zz_when_FpUnit_l88_168 ? _zz_res_52 : _zz_res_53) : ((io_rm == 3'b011) ? (_zz_when_FpUnit_l88_168 ? _zz_res_53 : _zz_res_52) : _zz_res_52)));
     end else begin
       if(when_FpUnit_l190_8) begin
-        _zz_res_51 = {_zz_when_FpUnit_l88_166,8'h0,23'h0};
+        _zz_res_54 = {_zz_when_FpUnit_l88_168,8'h0,23'h0};
       end else begin
         if(when_FpUnit_l192_8) begin
-          _zz_res_51 = {_zz_when_FpUnit_l88_166,8'h0,_zz_when_FpUnit_l190_26[22 : 0]};
+          _zz_res_54 = {_zz_when_FpUnit_l88_168,8'h0,_zz_when_FpUnit_l190_26[22 : 0]};
         end else begin
-          _zz_res_51 = {_zz_when_FpUnit_l88_166,_zz__zz_res_51,_zz_when_FpUnit_l190_26[22 : 0]};
+          _zz_res_54 = {_zz_when_FpUnit_l88_168,_zz__zz_res_54,_zz_when_FpUnit_l190_26[22 : 0]};
         end
       end
     end
   end
 
-  assign when_FpUnit_l190_8 = (_zz_flagUF_128 && (_zz_when_FpUnit_l190_26 == 24'h0));
-  assign when_FpUnit_l192_8 = ((_zz_flagUF_128 && (_zz_when_FpUnit_l190_26 != 24'h0)) && (! _zz_when_FpUnit_l190_26[23]));
+  assign when_FpUnit_l190_8 = (_zz_flagUF_130 && (_zz_when_FpUnit_l190_26 == 24'h0));
+  assign when_FpUnit_l192_8 = ((_zz_flagUF_130 && (_zz_when_FpUnit_l190_26 != 24'h0)) && (! _zz_when_FpUnit_l190_26[23]));
   always @(*) begin
-    _zz_res_52 = _zz_res_51;
-    if(when_FpUnit_l395_3) begin
-      _zz_res_52 = 32'h7fc00000;
+    _zz_res_55 = _zz_res_54;
+    if(when_FpUnit_l399_3) begin
+      _zz_res_55 = 32'h7fc00000;
     end else begin
-      if(when_FpUnit_l396_3) begin
-        _zz_res_52 = 32'h7fc00000;
+      if(when_FpUnit_l400_3) begin
+        _zz_res_55 = 32'h7fc00000;
       end else begin
-        if(when_FpUnit_l397_3) begin
-          _zz_res_52 = 32'h7fc00000;
+        if(when_FpUnit_l401_3) begin
+          _zz_res_55 = 32'h7fc00000;
         end else begin
-          if(when_FpUnit_l398_3) begin
-            _zz_res_52 = {_zz_when_FpUnit_l397_7,8'hff,23'h0};
+          if(when_FpUnit_l402_3) begin
+            _zz_res_55 = {_zz_when_FpUnit_l401_7,8'hff,23'h0};
           end else begin
-            if(when_FpUnit_l399) begin
-              _zz_res_52 = {_zz_when_FpUnit_l397_8,8'hff,23'h0};
+            if(when_FpUnit_l403) begin
+              _zz_res_55 = {_zz_when_FpUnit_l401_8,8'hff,23'h0};
             end
           end
         end
@@ -29492,36 +29541,36 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l395_3 = ((when_FpUnit_l342 || when_FpUnit_l431) || _zz_when_FpUnit_l395);
-  assign when_FpUnit_l396_3 = ((when_FpUnit_l244 && when_FpUnit_l305) || (when_FpUnit_l308 && when_FpUnit_l245));
-  assign when_FpUnit_l397_3 = (((when_FpUnit_l244 || when_FpUnit_l245) && when_FpUnit_l399) && (_zz_when_FpUnit_l397_7 != _zz_when_FpUnit_l397_8));
-  assign when_FpUnit_l398_3 = (when_FpUnit_l244 || when_FpUnit_l245);
-  assign _zz_when_FpUnit_l485 = ($signed(_zz__zz_when_FpUnit_l485) - $signed(12'h017));
-  assign when_FpUnit_l485 = ($signed(12'h022) <= $signed(_zz_when_FpUnit_l485));
+  assign when_FpUnit_l399_3 = ((when_FpUnit_l346 || when_FpUnit_l435) || _zz_when_FpUnit_l399);
+  assign when_FpUnit_l400_3 = ((when_FpUnit_l248 && when_FpUnit_l309) || (when_FpUnit_l312 && when_FpUnit_l249));
+  assign when_FpUnit_l401_3 = (((when_FpUnit_l248 || when_FpUnit_l249) && when_FpUnit_l403) && (_zz_when_FpUnit_l401_7 != _zz_when_FpUnit_l401_8));
+  assign when_FpUnit_l402_3 = (when_FpUnit_l248 || when_FpUnit_l249);
+  assign _zz_when_FpUnit_l496 = ($signed(_zz__zz_when_FpUnit_l496) - $signed(12'h017));
+  assign when_FpUnit_l496 = ($signed(12'h022) <= $signed(_zz_when_FpUnit_l496));
   always @(*) begin
-    if(when_FpUnit_l485) begin
-      _zz_when_FpUnit_l512 = 34'h1ffffffff;
+    if(when_FpUnit_l496) begin
+      _zz_when_FpUnit_l523 = 34'h1ffffffff;
     end else begin
-      if(when_FpUnit_l488) begin
-        _zz_when_FpUnit_l512 = 34'h0;
+      if(when_FpUnit_l499) begin
+        _zz_when_FpUnit_l523 = 34'h0;
       end else begin
-        if(when_FpUnit_l491) begin
-          _zz_when_FpUnit_l512 = {10'd0, _zz__zz_when_FpUnit_l512};
+        if(when_FpUnit_l502) begin
+          _zz_when_FpUnit_l523 = {10'd0, _zz__zz_when_FpUnit_l523};
         end else begin
-          _zz_when_FpUnit_l512 = _zz__zz_when_FpUnit_l512_1[33:0];
+          _zz_when_FpUnit_l523 = _zz__zz_when_FpUnit_l523_1[33:0];
         end
       end
     end
   end
 
   always @(*) begin
-    if(when_FpUnit_l485) begin
+    if(when_FpUnit_l496) begin
       _zz_flagNX = 1'b1;
     end else begin
-      if(when_FpUnit_l488) begin
+      if(when_FpUnit_l499) begin
         _zz_flagNX = (_zz_when_FpUnit_l88 != 24'h0);
       end else begin
-        if(when_FpUnit_l491) begin
+        if(when_FpUnit_l502) begin
           _zz_flagNX = ((_zz_when_FpUnit_l88 & _zz__zz_flagNX) != 24'h0);
         end else begin
           _zz_flagNX = 1'b0;
@@ -29531,52 +29580,52 @@ module FpUnit (
   end
 
   assign _zz_flagNX_1 = _zz__zz_flagNX_1;
-  assign when_FpUnit_l488 = ($signed(_zz_when_FpUnit_l485) <= $signed(12'hfe8));
-  assign when_FpUnit_l491 = ($signed(_zz_when_FpUnit_l485) < $signed(12'h0));
-  assign _zz_when_FpUnit_l512_1 = (_zz_when_FpUnit_l512 + _zz__zz_when_FpUnit_l512_1_1);
-  assign when_FpUnit_l512 = (((when_FpUnit_l342 || when_FpUnit_l244) || (((! when_FpUnit_l342) && (! when_FpUnit_l244)) && (34'h080000000 < _zz_when_FpUnit_l512_1))) || 1'b0);
+  assign when_FpUnit_l499 = ($signed(_zz_when_FpUnit_l496) <= $signed(12'hfe8));
+  assign when_FpUnit_l502 = ($signed(_zz_when_FpUnit_l496) < $signed(12'h0));
+  assign _zz_when_FpUnit_l523_1 = (_zz_when_FpUnit_l523 + _zz__zz_when_FpUnit_l523_1_1);
+  assign when_FpUnit_l523 = (((when_FpUnit_l346 || when_FpUnit_l248) || (((! when_FpUnit_l346) && (! when_FpUnit_l248)) && (34'h080000000 < _zz_when_FpUnit_l523_1))) || 1'b0);
   always @(*) begin
-    if(when_FpUnit_l512) begin
-      _zz_res_53 = 32'h7fffffff;
-      if(when_FpUnit_l517) begin
-        _zz_res_53 = 32'h80000000;
+    if(when_FpUnit_l523) begin
+      _zz_res_56 = 32'h7fffffff;
+      if(when_FpUnit_l528) begin
+        _zz_res_56 = 32'h80000000;
       end
     end else begin
-      if(when_FpUnit_l519) begin
-        _zz_res_53 = (32'h0 - _zz__zz_res_53);
+      if(when_FpUnit_l530) begin
+        _zz_res_56 = (32'h0 - _zz__zz_res_56);
       end else begin
-        _zz_res_53 = _zz_when_FpUnit_l512_1[31:0];
+        _zz_res_56 = _zz_when_FpUnit_l523_1[31:0];
       end
     end
   end
 
-  assign when_FpUnit_l517 = (when_FpUnit_l519 && (! when_FpUnit_l342));
-  assign _zz_when_FpUnit_l485_1 = ($signed(_zz__zz_when_FpUnit_l485_1) - $signed(12'h017));
-  assign when_FpUnit_l485_1 = ($signed(12'h022) <= $signed(_zz_when_FpUnit_l485_1));
+  assign when_FpUnit_l528 = (when_FpUnit_l530 && (! when_FpUnit_l346));
+  assign _zz_when_FpUnit_l496_1 = ($signed(_zz__zz_when_FpUnit_l496_1) - $signed(12'h017));
+  assign when_FpUnit_l496_1 = ($signed(12'h022) <= $signed(_zz_when_FpUnit_l496_1));
   always @(*) begin
-    if(when_FpUnit_l485_1) begin
-      _zz_when_FpUnit_l512_2 = 34'h1ffffffff;
+    if(when_FpUnit_l496_1) begin
+      _zz_when_FpUnit_l523_2 = 34'h1ffffffff;
     end else begin
-      if(when_FpUnit_l488_1) begin
-        _zz_when_FpUnit_l512_2 = 34'h0;
+      if(when_FpUnit_l499_1) begin
+        _zz_when_FpUnit_l523_2 = 34'h0;
       end else begin
-        if(when_FpUnit_l491_1) begin
-          _zz_when_FpUnit_l512_2 = {10'd0, _zz__zz_when_FpUnit_l512_2_1};
+        if(when_FpUnit_l502_1) begin
+          _zz_when_FpUnit_l523_2 = {10'd0, _zz__zz_when_FpUnit_l523_2_1};
         end else begin
-          _zz_when_FpUnit_l512_2 = _zz__zz_when_FpUnit_l512_2_2[33:0];
+          _zz_when_FpUnit_l523_2 = _zz__zz_when_FpUnit_l523_2_2[33:0];
         end
       end
     end
   end
 
   always @(*) begin
-    if(when_FpUnit_l485_1) begin
+    if(when_FpUnit_l496_1) begin
       _zz_flagNX_2 = 1'b1;
     end else begin
-      if(when_FpUnit_l488_1) begin
+      if(when_FpUnit_l499_1) begin
         _zz_flagNX_2 = (_zz_when_FpUnit_l88 != 24'h0);
       end else begin
-        if(when_FpUnit_l491_1) begin
+        if(when_FpUnit_l502_1) begin
           _zz_flagNX_2 = ((_zz_when_FpUnit_l88 & _zz__zz_flagNX_2_1) != 24'h0);
         end else begin
           _zz_flagNX_2 = 1'b0;
@@ -29586,52 +29635,52 @@ module FpUnit (
   end
 
   assign _zz_flagNX_3 = _zz__zz_flagNX_3_1;
-  assign when_FpUnit_l488_1 = ($signed(_zz_when_FpUnit_l485_1) <= $signed(12'hfe8));
-  assign when_FpUnit_l491_1 = ($signed(_zz_when_FpUnit_l485_1) < $signed(12'h0));
-  assign _zz_when_FpUnit_l512_3 = (_zz_when_FpUnit_l512_2 + _zz__zz_when_FpUnit_l512_3_1);
-  assign when_FpUnit_l512_1 = (((when_FpUnit_l342 || when_FpUnit_l244) || (((! when_FpUnit_l342) && (! when_FpUnit_l244)) && (34'h0ffffffff < _zz_when_FpUnit_l512_3))) || ((when_FpUnit_l519 && (! when_FpUnit_l308)) && (! when_FpUnit_l342)));
+  assign when_FpUnit_l499_1 = ($signed(_zz_when_FpUnit_l496_1) <= $signed(12'hfe8));
+  assign when_FpUnit_l502_1 = ($signed(_zz_when_FpUnit_l496_1) < $signed(12'h0));
+  assign _zz_when_FpUnit_l523_3 = (_zz_when_FpUnit_l523_2 + _zz__zz_when_FpUnit_l523_3_1);
+  assign when_FpUnit_l523_1 = (((when_FpUnit_l346 || when_FpUnit_l248) || (((! when_FpUnit_l346) && (! when_FpUnit_l248)) && (34'h0ffffffff < _zz_when_FpUnit_l523_3))) || ((when_FpUnit_l530 && (! when_FpUnit_l312)) && (! when_FpUnit_l346)));
   always @(*) begin
-    if(when_FpUnit_l512_1) begin
-      _zz_res_54 = 32'hffffffff;
-      if(when_FpUnit_l517_1) begin
-        _zz_res_54 = 32'h0;
+    if(when_FpUnit_l523_1) begin
+      _zz_res_57 = 32'hffffffff;
+      if(when_FpUnit_l528_1) begin
+        _zz_res_57 = 32'h0;
       end
     end else begin
-      if(when_FpUnit_l519) begin
-        _zz_res_54 = (32'h0 - _zz__zz_res_54);
+      if(when_FpUnit_l530) begin
+        _zz_res_57 = (32'h0 - _zz__zz_res_57);
       end else begin
-        _zz_res_54 = _zz_when_FpUnit_l512_3[31:0];
+        _zz_res_57 = _zz_when_FpUnit_l523_3[31:0];
       end
     end
   end
 
-  assign when_FpUnit_l517_1 = (when_FpUnit_l519 && (! when_FpUnit_l342));
-  assign _zz_when_FpUnit_l485_2 = ($signed(_zz__zz_when_FpUnit_l485_2) - $signed(12'h017));
-  assign when_FpUnit_l485_2 = ($signed(12'h042) <= $signed(_zz_when_FpUnit_l485_2));
+  assign when_FpUnit_l528_1 = (when_FpUnit_l530 && (! when_FpUnit_l346));
+  assign _zz_when_FpUnit_l496_2 = ($signed(_zz__zz_when_FpUnit_l496_2) - $signed(12'h017));
+  assign when_FpUnit_l496_2 = ($signed(12'h042) <= $signed(_zz_when_FpUnit_l496_2));
   always @(*) begin
-    if(when_FpUnit_l485_2) begin
-      _zz_when_FpUnit_l512_4 = 66'h1ffffffffffffffff;
+    if(when_FpUnit_l496_2) begin
+      _zz_when_FpUnit_l523_4 = 66'h1ffffffffffffffff;
     end else begin
-      if(when_FpUnit_l488_2) begin
-        _zz_when_FpUnit_l512_4 = 66'h0;
+      if(when_FpUnit_l499_2) begin
+        _zz_when_FpUnit_l523_4 = 66'h0;
       end else begin
-        if(when_FpUnit_l491_2) begin
-          _zz_when_FpUnit_l512_4 = {42'd0, _zz__zz_when_FpUnit_l512_4_1};
+        if(when_FpUnit_l502_2) begin
+          _zz_when_FpUnit_l523_4 = {42'd0, _zz__zz_when_FpUnit_l523_4_1};
         end else begin
-          _zz_when_FpUnit_l512_4 = _zz__zz_when_FpUnit_l512_4_2[65:0];
+          _zz_when_FpUnit_l523_4 = _zz__zz_when_FpUnit_l523_4_2[65:0];
         end
       end
     end
   end
 
   always @(*) begin
-    if(when_FpUnit_l485_2) begin
+    if(when_FpUnit_l496_2) begin
       _zz_flagNX_4 = 1'b1;
     end else begin
-      if(when_FpUnit_l488_2) begin
+      if(when_FpUnit_l499_2) begin
         _zz_flagNX_4 = (_zz_when_FpUnit_l88 != 24'h0);
       end else begin
-        if(when_FpUnit_l491_2) begin
+        if(when_FpUnit_l502_2) begin
           _zz_flagNX_4 = ((_zz_when_FpUnit_l88 & _zz__zz_flagNX_4_1) != 24'h0);
         end else begin
           _zz_flagNX_4 = 1'b0;
@@ -29641,52 +29690,52 @@ module FpUnit (
   end
 
   assign _zz_flagNX_5 = _zz__zz_flagNX_5;
-  assign when_FpUnit_l488_2 = ($signed(_zz_when_FpUnit_l485_2) <= $signed(12'hfe8));
-  assign when_FpUnit_l491_2 = ($signed(_zz_when_FpUnit_l485_2) < $signed(12'h0));
-  assign _zz_when_FpUnit_l512_5 = (_zz_when_FpUnit_l512_4 + _zz__zz_when_FpUnit_l512_5);
-  assign when_FpUnit_l512_2 = (((when_FpUnit_l342 || when_FpUnit_l244) || (((! when_FpUnit_l342) && (! when_FpUnit_l244)) && (66'h08000000000000000 < _zz_when_FpUnit_l512_5))) || 1'b0);
+  assign when_FpUnit_l499_2 = ($signed(_zz_when_FpUnit_l496_2) <= $signed(12'hfe8));
+  assign when_FpUnit_l502_2 = ($signed(_zz_when_FpUnit_l496_2) < $signed(12'h0));
+  assign _zz_when_FpUnit_l523_5 = (_zz_when_FpUnit_l523_4 + _zz__zz_when_FpUnit_l523_5);
+  assign when_FpUnit_l523_2 = (((when_FpUnit_l346 || when_FpUnit_l248) || (((! when_FpUnit_l346) && (! when_FpUnit_l248)) && (66'h08000000000000000 < _zz_when_FpUnit_l523_5))) || 1'b0);
   always @(*) begin
-    if(when_FpUnit_l512_2) begin
-      _zz_res_55 = 64'h7fffffffffffffff;
-      if(when_FpUnit_l517_2) begin
-        _zz_res_55 = 64'h8000000000000000;
+    if(when_FpUnit_l523_2) begin
+      _zz_res_58 = 64'h7fffffffffffffff;
+      if(when_FpUnit_l528_2) begin
+        _zz_res_58 = 64'h8000000000000000;
       end
     end else begin
-      if(when_FpUnit_l519) begin
-        _zz_res_55 = (64'h0 - _zz__zz_res_55);
+      if(when_FpUnit_l530) begin
+        _zz_res_58 = (64'h0 - _zz__zz_res_58);
       end else begin
-        _zz_res_55 = _zz_when_FpUnit_l512_5[63:0];
+        _zz_res_58 = _zz_when_FpUnit_l523_5[63:0];
       end
     end
   end
 
-  assign when_FpUnit_l517_2 = (when_FpUnit_l519 && (! when_FpUnit_l342));
-  assign _zz_when_FpUnit_l485_3 = ($signed(_zz__zz_when_FpUnit_l485_3) - $signed(12'h017));
-  assign when_FpUnit_l485_3 = ($signed(12'h042) <= $signed(_zz_when_FpUnit_l485_3));
+  assign when_FpUnit_l528_2 = (when_FpUnit_l530 && (! when_FpUnit_l346));
+  assign _zz_when_FpUnit_l496_3 = ($signed(_zz__zz_when_FpUnit_l496_3) - $signed(12'h017));
+  assign when_FpUnit_l496_3 = ($signed(12'h042) <= $signed(_zz_when_FpUnit_l496_3));
   always @(*) begin
-    if(when_FpUnit_l485_3) begin
-      _zz_when_FpUnit_l512_6 = 66'h1ffffffffffffffff;
+    if(when_FpUnit_l496_3) begin
+      _zz_when_FpUnit_l523_6 = 66'h1ffffffffffffffff;
     end else begin
-      if(when_FpUnit_l488_3) begin
-        _zz_when_FpUnit_l512_6 = 66'h0;
+      if(when_FpUnit_l499_3) begin
+        _zz_when_FpUnit_l523_6 = 66'h0;
       end else begin
-        if(when_FpUnit_l491_3) begin
-          _zz_when_FpUnit_l512_6 = {42'd0, _zz__zz_when_FpUnit_l512_6};
+        if(when_FpUnit_l502_3) begin
+          _zz_when_FpUnit_l523_6 = {42'd0, _zz__zz_when_FpUnit_l523_6};
         end else begin
-          _zz_when_FpUnit_l512_6 = _zz__zz_when_FpUnit_l512_6_1[65:0];
+          _zz_when_FpUnit_l523_6 = _zz__zz_when_FpUnit_l523_6_1[65:0];
         end
       end
     end
   end
 
   always @(*) begin
-    if(when_FpUnit_l485_3) begin
+    if(when_FpUnit_l496_3) begin
       _zz_flagNX_6 = 1'b1;
     end else begin
-      if(when_FpUnit_l488_3) begin
+      if(when_FpUnit_l499_3) begin
         _zz_flagNX_6 = (_zz_when_FpUnit_l88 != 24'h0);
       end else begin
-        if(when_FpUnit_l491_3) begin
+        if(when_FpUnit_l502_3) begin
           _zz_flagNX_6 = ((_zz_when_FpUnit_l88 & _zz__zz_flagNX_6) != 24'h0);
         end else begin
           _zz_flagNX_6 = 1'b0;
@@ -29696,29 +29745,29 @@ module FpUnit (
   end
 
   assign _zz_flagNX_7 = _zz__zz_flagNX_7;
-  assign when_FpUnit_l488_3 = ($signed(_zz_when_FpUnit_l485_3) <= $signed(12'hfe8));
-  assign when_FpUnit_l491_3 = ($signed(_zz_when_FpUnit_l485_3) < $signed(12'h0));
-  assign _zz_when_FpUnit_l512_7 = (_zz_when_FpUnit_l512_6 + _zz__zz_when_FpUnit_l512_7);
-  assign when_FpUnit_l512_3 = (((when_FpUnit_l342 || when_FpUnit_l244) || (((! when_FpUnit_l342) && (! when_FpUnit_l244)) && (66'h0ffffffffffffffff < _zz_when_FpUnit_l512_7))) || ((when_FpUnit_l519 && (! when_FpUnit_l308)) && (! when_FpUnit_l342)));
+  assign when_FpUnit_l499_3 = ($signed(_zz_when_FpUnit_l496_3) <= $signed(12'hfe8));
+  assign when_FpUnit_l502_3 = ($signed(_zz_when_FpUnit_l496_3) < $signed(12'h0));
+  assign _zz_when_FpUnit_l523_7 = (_zz_when_FpUnit_l523_6 + _zz__zz_when_FpUnit_l523_7);
+  assign when_FpUnit_l523_3 = (((when_FpUnit_l346 || when_FpUnit_l248) || (((! when_FpUnit_l346) && (! when_FpUnit_l248)) && (66'h0ffffffffffffffff < _zz_when_FpUnit_l523_7))) || ((when_FpUnit_l530 && (! when_FpUnit_l312)) && (! when_FpUnit_l346)));
   always @(*) begin
-    if(when_FpUnit_l512_3) begin
-      _zz_res_56 = 64'hffffffffffffffff;
-      if(when_FpUnit_l517_3) begin
-        _zz_res_56 = 64'h0;
+    if(when_FpUnit_l523_3) begin
+      _zz_res_59 = 64'hffffffffffffffff;
+      if(when_FpUnit_l528_3) begin
+        _zz_res_59 = 64'h0;
       end
     end else begin
-      if(when_FpUnit_l519) begin
-        _zz_res_56 = (64'h0 - _zz__zz_res_56);
+      if(when_FpUnit_l530) begin
+        _zz_res_59 = (64'h0 - _zz__zz_res_59);
       end else begin
-        _zz_res_56 = _zz_when_FpUnit_l512_7[63:0];
+        _zz_res_59 = _zz_when_FpUnit_l523_7[63:0];
       end
     end
   end
 
-  assign when_FpUnit_l517_3 = (when_FpUnit_l519 && (! when_FpUnit_l342));
-  assign _zz_res_57 = io_a[31];
-  assign _zz_when_FpUnit_l88_168 = io_a[31 : 0];
-  assign _zz_when_FpUnit_l88_169 = (_zz_res_57 ? _zz__zz_when_FpUnit_l88_169 : _zz__zz_when_FpUnit_l88_169_2);
+  assign when_FpUnit_l528_3 = (when_FpUnit_l530 && (! when_FpUnit_l346));
+  assign _zz_res_60 = io_a[31];
+  assign _zz_when_FpUnit_l88_170 = io_a[31 : 0];
+  assign _zz_when_FpUnit_l88_171 = (_zz_res_60 ? _zz__zz_when_FpUnit_l88_171 : _zz__zz_when_FpUnit_l88_171_2);
   always @(*) begin
     _zz_when_FpUnit_l95_9 = 6'h0;
     if(when_FpUnit_l88_387) begin
@@ -29891,62 +29940,62 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88_387 = _zz_when_FpUnit_l88_169[0];
-  assign when_FpUnit_l88_388 = _zz_when_FpUnit_l88_169[1];
-  assign when_FpUnit_l88_389 = _zz_when_FpUnit_l88_169[2];
-  assign when_FpUnit_l88_390 = _zz_when_FpUnit_l88_169[3];
-  assign when_FpUnit_l88_391 = _zz_when_FpUnit_l88_169[4];
-  assign when_FpUnit_l88_392 = _zz_when_FpUnit_l88_169[5];
-  assign when_FpUnit_l88_393 = _zz_when_FpUnit_l88_169[6];
-  assign when_FpUnit_l88_394 = _zz_when_FpUnit_l88_169[7];
-  assign when_FpUnit_l88_395 = _zz_when_FpUnit_l88_169[8];
-  assign when_FpUnit_l88_396 = _zz_when_FpUnit_l88_169[9];
-  assign when_FpUnit_l88_397 = _zz_when_FpUnit_l88_169[10];
-  assign when_FpUnit_l88_398 = _zz_when_FpUnit_l88_169[11];
-  assign when_FpUnit_l88_399 = _zz_when_FpUnit_l88_169[12];
-  assign when_FpUnit_l88_400 = _zz_when_FpUnit_l88_169[13];
-  assign when_FpUnit_l88_401 = _zz_when_FpUnit_l88_169[14];
-  assign when_FpUnit_l88_402 = _zz_when_FpUnit_l88_169[15];
-  assign when_FpUnit_l88_403 = _zz_when_FpUnit_l88_169[16];
-  assign when_FpUnit_l88_404 = _zz_when_FpUnit_l88_169[17];
-  assign when_FpUnit_l88_405 = _zz_when_FpUnit_l88_169[18];
-  assign when_FpUnit_l88_406 = _zz_when_FpUnit_l88_169[19];
-  assign when_FpUnit_l88_407 = _zz_when_FpUnit_l88_169[20];
-  assign when_FpUnit_l88_408 = _zz_when_FpUnit_l88_169[21];
-  assign when_FpUnit_l88_409 = _zz_when_FpUnit_l88_169[22];
-  assign when_FpUnit_l88_410 = _zz_when_FpUnit_l88_169[23];
-  assign when_FpUnit_l88_411 = _zz_when_FpUnit_l88_169[24];
-  assign when_FpUnit_l88_412 = _zz_when_FpUnit_l88_169[25];
-  assign when_FpUnit_l88_413 = _zz_when_FpUnit_l88_169[26];
-  assign when_FpUnit_l88_414 = _zz_when_FpUnit_l88_169[27];
-  assign when_FpUnit_l88_415 = _zz_when_FpUnit_l88_169[28];
-  assign when_FpUnit_l88_416 = _zz_when_FpUnit_l88_169[29];
-  assign when_FpUnit_l88_417 = _zz_when_FpUnit_l88_169[30];
-  assign when_FpUnit_l88_418 = _zz_when_FpUnit_l88_169[31];
-  assign when_FpUnit_l88_419 = _zz_when_FpUnit_l88_169[32];
-  assign when_FpUnit_l88_420 = _zz_when_FpUnit_l88_169[33];
-  assign when_FpUnit_l88_421 = _zz_when_FpUnit_l88_169[34];
-  assign when_FpUnit_l88_422 = _zz_when_FpUnit_l88_169[35];
-  assign when_FpUnit_l88_423 = _zz_when_FpUnit_l88_169[36];
-  assign when_FpUnit_l88_424 = _zz_when_FpUnit_l88_169[37];
-  assign when_FpUnit_l88_425 = _zz_when_FpUnit_l88_169[38];
-  assign when_FpUnit_l88_426 = _zz_when_FpUnit_l88_169[39];
-  assign when_FpUnit_l88_427 = _zz_when_FpUnit_l88_169[40];
-  assign when_FpUnit_l88_428 = _zz_when_FpUnit_l88_169[41];
-  assign when_FpUnit_l88_429 = _zz_when_FpUnit_l88_169[42];
-  assign when_FpUnit_l88_430 = _zz_when_FpUnit_l88_169[43];
-  assign when_FpUnit_l88_431 = _zz_when_FpUnit_l88_169[44];
-  assign when_FpUnit_l88_432 = _zz_when_FpUnit_l88_169[45];
-  assign when_FpUnit_l88_433 = _zz_when_FpUnit_l88_169[46];
-  assign when_FpUnit_l88_434 = _zz_when_FpUnit_l88_169[47];
-  assign when_FpUnit_l88_435 = _zz_when_FpUnit_l88_169[48];
-  assign when_FpUnit_l88_436 = _zz_when_FpUnit_l88_169[49];
-  assign when_FpUnit_l88_437 = _zz_when_FpUnit_l88_169[50];
-  assign when_FpUnit_l88_438 = _zz_when_FpUnit_l88_169[51];
-  assign when_FpUnit_l88_439 = _zz_when_FpUnit_l88_169[52];
-  assign when_FpUnit_l88_440 = _zz_when_FpUnit_l88_169[53];
-  assign when_FpUnit_l88_441 = _zz_when_FpUnit_l88_169[54];
-  assign when_FpUnit_l88_442 = _zz_when_FpUnit_l88_169[55];
+  assign when_FpUnit_l88_387 = _zz_when_FpUnit_l88_171[0];
+  assign when_FpUnit_l88_388 = _zz_when_FpUnit_l88_171[1];
+  assign when_FpUnit_l88_389 = _zz_when_FpUnit_l88_171[2];
+  assign when_FpUnit_l88_390 = _zz_when_FpUnit_l88_171[3];
+  assign when_FpUnit_l88_391 = _zz_when_FpUnit_l88_171[4];
+  assign when_FpUnit_l88_392 = _zz_when_FpUnit_l88_171[5];
+  assign when_FpUnit_l88_393 = _zz_when_FpUnit_l88_171[6];
+  assign when_FpUnit_l88_394 = _zz_when_FpUnit_l88_171[7];
+  assign when_FpUnit_l88_395 = _zz_when_FpUnit_l88_171[8];
+  assign when_FpUnit_l88_396 = _zz_when_FpUnit_l88_171[9];
+  assign when_FpUnit_l88_397 = _zz_when_FpUnit_l88_171[10];
+  assign when_FpUnit_l88_398 = _zz_when_FpUnit_l88_171[11];
+  assign when_FpUnit_l88_399 = _zz_when_FpUnit_l88_171[12];
+  assign when_FpUnit_l88_400 = _zz_when_FpUnit_l88_171[13];
+  assign when_FpUnit_l88_401 = _zz_when_FpUnit_l88_171[14];
+  assign when_FpUnit_l88_402 = _zz_when_FpUnit_l88_171[15];
+  assign when_FpUnit_l88_403 = _zz_when_FpUnit_l88_171[16];
+  assign when_FpUnit_l88_404 = _zz_when_FpUnit_l88_171[17];
+  assign when_FpUnit_l88_405 = _zz_when_FpUnit_l88_171[18];
+  assign when_FpUnit_l88_406 = _zz_when_FpUnit_l88_171[19];
+  assign when_FpUnit_l88_407 = _zz_when_FpUnit_l88_171[20];
+  assign when_FpUnit_l88_408 = _zz_when_FpUnit_l88_171[21];
+  assign when_FpUnit_l88_409 = _zz_when_FpUnit_l88_171[22];
+  assign when_FpUnit_l88_410 = _zz_when_FpUnit_l88_171[23];
+  assign when_FpUnit_l88_411 = _zz_when_FpUnit_l88_171[24];
+  assign when_FpUnit_l88_412 = _zz_when_FpUnit_l88_171[25];
+  assign when_FpUnit_l88_413 = _zz_when_FpUnit_l88_171[26];
+  assign when_FpUnit_l88_414 = _zz_when_FpUnit_l88_171[27];
+  assign when_FpUnit_l88_415 = _zz_when_FpUnit_l88_171[28];
+  assign when_FpUnit_l88_416 = _zz_when_FpUnit_l88_171[29];
+  assign when_FpUnit_l88_417 = _zz_when_FpUnit_l88_171[30];
+  assign when_FpUnit_l88_418 = _zz_when_FpUnit_l88_171[31];
+  assign when_FpUnit_l88_419 = _zz_when_FpUnit_l88_171[32];
+  assign when_FpUnit_l88_420 = _zz_when_FpUnit_l88_171[33];
+  assign when_FpUnit_l88_421 = _zz_when_FpUnit_l88_171[34];
+  assign when_FpUnit_l88_422 = _zz_when_FpUnit_l88_171[35];
+  assign when_FpUnit_l88_423 = _zz_when_FpUnit_l88_171[36];
+  assign when_FpUnit_l88_424 = _zz_when_FpUnit_l88_171[37];
+  assign when_FpUnit_l88_425 = _zz_when_FpUnit_l88_171[38];
+  assign when_FpUnit_l88_426 = _zz_when_FpUnit_l88_171[39];
+  assign when_FpUnit_l88_427 = _zz_when_FpUnit_l88_171[40];
+  assign when_FpUnit_l88_428 = _zz_when_FpUnit_l88_171[41];
+  assign when_FpUnit_l88_429 = _zz_when_FpUnit_l88_171[42];
+  assign when_FpUnit_l88_430 = _zz_when_FpUnit_l88_171[43];
+  assign when_FpUnit_l88_431 = _zz_when_FpUnit_l88_171[44];
+  assign when_FpUnit_l88_432 = _zz_when_FpUnit_l88_171[45];
+  assign when_FpUnit_l88_433 = _zz_when_FpUnit_l88_171[46];
+  assign when_FpUnit_l88_434 = _zz_when_FpUnit_l88_171[47];
+  assign when_FpUnit_l88_435 = _zz_when_FpUnit_l88_171[48];
+  assign when_FpUnit_l88_436 = _zz_when_FpUnit_l88_171[49];
+  assign when_FpUnit_l88_437 = _zz_when_FpUnit_l88_171[50];
+  assign when_FpUnit_l88_438 = _zz_when_FpUnit_l88_171[51];
+  assign when_FpUnit_l88_439 = _zz_when_FpUnit_l88_171[52];
+  assign when_FpUnit_l88_440 = _zz_when_FpUnit_l88_171[53];
+  assign when_FpUnit_l88_441 = _zz_when_FpUnit_l88_171[54];
+  assign when_FpUnit_l88_442 = _zz_when_FpUnit_l88_171[55];
   always @(*) begin
     _zz_flagNX_8 = 27'h0;
     if(when_FpUnit_l94_9) begin
@@ -29962,7 +30011,7 @@ module FpUnit (
     _zz_flagNX_9 = 1'b0;
     if(when_FpUnit_l94_9) begin
       if(when_FpUnit_l95_9) begin
-        _zz_flagNX_9 = (|(_zz_when_FpUnit_l88_169 & _zz__zz_flagNX_9));
+        _zz_flagNX_9 = (|(_zz_when_FpUnit_l88_171 & _zz__zz_flagNX_9));
       end else begin
         _zz_flagNX_9 = 1'b0;
       end
@@ -29970,7 +30019,7 @@ module FpUnit (
   end
 
   assign _zz_when_FpUnit_l147_9 = ($signed(_zz__zz_when_FpUnit_l147_9) + $signed(12'h0));
-  assign when_FpUnit_l94_9 = (_zz_when_FpUnit_l88_169 != 56'h0);
+  assign when_FpUnit_l94_9 = (_zz_when_FpUnit_l88_171 != 56'h0);
   assign when_FpUnit_l95_9 = (6'h1a < _zz_when_FpUnit_l95_9);
   assign _zz_flagNX_10 = (_zz_when_FpUnit_l95_9 - 6'h1a);
   assign _zz_flagNX_11 = _zz__zz_flagNX_11;
@@ -30015,20 +30064,20 @@ module FpUnit (
   assign _zz_when_FpUnit_l190_30 = (_zz_when_FpUnit_l186_28 ? _zz__zz_when_FpUnit_l190_30 : _zz__zz_when_FpUnit_l190_30_1);
   assign _zz_when_FpUnit_l186_29 = ($signed(_zz__zz_when_FpUnit_l186_29) + $signed(12'h07f));
   assign when_FpUnit_l186_9 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_29));
-  assign _zz_res_58 = {_zz_res_57,8'hff,23'h0};
-  assign _zz_res_59 = {_zz_res_57,8'hfe,23'h7fffff};
+  assign _zz_res_61 = {_zz_res_60,8'hff,23'h0};
+  assign _zz_res_62 = {_zz_res_60,8'hfe,23'h7fffff};
   always @(*) begin
-    _zz_res_60 = 32'h0;
+    _zz_res_63 = 32'h0;
     if(when_FpUnit_l186_9) begin
-      _zz_res_60 = ((io_rm == 3'b001) ? _zz_res_59 : ((io_rm == 3'b010) ? (_zz_res_57 ? _zz_res_58 : _zz_res_59) : ((io_rm == 3'b011) ? (_zz_res_57 ? _zz_res_59 : _zz_res_58) : _zz_res_58)));
+      _zz_res_63 = ((io_rm == 3'b001) ? _zz_res_62 : ((io_rm == 3'b010) ? (_zz_res_60 ? _zz_res_61 : _zz_res_62) : ((io_rm == 3'b011) ? (_zz_res_60 ? _zz_res_62 : _zz_res_61) : _zz_res_61)));
     end else begin
       if(when_FpUnit_l190_9) begin
-        _zz_res_60 = {_zz_res_57,8'h0,23'h0};
+        _zz_res_63 = {_zz_res_60,8'h0,23'h0};
       end else begin
         if(when_FpUnit_l192_9) begin
-          _zz_res_60 = {_zz_res_57,8'h0,_zz_when_FpUnit_l190_30[22 : 0]};
+          _zz_res_63 = {_zz_res_60,8'h0,_zz_when_FpUnit_l190_30[22 : 0]};
         end else begin
-          _zz_res_60 = {_zz_res_57,_zz__zz_res_60,_zz_when_FpUnit_l190_30[22 : 0]};
+          _zz_res_63 = {_zz_res_60,_zz__zz_res_63,_zz_when_FpUnit_l190_30[22 : 0]};
         end
       end
     end
@@ -30037,16 +30086,16 @@ module FpUnit (
   assign when_FpUnit_l190_9 = (_zz_when_FpUnit_l190_27 && (_zz_when_FpUnit_l190_30 == 24'h0));
   assign when_FpUnit_l192_9 = ((_zz_when_FpUnit_l190_27 && (_zz_when_FpUnit_l190_30 != 24'h0)) && (! _zz_when_FpUnit_l190_30[23]));
   always @(*) begin
-    _zz_res_61 = _zz_res_60;
-    if(when_FpUnit_l536) begin
-      _zz_res_61 = {_zz_res_57,8'h0,23'h0};
+    _zz_res_64 = _zz_res_63;
+    if(when_FpUnit_l547) begin
+      _zz_res_64 = {_zz_res_60,8'h0,23'h0};
     end
   end
 
-  assign when_FpUnit_l536 = (_zz_when_FpUnit_l88_169 == 56'h0);
-  assign _zz_res_62 = 1'b0;
-  assign _zz_when_FpUnit_l88_170 = io_a[31 : 0];
-  assign _zz_when_FpUnit_l88_171 = (_zz_res_62 ? _zz__zz_when_FpUnit_l88_171 : _zz__zz_when_FpUnit_l88_171_2);
+  assign when_FpUnit_l547 = (_zz_when_FpUnit_l88_171 == 56'h0);
+  assign _zz_res_65 = 1'b0;
+  assign _zz_when_FpUnit_l88_172 = io_a[31 : 0];
+  assign _zz_when_FpUnit_l88_173 = (_zz_res_65 ? _zz__zz_when_FpUnit_l88_173 : _zz__zz_when_FpUnit_l88_173_2);
   always @(*) begin
     _zz_when_FpUnit_l95_10 = 6'h0;
     if(when_FpUnit_l88_443) begin
@@ -30219,62 +30268,62 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88_443 = _zz_when_FpUnit_l88_171[0];
-  assign when_FpUnit_l88_444 = _zz_when_FpUnit_l88_171[1];
-  assign when_FpUnit_l88_445 = _zz_when_FpUnit_l88_171[2];
-  assign when_FpUnit_l88_446 = _zz_when_FpUnit_l88_171[3];
-  assign when_FpUnit_l88_447 = _zz_when_FpUnit_l88_171[4];
-  assign when_FpUnit_l88_448 = _zz_when_FpUnit_l88_171[5];
-  assign when_FpUnit_l88_449 = _zz_when_FpUnit_l88_171[6];
-  assign when_FpUnit_l88_450 = _zz_when_FpUnit_l88_171[7];
-  assign when_FpUnit_l88_451 = _zz_when_FpUnit_l88_171[8];
-  assign when_FpUnit_l88_452 = _zz_when_FpUnit_l88_171[9];
-  assign when_FpUnit_l88_453 = _zz_when_FpUnit_l88_171[10];
-  assign when_FpUnit_l88_454 = _zz_when_FpUnit_l88_171[11];
-  assign when_FpUnit_l88_455 = _zz_when_FpUnit_l88_171[12];
-  assign when_FpUnit_l88_456 = _zz_when_FpUnit_l88_171[13];
-  assign when_FpUnit_l88_457 = _zz_when_FpUnit_l88_171[14];
-  assign when_FpUnit_l88_458 = _zz_when_FpUnit_l88_171[15];
-  assign when_FpUnit_l88_459 = _zz_when_FpUnit_l88_171[16];
-  assign when_FpUnit_l88_460 = _zz_when_FpUnit_l88_171[17];
-  assign when_FpUnit_l88_461 = _zz_when_FpUnit_l88_171[18];
-  assign when_FpUnit_l88_462 = _zz_when_FpUnit_l88_171[19];
-  assign when_FpUnit_l88_463 = _zz_when_FpUnit_l88_171[20];
-  assign when_FpUnit_l88_464 = _zz_when_FpUnit_l88_171[21];
-  assign when_FpUnit_l88_465 = _zz_when_FpUnit_l88_171[22];
-  assign when_FpUnit_l88_466 = _zz_when_FpUnit_l88_171[23];
-  assign when_FpUnit_l88_467 = _zz_when_FpUnit_l88_171[24];
-  assign when_FpUnit_l88_468 = _zz_when_FpUnit_l88_171[25];
-  assign when_FpUnit_l88_469 = _zz_when_FpUnit_l88_171[26];
-  assign when_FpUnit_l88_470 = _zz_when_FpUnit_l88_171[27];
-  assign when_FpUnit_l88_471 = _zz_when_FpUnit_l88_171[28];
-  assign when_FpUnit_l88_472 = _zz_when_FpUnit_l88_171[29];
-  assign when_FpUnit_l88_473 = _zz_when_FpUnit_l88_171[30];
-  assign when_FpUnit_l88_474 = _zz_when_FpUnit_l88_171[31];
-  assign when_FpUnit_l88_475 = _zz_when_FpUnit_l88_171[32];
-  assign when_FpUnit_l88_476 = _zz_when_FpUnit_l88_171[33];
-  assign when_FpUnit_l88_477 = _zz_when_FpUnit_l88_171[34];
-  assign when_FpUnit_l88_478 = _zz_when_FpUnit_l88_171[35];
-  assign when_FpUnit_l88_479 = _zz_when_FpUnit_l88_171[36];
-  assign when_FpUnit_l88_480 = _zz_when_FpUnit_l88_171[37];
-  assign when_FpUnit_l88_481 = _zz_when_FpUnit_l88_171[38];
-  assign when_FpUnit_l88_482 = _zz_when_FpUnit_l88_171[39];
-  assign when_FpUnit_l88_483 = _zz_when_FpUnit_l88_171[40];
-  assign when_FpUnit_l88_484 = _zz_when_FpUnit_l88_171[41];
-  assign when_FpUnit_l88_485 = _zz_when_FpUnit_l88_171[42];
-  assign when_FpUnit_l88_486 = _zz_when_FpUnit_l88_171[43];
-  assign when_FpUnit_l88_487 = _zz_when_FpUnit_l88_171[44];
-  assign when_FpUnit_l88_488 = _zz_when_FpUnit_l88_171[45];
-  assign when_FpUnit_l88_489 = _zz_when_FpUnit_l88_171[46];
-  assign when_FpUnit_l88_490 = _zz_when_FpUnit_l88_171[47];
-  assign when_FpUnit_l88_491 = _zz_when_FpUnit_l88_171[48];
-  assign when_FpUnit_l88_492 = _zz_when_FpUnit_l88_171[49];
-  assign when_FpUnit_l88_493 = _zz_when_FpUnit_l88_171[50];
-  assign when_FpUnit_l88_494 = _zz_when_FpUnit_l88_171[51];
-  assign when_FpUnit_l88_495 = _zz_when_FpUnit_l88_171[52];
-  assign when_FpUnit_l88_496 = _zz_when_FpUnit_l88_171[53];
-  assign when_FpUnit_l88_497 = _zz_when_FpUnit_l88_171[54];
-  assign when_FpUnit_l88_498 = _zz_when_FpUnit_l88_171[55];
+  assign when_FpUnit_l88_443 = _zz_when_FpUnit_l88_173[0];
+  assign when_FpUnit_l88_444 = _zz_when_FpUnit_l88_173[1];
+  assign when_FpUnit_l88_445 = _zz_when_FpUnit_l88_173[2];
+  assign when_FpUnit_l88_446 = _zz_when_FpUnit_l88_173[3];
+  assign when_FpUnit_l88_447 = _zz_when_FpUnit_l88_173[4];
+  assign when_FpUnit_l88_448 = _zz_when_FpUnit_l88_173[5];
+  assign when_FpUnit_l88_449 = _zz_when_FpUnit_l88_173[6];
+  assign when_FpUnit_l88_450 = _zz_when_FpUnit_l88_173[7];
+  assign when_FpUnit_l88_451 = _zz_when_FpUnit_l88_173[8];
+  assign when_FpUnit_l88_452 = _zz_when_FpUnit_l88_173[9];
+  assign when_FpUnit_l88_453 = _zz_when_FpUnit_l88_173[10];
+  assign when_FpUnit_l88_454 = _zz_when_FpUnit_l88_173[11];
+  assign when_FpUnit_l88_455 = _zz_when_FpUnit_l88_173[12];
+  assign when_FpUnit_l88_456 = _zz_when_FpUnit_l88_173[13];
+  assign when_FpUnit_l88_457 = _zz_when_FpUnit_l88_173[14];
+  assign when_FpUnit_l88_458 = _zz_when_FpUnit_l88_173[15];
+  assign when_FpUnit_l88_459 = _zz_when_FpUnit_l88_173[16];
+  assign when_FpUnit_l88_460 = _zz_when_FpUnit_l88_173[17];
+  assign when_FpUnit_l88_461 = _zz_when_FpUnit_l88_173[18];
+  assign when_FpUnit_l88_462 = _zz_when_FpUnit_l88_173[19];
+  assign when_FpUnit_l88_463 = _zz_when_FpUnit_l88_173[20];
+  assign when_FpUnit_l88_464 = _zz_when_FpUnit_l88_173[21];
+  assign when_FpUnit_l88_465 = _zz_when_FpUnit_l88_173[22];
+  assign when_FpUnit_l88_466 = _zz_when_FpUnit_l88_173[23];
+  assign when_FpUnit_l88_467 = _zz_when_FpUnit_l88_173[24];
+  assign when_FpUnit_l88_468 = _zz_when_FpUnit_l88_173[25];
+  assign when_FpUnit_l88_469 = _zz_when_FpUnit_l88_173[26];
+  assign when_FpUnit_l88_470 = _zz_when_FpUnit_l88_173[27];
+  assign when_FpUnit_l88_471 = _zz_when_FpUnit_l88_173[28];
+  assign when_FpUnit_l88_472 = _zz_when_FpUnit_l88_173[29];
+  assign when_FpUnit_l88_473 = _zz_when_FpUnit_l88_173[30];
+  assign when_FpUnit_l88_474 = _zz_when_FpUnit_l88_173[31];
+  assign when_FpUnit_l88_475 = _zz_when_FpUnit_l88_173[32];
+  assign when_FpUnit_l88_476 = _zz_when_FpUnit_l88_173[33];
+  assign when_FpUnit_l88_477 = _zz_when_FpUnit_l88_173[34];
+  assign when_FpUnit_l88_478 = _zz_when_FpUnit_l88_173[35];
+  assign when_FpUnit_l88_479 = _zz_when_FpUnit_l88_173[36];
+  assign when_FpUnit_l88_480 = _zz_when_FpUnit_l88_173[37];
+  assign when_FpUnit_l88_481 = _zz_when_FpUnit_l88_173[38];
+  assign when_FpUnit_l88_482 = _zz_when_FpUnit_l88_173[39];
+  assign when_FpUnit_l88_483 = _zz_when_FpUnit_l88_173[40];
+  assign when_FpUnit_l88_484 = _zz_when_FpUnit_l88_173[41];
+  assign when_FpUnit_l88_485 = _zz_when_FpUnit_l88_173[42];
+  assign when_FpUnit_l88_486 = _zz_when_FpUnit_l88_173[43];
+  assign when_FpUnit_l88_487 = _zz_when_FpUnit_l88_173[44];
+  assign when_FpUnit_l88_488 = _zz_when_FpUnit_l88_173[45];
+  assign when_FpUnit_l88_489 = _zz_when_FpUnit_l88_173[46];
+  assign when_FpUnit_l88_490 = _zz_when_FpUnit_l88_173[47];
+  assign when_FpUnit_l88_491 = _zz_when_FpUnit_l88_173[48];
+  assign when_FpUnit_l88_492 = _zz_when_FpUnit_l88_173[49];
+  assign when_FpUnit_l88_493 = _zz_when_FpUnit_l88_173[50];
+  assign when_FpUnit_l88_494 = _zz_when_FpUnit_l88_173[51];
+  assign when_FpUnit_l88_495 = _zz_when_FpUnit_l88_173[52];
+  assign when_FpUnit_l88_496 = _zz_when_FpUnit_l88_173[53];
+  assign when_FpUnit_l88_497 = _zz_when_FpUnit_l88_173[54];
+  assign when_FpUnit_l88_498 = _zz_when_FpUnit_l88_173[55];
   always @(*) begin
     _zz_flagNX_19 = 27'h0;
     if(when_FpUnit_l94_10) begin
@@ -30290,7 +30339,7 @@ module FpUnit (
     _zz_flagNX_20 = 1'b0;
     if(when_FpUnit_l94_10) begin
       if(when_FpUnit_l95_10) begin
-        _zz_flagNX_20 = (|(_zz_when_FpUnit_l88_171 & _zz__zz_flagNX_20));
+        _zz_flagNX_20 = (|(_zz_when_FpUnit_l88_173 & _zz__zz_flagNX_20));
       end else begin
         _zz_flagNX_20 = 1'b0;
       end
@@ -30298,7 +30347,7 @@ module FpUnit (
   end
 
   assign _zz_when_FpUnit_l147_11 = ($signed(_zz__zz_when_FpUnit_l147_11) + $signed(12'h0));
-  assign when_FpUnit_l94_10 = (_zz_when_FpUnit_l88_171 != 56'h0);
+  assign when_FpUnit_l94_10 = (_zz_when_FpUnit_l88_173 != 56'h0);
   assign when_FpUnit_l95_10 = (6'h1a < _zz_when_FpUnit_l95_10);
   assign _zz_flagNX_21 = (_zz_when_FpUnit_l95_10 - 6'h1a);
   assign _zz_flagNX_22 = _zz__zz_flagNX_22;
@@ -30343,20 +30392,20 @@ module FpUnit (
   assign _zz_when_FpUnit_l190_34 = (_zz_when_FpUnit_l186_31 ? _zz__zz_when_FpUnit_l190_34 : _zz__zz_when_FpUnit_l190_34_1);
   assign _zz_when_FpUnit_l186_32 = ($signed(_zz__zz_when_FpUnit_l186_32) + $signed(12'h07f));
   assign when_FpUnit_l186_10 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_32));
-  assign _zz_res_63 = {_zz_res_62,8'hff,23'h0};
-  assign _zz_res_64 = {_zz_res_62,8'hfe,23'h7fffff};
+  assign _zz_res_66 = {_zz_res_65,8'hff,23'h0};
+  assign _zz_res_67 = {_zz_res_65,8'hfe,23'h7fffff};
   always @(*) begin
-    _zz_res_65 = 32'h0;
+    _zz_res_68 = 32'h0;
     if(when_FpUnit_l186_10) begin
-      _zz_res_65 = ((io_rm == 3'b001) ? _zz_res_64 : ((io_rm == 3'b010) ? (_zz_res_62 ? _zz_res_63 : _zz_res_64) : ((io_rm == 3'b011) ? (_zz_res_62 ? _zz_res_64 : _zz_res_63) : _zz_res_63)));
+      _zz_res_68 = ((io_rm == 3'b001) ? _zz_res_67 : ((io_rm == 3'b010) ? (_zz_res_65 ? _zz_res_66 : _zz_res_67) : ((io_rm == 3'b011) ? (_zz_res_65 ? _zz_res_67 : _zz_res_66) : _zz_res_66)));
     end else begin
       if(when_FpUnit_l190_10) begin
-        _zz_res_65 = {_zz_res_62,8'h0,23'h0};
+        _zz_res_68 = {_zz_res_65,8'h0,23'h0};
       end else begin
         if(when_FpUnit_l192_10) begin
-          _zz_res_65 = {_zz_res_62,8'h0,_zz_when_FpUnit_l190_34[22 : 0]};
+          _zz_res_68 = {_zz_res_65,8'h0,_zz_when_FpUnit_l190_34[22 : 0]};
         end else begin
-          _zz_res_65 = {_zz_res_62,_zz__zz_res_65,_zz_when_FpUnit_l190_34[22 : 0]};
+          _zz_res_68 = {_zz_res_65,_zz__zz_res_68,_zz_when_FpUnit_l190_34[22 : 0]};
         end
       end
     end
@@ -30365,16 +30414,16 @@ module FpUnit (
   assign when_FpUnit_l190_10 = (_zz_when_FpUnit_l190_31 && (_zz_when_FpUnit_l190_34 == 24'h0));
   assign when_FpUnit_l192_10 = ((_zz_when_FpUnit_l190_31 && (_zz_when_FpUnit_l190_34 != 24'h0)) && (! _zz_when_FpUnit_l190_34[23]));
   always @(*) begin
-    _zz_res_66 = _zz_res_65;
-    if(when_FpUnit_l536_1) begin
-      _zz_res_66 = {_zz_res_62,8'h0,23'h0};
+    _zz_res_69 = _zz_res_68;
+    if(when_FpUnit_l547_1) begin
+      _zz_res_69 = {_zz_res_65,8'h0,23'h0};
     end
   end
 
-  assign when_FpUnit_l536_1 = (_zz_when_FpUnit_l88_171 == 56'h0);
-  assign _zz_res_67 = io_a[63];
-  assign _zz_when_FpUnit_l88_172 = io_a[63 : 0];
-  assign _zz_when_FpUnit_l88_173 = (_zz_res_67 ? _zz__zz_when_FpUnit_l88_173 : _zz__zz_when_FpUnit_l88_173_2);
+  assign when_FpUnit_l547_1 = (_zz_when_FpUnit_l88_173 == 56'h0);
+  assign _zz_res_70 = io_a[63];
+  assign _zz_when_FpUnit_l88_174 = io_a[63 : 0];
+  assign _zz_when_FpUnit_l88_175 = (_zz_res_70 ? _zz__zz_when_FpUnit_l88_175 : _zz__zz_when_FpUnit_l88_175_2);
   always @(*) begin
     _zz_when_FpUnit_l95_11 = 7'h0;
     if(when_FpUnit_l88_499) begin
@@ -30643,94 +30692,94 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88_499 = _zz_when_FpUnit_l88_173[0];
-  assign when_FpUnit_l88_500 = _zz_when_FpUnit_l88_173[1];
-  assign when_FpUnit_l88_501 = _zz_when_FpUnit_l88_173[2];
-  assign when_FpUnit_l88_502 = _zz_when_FpUnit_l88_173[3];
-  assign when_FpUnit_l88_503 = _zz_when_FpUnit_l88_173[4];
-  assign when_FpUnit_l88_504 = _zz_when_FpUnit_l88_173[5];
-  assign when_FpUnit_l88_505 = _zz_when_FpUnit_l88_173[6];
-  assign when_FpUnit_l88_506 = _zz_when_FpUnit_l88_173[7];
-  assign when_FpUnit_l88_507 = _zz_when_FpUnit_l88_173[8];
-  assign when_FpUnit_l88_508 = _zz_when_FpUnit_l88_173[9];
-  assign when_FpUnit_l88_509 = _zz_when_FpUnit_l88_173[10];
-  assign when_FpUnit_l88_510 = _zz_when_FpUnit_l88_173[11];
-  assign when_FpUnit_l88_511 = _zz_when_FpUnit_l88_173[12];
-  assign when_FpUnit_l88_512 = _zz_when_FpUnit_l88_173[13];
-  assign when_FpUnit_l88_513 = _zz_when_FpUnit_l88_173[14];
-  assign when_FpUnit_l88_514 = _zz_when_FpUnit_l88_173[15];
-  assign when_FpUnit_l88_515 = _zz_when_FpUnit_l88_173[16];
-  assign when_FpUnit_l88_516 = _zz_when_FpUnit_l88_173[17];
-  assign when_FpUnit_l88_517 = _zz_when_FpUnit_l88_173[18];
-  assign when_FpUnit_l88_518 = _zz_when_FpUnit_l88_173[19];
-  assign when_FpUnit_l88_519 = _zz_when_FpUnit_l88_173[20];
-  assign when_FpUnit_l88_520 = _zz_when_FpUnit_l88_173[21];
-  assign when_FpUnit_l88_521 = _zz_when_FpUnit_l88_173[22];
-  assign when_FpUnit_l88_522 = _zz_when_FpUnit_l88_173[23];
-  assign when_FpUnit_l88_523 = _zz_when_FpUnit_l88_173[24];
-  assign when_FpUnit_l88_524 = _zz_when_FpUnit_l88_173[25];
-  assign when_FpUnit_l88_525 = _zz_when_FpUnit_l88_173[26];
-  assign when_FpUnit_l88_526 = _zz_when_FpUnit_l88_173[27];
-  assign when_FpUnit_l88_527 = _zz_when_FpUnit_l88_173[28];
-  assign when_FpUnit_l88_528 = _zz_when_FpUnit_l88_173[29];
-  assign when_FpUnit_l88_529 = _zz_when_FpUnit_l88_173[30];
-  assign when_FpUnit_l88_530 = _zz_when_FpUnit_l88_173[31];
-  assign when_FpUnit_l88_531 = _zz_when_FpUnit_l88_173[32];
-  assign when_FpUnit_l88_532 = _zz_when_FpUnit_l88_173[33];
-  assign when_FpUnit_l88_533 = _zz_when_FpUnit_l88_173[34];
-  assign when_FpUnit_l88_534 = _zz_when_FpUnit_l88_173[35];
-  assign when_FpUnit_l88_535 = _zz_when_FpUnit_l88_173[36];
-  assign when_FpUnit_l88_536 = _zz_when_FpUnit_l88_173[37];
-  assign when_FpUnit_l88_537 = _zz_when_FpUnit_l88_173[38];
-  assign when_FpUnit_l88_538 = _zz_when_FpUnit_l88_173[39];
-  assign when_FpUnit_l88_539 = _zz_when_FpUnit_l88_173[40];
-  assign when_FpUnit_l88_540 = _zz_when_FpUnit_l88_173[41];
-  assign when_FpUnit_l88_541 = _zz_when_FpUnit_l88_173[42];
-  assign when_FpUnit_l88_542 = _zz_when_FpUnit_l88_173[43];
-  assign when_FpUnit_l88_543 = _zz_when_FpUnit_l88_173[44];
-  assign when_FpUnit_l88_544 = _zz_when_FpUnit_l88_173[45];
-  assign when_FpUnit_l88_545 = _zz_when_FpUnit_l88_173[46];
-  assign when_FpUnit_l88_546 = _zz_when_FpUnit_l88_173[47];
-  assign when_FpUnit_l88_547 = _zz_when_FpUnit_l88_173[48];
-  assign when_FpUnit_l88_548 = _zz_when_FpUnit_l88_173[49];
-  assign when_FpUnit_l88_549 = _zz_when_FpUnit_l88_173[50];
-  assign when_FpUnit_l88_550 = _zz_when_FpUnit_l88_173[51];
-  assign when_FpUnit_l88_551 = _zz_when_FpUnit_l88_173[52];
-  assign when_FpUnit_l88_552 = _zz_when_FpUnit_l88_173[53];
-  assign when_FpUnit_l88_553 = _zz_when_FpUnit_l88_173[54];
-  assign when_FpUnit_l88_554 = _zz_when_FpUnit_l88_173[55];
-  assign when_FpUnit_l88_555 = _zz_when_FpUnit_l88_173[56];
-  assign when_FpUnit_l88_556 = _zz_when_FpUnit_l88_173[57];
-  assign when_FpUnit_l88_557 = _zz_when_FpUnit_l88_173[58];
-  assign when_FpUnit_l88_558 = _zz_when_FpUnit_l88_173[59];
-  assign when_FpUnit_l88_559 = _zz_when_FpUnit_l88_173[60];
-  assign when_FpUnit_l88_560 = _zz_when_FpUnit_l88_173[61];
-  assign when_FpUnit_l88_561 = _zz_when_FpUnit_l88_173[62];
-  assign when_FpUnit_l88_562 = _zz_when_FpUnit_l88_173[63];
-  assign when_FpUnit_l88_563 = _zz_when_FpUnit_l88_173[64];
-  assign when_FpUnit_l88_564 = _zz_when_FpUnit_l88_173[65];
-  assign when_FpUnit_l88_565 = _zz_when_FpUnit_l88_173[66];
-  assign when_FpUnit_l88_566 = _zz_when_FpUnit_l88_173[67];
-  assign when_FpUnit_l88_567 = _zz_when_FpUnit_l88_173[68];
-  assign when_FpUnit_l88_568 = _zz_when_FpUnit_l88_173[69];
-  assign when_FpUnit_l88_569 = _zz_when_FpUnit_l88_173[70];
-  assign when_FpUnit_l88_570 = _zz_when_FpUnit_l88_173[71];
-  assign when_FpUnit_l88_571 = _zz_when_FpUnit_l88_173[72];
-  assign when_FpUnit_l88_572 = _zz_when_FpUnit_l88_173[73];
-  assign when_FpUnit_l88_573 = _zz_when_FpUnit_l88_173[74];
-  assign when_FpUnit_l88_574 = _zz_when_FpUnit_l88_173[75];
-  assign when_FpUnit_l88_575 = _zz_when_FpUnit_l88_173[76];
-  assign when_FpUnit_l88_576 = _zz_when_FpUnit_l88_173[77];
-  assign when_FpUnit_l88_577 = _zz_when_FpUnit_l88_173[78];
-  assign when_FpUnit_l88_578 = _zz_when_FpUnit_l88_173[79];
-  assign when_FpUnit_l88_579 = _zz_when_FpUnit_l88_173[80];
-  assign when_FpUnit_l88_580 = _zz_when_FpUnit_l88_173[81];
-  assign when_FpUnit_l88_581 = _zz_when_FpUnit_l88_173[82];
-  assign when_FpUnit_l88_582 = _zz_when_FpUnit_l88_173[83];
-  assign when_FpUnit_l88_583 = _zz_when_FpUnit_l88_173[84];
-  assign when_FpUnit_l88_584 = _zz_when_FpUnit_l88_173[85];
-  assign when_FpUnit_l88_585 = _zz_when_FpUnit_l88_173[86];
-  assign when_FpUnit_l88_586 = _zz_when_FpUnit_l88_173[87];
+  assign when_FpUnit_l88_499 = _zz_when_FpUnit_l88_175[0];
+  assign when_FpUnit_l88_500 = _zz_when_FpUnit_l88_175[1];
+  assign when_FpUnit_l88_501 = _zz_when_FpUnit_l88_175[2];
+  assign when_FpUnit_l88_502 = _zz_when_FpUnit_l88_175[3];
+  assign when_FpUnit_l88_503 = _zz_when_FpUnit_l88_175[4];
+  assign when_FpUnit_l88_504 = _zz_when_FpUnit_l88_175[5];
+  assign when_FpUnit_l88_505 = _zz_when_FpUnit_l88_175[6];
+  assign when_FpUnit_l88_506 = _zz_when_FpUnit_l88_175[7];
+  assign when_FpUnit_l88_507 = _zz_when_FpUnit_l88_175[8];
+  assign when_FpUnit_l88_508 = _zz_when_FpUnit_l88_175[9];
+  assign when_FpUnit_l88_509 = _zz_when_FpUnit_l88_175[10];
+  assign when_FpUnit_l88_510 = _zz_when_FpUnit_l88_175[11];
+  assign when_FpUnit_l88_511 = _zz_when_FpUnit_l88_175[12];
+  assign when_FpUnit_l88_512 = _zz_when_FpUnit_l88_175[13];
+  assign when_FpUnit_l88_513 = _zz_when_FpUnit_l88_175[14];
+  assign when_FpUnit_l88_514 = _zz_when_FpUnit_l88_175[15];
+  assign when_FpUnit_l88_515 = _zz_when_FpUnit_l88_175[16];
+  assign when_FpUnit_l88_516 = _zz_when_FpUnit_l88_175[17];
+  assign when_FpUnit_l88_517 = _zz_when_FpUnit_l88_175[18];
+  assign when_FpUnit_l88_518 = _zz_when_FpUnit_l88_175[19];
+  assign when_FpUnit_l88_519 = _zz_when_FpUnit_l88_175[20];
+  assign when_FpUnit_l88_520 = _zz_when_FpUnit_l88_175[21];
+  assign when_FpUnit_l88_521 = _zz_when_FpUnit_l88_175[22];
+  assign when_FpUnit_l88_522 = _zz_when_FpUnit_l88_175[23];
+  assign when_FpUnit_l88_523 = _zz_when_FpUnit_l88_175[24];
+  assign when_FpUnit_l88_524 = _zz_when_FpUnit_l88_175[25];
+  assign when_FpUnit_l88_525 = _zz_when_FpUnit_l88_175[26];
+  assign when_FpUnit_l88_526 = _zz_when_FpUnit_l88_175[27];
+  assign when_FpUnit_l88_527 = _zz_when_FpUnit_l88_175[28];
+  assign when_FpUnit_l88_528 = _zz_when_FpUnit_l88_175[29];
+  assign when_FpUnit_l88_529 = _zz_when_FpUnit_l88_175[30];
+  assign when_FpUnit_l88_530 = _zz_when_FpUnit_l88_175[31];
+  assign when_FpUnit_l88_531 = _zz_when_FpUnit_l88_175[32];
+  assign when_FpUnit_l88_532 = _zz_when_FpUnit_l88_175[33];
+  assign when_FpUnit_l88_533 = _zz_when_FpUnit_l88_175[34];
+  assign when_FpUnit_l88_534 = _zz_when_FpUnit_l88_175[35];
+  assign when_FpUnit_l88_535 = _zz_when_FpUnit_l88_175[36];
+  assign when_FpUnit_l88_536 = _zz_when_FpUnit_l88_175[37];
+  assign when_FpUnit_l88_537 = _zz_when_FpUnit_l88_175[38];
+  assign when_FpUnit_l88_538 = _zz_when_FpUnit_l88_175[39];
+  assign when_FpUnit_l88_539 = _zz_when_FpUnit_l88_175[40];
+  assign when_FpUnit_l88_540 = _zz_when_FpUnit_l88_175[41];
+  assign when_FpUnit_l88_541 = _zz_when_FpUnit_l88_175[42];
+  assign when_FpUnit_l88_542 = _zz_when_FpUnit_l88_175[43];
+  assign when_FpUnit_l88_543 = _zz_when_FpUnit_l88_175[44];
+  assign when_FpUnit_l88_544 = _zz_when_FpUnit_l88_175[45];
+  assign when_FpUnit_l88_545 = _zz_when_FpUnit_l88_175[46];
+  assign when_FpUnit_l88_546 = _zz_when_FpUnit_l88_175[47];
+  assign when_FpUnit_l88_547 = _zz_when_FpUnit_l88_175[48];
+  assign when_FpUnit_l88_548 = _zz_when_FpUnit_l88_175[49];
+  assign when_FpUnit_l88_549 = _zz_when_FpUnit_l88_175[50];
+  assign when_FpUnit_l88_550 = _zz_when_FpUnit_l88_175[51];
+  assign when_FpUnit_l88_551 = _zz_when_FpUnit_l88_175[52];
+  assign when_FpUnit_l88_552 = _zz_when_FpUnit_l88_175[53];
+  assign when_FpUnit_l88_553 = _zz_when_FpUnit_l88_175[54];
+  assign when_FpUnit_l88_554 = _zz_when_FpUnit_l88_175[55];
+  assign when_FpUnit_l88_555 = _zz_when_FpUnit_l88_175[56];
+  assign when_FpUnit_l88_556 = _zz_when_FpUnit_l88_175[57];
+  assign when_FpUnit_l88_557 = _zz_when_FpUnit_l88_175[58];
+  assign when_FpUnit_l88_558 = _zz_when_FpUnit_l88_175[59];
+  assign when_FpUnit_l88_559 = _zz_when_FpUnit_l88_175[60];
+  assign when_FpUnit_l88_560 = _zz_when_FpUnit_l88_175[61];
+  assign when_FpUnit_l88_561 = _zz_when_FpUnit_l88_175[62];
+  assign when_FpUnit_l88_562 = _zz_when_FpUnit_l88_175[63];
+  assign when_FpUnit_l88_563 = _zz_when_FpUnit_l88_175[64];
+  assign when_FpUnit_l88_564 = _zz_when_FpUnit_l88_175[65];
+  assign when_FpUnit_l88_565 = _zz_when_FpUnit_l88_175[66];
+  assign when_FpUnit_l88_566 = _zz_when_FpUnit_l88_175[67];
+  assign when_FpUnit_l88_567 = _zz_when_FpUnit_l88_175[68];
+  assign when_FpUnit_l88_568 = _zz_when_FpUnit_l88_175[69];
+  assign when_FpUnit_l88_569 = _zz_when_FpUnit_l88_175[70];
+  assign when_FpUnit_l88_570 = _zz_when_FpUnit_l88_175[71];
+  assign when_FpUnit_l88_571 = _zz_when_FpUnit_l88_175[72];
+  assign when_FpUnit_l88_572 = _zz_when_FpUnit_l88_175[73];
+  assign when_FpUnit_l88_573 = _zz_when_FpUnit_l88_175[74];
+  assign when_FpUnit_l88_574 = _zz_when_FpUnit_l88_175[75];
+  assign when_FpUnit_l88_575 = _zz_when_FpUnit_l88_175[76];
+  assign when_FpUnit_l88_576 = _zz_when_FpUnit_l88_175[77];
+  assign when_FpUnit_l88_577 = _zz_when_FpUnit_l88_175[78];
+  assign when_FpUnit_l88_578 = _zz_when_FpUnit_l88_175[79];
+  assign when_FpUnit_l88_579 = _zz_when_FpUnit_l88_175[80];
+  assign when_FpUnit_l88_580 = _zz_when_FpUnit_l88_175[81];
+  assign when_FpUnit_l88_581 = _zz_when_FpUnit_l88_175[82];
+  assign when_FpUnit_l88_582 = _zz_when_FpUnit_l88_175[83];
+  assign when_FpUnit_l88_583 = _zz_when_FpUnit_l88_175[84];
+  assign when_FpUnit_l88_584 = _zz_when_FpUnit_l88_175[85];
+  assign when_FpUnit_l88_585 = _zz_when_FpUnit_l88_175[86];
+  assign when_FpUnit_l88_586 = _zz_when_FpUnit_l88_175[87];
   always @(*) begin
     _zz_flagNX_30 = 27'h0;
     if(when_FpUnit_l94_11) begin
@@ -30746,7 +30795,7 @@ module FpUnit (
     _zz_flagNX_31 = 1'b0;
     if(when_FpUnit_l94_11) begin
       if(when_FpUnit_l95_11) begin
-        _zz_flagNX_31 = (|(_zz_when_FpUnit_l88_173 & _zz__zz_flagNX_31));
+        _zz_flagNX_31 = (|(_zz_when_FpUnit_l88_175 & _zz__zz_flagNX_31));
       end else begin
         _zz_flagNX_31 = 1'b0;
       end
@@ -30754,7 +30803,7 @@ module FpUnit (
   end
 
   assign _zz_when_FpUnit_l147_13 = ($signed(_zz__zz_when_FpUnit_l147_13) + $signed(12'h0));
-  assign when_FpUnit_l94_11 = (_zz_when_FpUnit_l88_173 != 88'h0);
+  assign when_FpUnit_l94_11 = (_zz_when_FpUnit_l88_175 != 88'h0);
   assign when_FpUnit_l95_11 = (7'h1a < _zz_when_FpUnit_l95_11);
   assign _zz_flagNX_32 = (_zz_when_FpUnit_l95_11 - 7'h1a);
   assign _zz_flagNX_33 = _zz__zz_flagNX_33;
@@ -30799,20 +30848,20 @@ module FpUnit (
   assign _zz_when_FpUnit_l190_38 = (_zz_when_FpUnit_l186_34 ? _zz__zz_when_FpUnit_l190_38 : _zz__zz_when_FpUnit_l190_38_1);
   assign _zz_when_FpUnit_l186_35 = ($signed(_zz__zz_when_FpUnit_l186_35) + $signed(12'h07f));
   assign when_FpUnit_l186_11 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_35));
-  assign _zz_res_68 = {_zz_res_67,8'hff,23'h0};
-  assign _zz_res_69 = {_zz_res_67,8'hfe,23'h7fffff};
+  assign _zz_res_71 = {_zz_res_70,8'hff,23'h0};
+  assign _zz_res_72 = {_zz_res_70,8'hfe,23'h7fffff};
   always @(*) begin
-    _zz_res_70 = 32'h0;
+    _zz_res_73 = 32'h0;
     if(when_FpUnit_l186_11) begin
-      _zz_res_70 = ((io_rm == 3'b001) ? _zz_res_69 : ((io_rm == 3'b010) ? (_zz_res_67 ? _zz_res_68 : _zz_res_69) : ((io_rm == 3'b011) ? (_zz_res_67 ? _zz_res_69 : _zz_res_68) : _zz_res_68)));
+      _zz_res_73 = ((io_rm == 3'b001) ? _zz_res_72 : ((io_rm == 3'b010) ? (_zz_res_70 ? _zz_res_71 : _zz_res_72) : ((io_rm == 3'b011) ? (_zz_res_70 ? _zz_res_72 : _zz_res_71) : _zz_res_71)));
     end else begin
       if(when_FpUnit_l190_11) begin
-        _zz_res_70 = {_zz_res_67,8'h0,23'h0};
+        _zz_res_73 = {_zz_res_70,8'h0,23'h0};
       end else begin
         if(when_FpUnit_l192_11) begin
-          _zz_res_70 = {_zz_res_67,8'h0,_zz_when_FpUnit_l190_38[22 : 0]};
+          _zz_res_73 = {_zz_res_70,8'h0,_zz_when_FpUnit_l190_38[22 : 0]};
         end else begin
-          _zz_res_70 = {_zz_res_67,_zz__zz_res_70,_zz_when_FpUnit_l190_38[22 : 0]};
+          _zz_res_73 = {_zz_res_70,_zz__zz_res_73,_zz_when_FpUnit_l190_38[22 : 0]};
         end
       end
     end
@@ -30821,16 +30870,16 @@ module FpUnit (
   assign when_FpUnit_l190_11 = (_zz_when_FpUnit_l190_35 && (_zz_when_FpUnit_l190_38 == 24'h0));
   assign when_FpUnit_l192_11 = ((_zz_when_FpUnit_l190_35 && (_zz_when_FpUnit_l190_38 != 24'h0)) && (! _zz_when_FpUnit_l190_38[23]));
   always @(*) begin
-    _zz_res_71 = _zz_res_70;
-    if(when_FpUnit_l536_2) begin
-      _zz_res_71 = {_zz_res_67,8'h0,23'h0};
+    _zz_res_74 = _zz_res_73;
+    if(when_FpUnit_l547_2) begin
+      _zz_res_74 = {_zz_res_70,8'h0,23'h0};
     end
   end
 
-  assign when_FpUnit_l536_2 = (_zz_when_FpUnit_l88_173 == 88'h0);
-  assign _zz_res_72 = 1'b0;
-  assign _zz_when_FpUnit_l88_174 = io_a[63 : 0];
-  assign _zz_when_FpUnit_l88_175 = (_zz_res_72 ? _zz__zz_when_FpUnit_l88_175 : _zz__zz_when_FpUnit_l88_175_2);
+  assign when_FpUnit_l547_2 = (_zz_when_FpUnit_l88_175 == 88'h0);
+  assign _zz_res_75 = 1'b0;
+  assign _zz_when_FpUnit_l88_176 = io_a[63 : 0];
+  assign _zz_when_FpUnit_l88_177 = (_zz_res_75 ? _zz__zz_when_FpUnit_l88_177 : _zz__zz_when_FpUnit_l88_177_2);
   always @(*) begin
     _zz_when_FpUnit_l95_12 = 7'h0;
     if(when_FpUnit_l88_587) begin
@@ -31099,94 +31148,94 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88_587 = _zz_when_FpUnit_l88_175[0];
-  assign when_FpUnit_l88_588 = _zz_when_FpUnit_l88_175[1];
-  assign when_FpUnit_l88_589 = _zz_when_FpUnit_l88_175[2];
-  assign when_FpUnit_l88_590 = _zz_when_FpUnit_l88_175[3];
-  assign when_FpUnit_l88_591 = _zz_when_FpUnit_l88_175[4];
-  assign when_FpUnit_l88_592 = _zz_when_FpUnit_l88_175[5];
-  assign when_FpUnit_l88_593 = _zz_when_FpUnit_l88_175[6];
-  assign when_FpUnit_l88_594 = _zz_when_FpUnit_l88_175[7];
-  assign when_FpUnit_l88_595 = _zz_when_FpUnit_l88_175[8];
-  assign when_FpUnit_l88_596 = _zz_when_FpUnit_l88_175[9];
-  assign when_FpUnit_l88_597 = _zz_when_FpUnit_l88_175[10];
-  assign when_FpUnit_l88_598 = _zz_when_FpUnit_l88_175[11];
-  assign when_FpUnit_l88_599 = _zz_when_FpUnit_l88_175[12];
-  assign when_FpUnit_l88_600 = _zz_when_FpUnit_l88_175[13];
-  assign when_FpUnit_l88_601 = _zz_when_FpUnit_l88_175[14];
-  assign when_FpUnit_l88_602 = _zz_when_FpUnit_l88_175[15];
-  assign when_FpUnit_l88_603 = _zz_when_FpUnit_l88_175[16];
-  assign when_FpUnit_l88_604 = _zz_when_FpUnit_l88_175[17];
-  assign when_FpUnit_l88_605 = _zz_when_FpUnit_l88_175[18];
-  assign when_FpUnit_l88_606 = _zz_when_FpUnit_l88_175[19];
-  assign when_FpUnit_l88_607 = _zz_when_FpUnit_l88_175[20];
-  assign when_FpUnit_l88_608 = _zz_when_FpUnit_l88_175[21];
-  assign when_FpUnit_l88_609 = _zz_when_FpUnit_l88_175[22];
-  assign when_FpUnit_l88_610 = _zz_when_FpUnit_l88_175[23];
-  assign when_FpUnit_l88_611 = _zz_when_FpUnit_l88_175[24];
-  assign when_FpUnit_l88_612 = _zz_when_FpUnit_l88_175[25];
-  assign when_FpUnit_l88_613 = _zz_when_FpUnit_l88_175[26];
-  assign when_FpUnit_l88_614 = _zz_when_FpUnit_l88_175[27];
-  assign when_FpUnit_l88_615 = _zz_when_FpUnit_l88_175[28];
-  assign when_FpUnit_l88_616 = _zz_when_FpUnit_l88_175[29];
-  assign when_FpUnit_l88_617 = _zz_when_FpUnit_l88_175[30];
-  assign when_FpUnit_l88_618 = _zz_when_FpUnit_l88_175[31];
-  assign when_FpUnit_l88_619 = _zz_when_FpUnit_l88_175[32];
-  assign when_FpUnit_l88_620 = _zz_when_FpUnit_l88_175[33];
-  assign when_FpUnit_l88_621 = _zz_when_FpUnit_l88_175[34];
-  assign when_FpUnit_l88_622 = _zz_when_FpUnit_l88_175[35];
-  assign when_FpUnit_l88_623 = _zz_when_FpUnit_l88_175[36];
-  assign when_FpUnit_l88_624 = _zz_when_FpUnit_l88_175[37];
-  assign when_FpUnit_l88_625 = _zz_when_FpUnit_l88_175[38];
-  assign when_FpUnit_l88_626 = _zz_when_FpUnit_l88_175[39];
-  assign when_FpUnit_l88_627 = _zz_when_FpUnit_l88_175[40];
-  assign when_FpUnit_l88_628 = _zz_when_FpUnit_l88_175[41];
-  assign when_FpUnit_l88_629 = _zz_when_FpUnit_l88_175[42];
-  assign when_FpUnit_l88_630 = _zz_when_FpUnit_l88_175[43];
-  assign when_FpUnit_l88_631 = _zz_when_FpUnit_l88_175[44];
-  assign when_FpUnit_l88_632 = _zz_when_FpUnit_l88_175[45];
-  assign when_FpUnit_l88_633 = _zz_when_FpUnit_l88_175[46];
-  assign when_FpUnit_l88_634 = _zz_when_FpUnit_l88_175[47];
-  assign when_FpUnit_l88_635 = _zz_when_FpUnit_l88_175[48];
-  assign when_FpUnit_l88_636 = _zz_when_FpUnit_l88_175[49];
-  assign when_FpUnit_l88_637 = _zz_when_FpUnit_l88_175[50];
-  assign when_FpUnit_l88_638 = _zz_when_FpUnit_l88_175[51];
-  assign when_FpUnit_l88_639 = _zz_when_FpUnit_l88_175[52];
-  assign when_FpUnit_l88_640 = _zz_when_FpUnit_l88_175[53];
-  assign when_FpUnit_l88_641 = _zz_when_FpUnit_l88_175[54];
-  assign when_FpUnit_l88_642 = _zz_when_FpUnit_l88_175[55];
-  assign when_FpUnit_l88_643 = _zz_when_FpUnit_l88_175[56];
-  assign when_FpUnit_l88_644 = _zz_when_FpUnit_l88_175[57];
-  assign when_FpUnit_l88_645 = _zz_when_FpUnit_l88_175[58];
-  assign when_FpUnit_l88_646 = _zz_when_FpUnit_l88_175[59];
-  assign when_FpUnit_l88_647 = _zz_when_FpUnit_l88_175[60];
-  assign when_FpUnit_l88_648 = _zz_when_FpUnit_l88_175[61];
-  assign when_FpUnit_l88_649 = _zz_when_FpUnit_l88_175[62];
-  assign when_FpUnit_l88_650 = _zz_when_FpUnit_l88_175[63];
-  assign when_FpUnit_l88_651 = _zz_when_FpUnit_l88_175[64];
-  assign when_FpUnit_l88_652 = _zz_when_FpUnit_l88_175[65];
-  assign when_FpUnit_l88_653 = _zz_when_FpUnit_l88_175[66];
-  assign when_FpUnit_l88_654 = _zz_when_FpUnit_l88_175[67];
-  assign when_FpUnit_l88_655 = _zz_when_FpUnit_l88_175[68];
-  assign when_FpUnit_l88_656 = _zz_when_FpUnit_l88_175[69];
-  assign when_FpUnit_l88_657 = _zz_when_FpUnit_l88_175[70];
-  assign when_FpUnit_l88_658 = _zz_when_FpUnit_l88_175[71];
-  assign when_FpUnit_l88_659 = _zz_when_FpUnit_l88_175[72];
-  assign when_FpUnit_l88_660 = _zz_when_FpUnit_l88_175[73];
-  assign when_FpUnit_l88_661 = _zz_when_FpUnit_l88_175[74];
-  assign when_FpUnit_l88_662 = _zz_when_FpUnit_l88_175[75];
-  assign when_FpUnit_l88_663 = _zz_when_FpUnit_l88_175[76];
-  assign when_FpUnit_l88_664 = _zz_when_FpUnit_l88_175[77];
-  assign when_FpUnit_l88_665 = _zz_when_FpUnit_l88_175[78];
-  assign when_FpUnit_l88_666 = _zz_when_FpUnit_l88_175[79];
-  assign when_FpUnit_l88_667 = _zz_when_FpUnit_l88_175[80];
-  assign when_FpUnit_l88_668 = _zz_when_FpUnit_l88_175[81];
-  assign when_FpUnit_l88_669 = _zz_when_FpUnit_l88_175[82];
-  assign when_FpUnit_l88_670 = _zz_when_FpUnit_l88_175[83];
-  assign when_FpUnit_l88_671 = _zz_when_FpUnit_l88_175[84];
-  assign when_FpUnit_l88_672 = _zz_when_FpUnit_l88_175[85];
-  assign when_FpUnit_l88_673 = _zz_when_FpUnit_l88_175[86];
-  assign when_FpUnit_l88_674 = _zz_when_FpUnit_l88_175[87];
+  assign when_FpUnit_l88_587 = _zz_when_FpUnit_l88_177[0];
+  assign when_FpUnit_l88_588 = _zz_when_FpUnit_l88_177[1];
+  assign when_FpUnit_l88_589 = _zz_when_FpUnit_l88_177[2];
+  assign when_FpUnit_l88_590 = _zz_when_FpUnit_l88_177[3];
+  assign when_FpUnit_l88_591 = _zz_when_FpUnit_l88_177[4];
+  assign when_FpUnit_l88_592 = _zz_when_FpUnit_l88_177[5];
+  assign when_FpUnit_l88_593 = _zz_when_FpUnit_l88_177[6];
+  assign when_FpUnit_l88_594 = _zz_when_FpUnit_l88_177[7];
+  assign when_FpUnit_l88_595 = _zz_when_FpUnit_l88_177[8];
+  assign when_FpUnit_l88_596 = _zz_when_FpUnit_l88_177[9];
+  assign when_FpUnit_l88_597 = _zz_when_FpUnit_l88_177[10];
+  assign when_FpUnit_l88_598 = _zz_when_FpUnit_l88_177[11];
+  assign when_FpUnit_l88_599 = _zz_when_FpUnit_l88_177[12];
+  assign when_FpUnit_l88_600 = _zz_when_FpUnit_l88_177[13];
+  assign when_FpUnit_l88_601 = _zz_when_FpUnit_l88_177[14];
+  assign when_FpUnit_l88_602 = _zz_when_FpUnit_l88_177[15];
+  assign when_FpUnit_l88_603 = _zz_when_FpUnit_l88_177[16];
+  assign when_FpUnit_l88_604 = _zz_when_FpUnit_l88_177[17];
+  assign when_FpUnit_l88_605 = _zz_when_FpUnit_l88_177[18];
+  assign when_FpUnit_l88_606 = _zz_when_FpUnit_l88_177[19];
+  assign when_FpUnit_l88_607 = _zz_when_FpUnit_l88_177[20];
+  assign when_FpUnit_l88_608 = _zz_when_FpUnit_l88_177[21];
+  assign when_FpUnit_l88_609 = _zz_when_FpUnit_l88_177[22];
+  assign when_FpUnit_l88_610 = _zz_when_FpUnit_l88_177[23];
+  assign when_FpUnit_l88_611 = _zz_when_FpUnit_l88_177[24];
+  assign when_FpUnit_l88_612 = _zz_when_FpUnit_l88_177[25];
+  assign when_FpUnit_l88_613 = _zz_when_FpUnit_l88_177[26];
+  assign when_FpUnit_l88_614 = _zz_when_FpUnit_l88_177[27];
+  assign when_FpUnit_l88_615 = _zz_when_FpUnit_l88_177[28];
+  assign when_FpUnit_l88_616 = _zz_when_FpUnit_l88_177[29];
+  assign when_FpUnit_l88_617 = _zz_when_FpUnit_l88_177[30];
+  assign when_FpUnit_l88_618 = _zz_when_FpUnit_l88_177[31];
+  assign when_FpUnit_l88_619 = _zz_when_FpUnit_l88_177[32];
+  assign when_FpUnit_l88_620 = _zz_when_FpUnit_l88_177[33];
+  assign when_FpUnit_l88_621 = _zz_when_FpUnit_l88_177[34];
+  assign when_FpUnit_l88_622 = _zz_when_FpUnit_l88_177[35];
+  assign when_FpUnit_l88_623 = _zz_when_FpUnit_l88_177[36];
+  assign when_FpUnit_l88_624 = _zz_when_FpUnit_l88_177[37];
+  assign when_FpUnit_l88_625 = _zz_when_FpUnit_l88_177[38];
+  assign when_FpUnit_l88_626 = _zz_when_FpUnit_l88_177[39];
+  assign when_FpUnit_l88_627 = _zz_when_FpUnit_l88_177[40];
+  assign when_FpUnit_l88_628 = _zz_when_FpUnit_l88_177[41];
+  assign when_FpUnit_l88_629 = _zz_when_FpUnit_l88_177[42];
+  assign when_FpUnit_l88_630 = _zz_when_FpUnit_l88_177[43];
+  assign when_FpUnit_l88_631 = _zz_when_FpUnit_l88_177[44];
+  assign when_FpUnit_l88_632 = _zz_when_FpUnit_l88_177[45];
+  assign when_FpUnit_l88_633 = _zz_when_FpUnit_l88_177[46];
+  assign when_FpUnit_l88_634 = _zz_when_FpUnit_l88_177[47];
+  assign when_FpUnit_l88_635 = _zz_when_FpUnit_l88_177[48];
+  assign when_FpUnit_l88_636 = _zz_when_FpUnit_l88_177[49];
+  assign when_FpUnit_l88_637 = _zz_when_FpUnit_l88_177[50];
+  assign when_FpUnit_l88_638 = _zz_when_FpUnit_l88_177[51];
+  assign when_FpUnit_l88_639 = _zz_when_FpUnit_l88_177[52];
+  assign when_FpUnit_l88_640 = _zz_when_FpUnit_l88_177[53];
+  assign when_FpUnit_l88_641 = _zz_when_FpUnit_l88_177[54];
+  assign when_FpUnit_l88_642 = _zz_when_FpUnit_l88_177[55];
+  assign when_FpUnit_l88_643 = _zz_when_FpUnit_l88_177[56];
+  assign when_FpUnit_l88_644 = _zz_when_FpUnit_l88_177[57];
+  assign when_FpUnit_l88_645 = _zz_when_FpUnit_l88_177[58];
+  assign when_FpUnit_l88_646 = _zz_when_FpUnit_l88_177[59];
+  assign when_FpUnit_l88_647 = _zz_when_FpUnit_l88_177[60];
+  assign when_FpUnit_l88_648 = _zz_when_FpUnit_l88_177[61];
+  assign when_FpUnit_l88_649 = _zz_when_FpUnit_l88_177[62];
+  assign when_FpUnit_l88_650 = _zz_when_FpUnit_l88_177[63];
+  assign when_FpUnit_l88_651 = _zz_when_FpUnit_l88_177[64];
+  assign when_FpUnit_l88_652 = _zz_when_FpUnit_l88_177[65];
+  assign when_FpUnit_l88_653 = _zz_when_FpUnit_l88_177[66];
+  assign when_FpUnit_l88_654 = _zz_when_FpUnit_l88_177[67];
+  assign when_FpUnit_l88_655 = _zz_when_FpUnit_l88_177[68];
+  assign when_FpUnit_l88_656 = _zz_when_FpUnit_l88_177[69];
+  assign when_FpUnit_l88_657 = _zz_when_FpUnit_l88_177[70];
+  assign when_FpUnit_l88_658 = _zz_when_FpUnit_l88_177[71];
+  assign when_FpUnit_l88_659 = _zz_when_FpUnit_l88_177[72];
+  assign when_FpUnit_l88_660 = _zz_when_FpUnit_l88_177[73];
+  assign when_FpUnit_l88_661 = _zz_when_FpUnit_l88_177[74];
+  assign when_FpUnit_l88_662 = _zz_when_FpUnit_l88_177[75];
+  assign when_FpUnit_l88_663 = _zz_when_FpUnit_l88_177[76];
+  assign when_FpUnit_l88_664 = _zz_when_FpUnit_l88_177[77];
+  assign when_FpUnit_l88_665 = _zz_when_FpUnit_l88_177[78];
+  assign when_FpUnit_l88_666 = _zz_when_FpUnit_l88_177[79];
+  assign when_FpUnit_l88_667 = _zz_when_FpUnit_l88_177[80];
+  assign when_FpUnit_l88_668 = _zz_when_FpUnit_l88_177[81];
+  assign when_FpUnit_l88_669 = _zz_when_FpUnit_l88_177[82];
+  assign when_FpUnit_l88_670 = _zz_when_FpUnit_l88_177[83];
+  assign when_FpUnit_l88_671 = _zz_when_FpUnit_l88_177[84];
+  assign when_FpUnit_l88_672 = _zz_when_FpUnit_l88_177[85];
+  assign when_FpUnit_l88_673 = _zz_when_FpUnit_l88_177[86];
+  assign when_FpUnit_l88_674 = _zz_when_FpUnit_l88_177[87];
   always @(*) begin
     _zz_flagNX_41 = 27'h0;
     if(when_FpUnit_l94_12) begin
@@ -31202,7 +31251,7 @@ module FpUnit (
     _zz_flagNX_42 = 1'b0;
     if(when_FpUnit_l94_12) begin
       if(when_FpUnit_l95_12) begin
-        _zz_flagNX_42 = (|(_zz_when_FpUnit_l88_175 & _zz__zz_flagNX_42));
+        _zz_flagNX_42 = (|(_zz_when_FpUnit_l88_177 & _zz__zz_flagNX_42));
       end else begin
         _zz_flagNX_42 = 1'b0;
       end
@@ -31210,7 +31259,7 @@ module FpUnit (
   end
 
   assign _zz_when_FpUnit_l147_15 = ($signed(_zz__zz_when_FpUnit_l147_15) + $signed(12'h0));
-  assign when_FpUnit_l94_12 = (_zz_when_FpUnit_l88_175 != 88'h0);
+  assign when_FpUnit_l94_12 = (_zz_when_FpUnit_l88_177 != 88'h0);
   assign when_FpUnit_l95_12 = (7'h1a < _zz_when_FpUnit_l95_12);
   assign _zz_flagNX_43 = (_zz_when_FpUnit_l95_12 - 7'h1a);
   assign _zz_flagNX_44 = _zz__zz_flagNX_44;
@@ -31255,20 +31304,20 @@ module FpUnit (
   assign _zz_when_FpUnit_l190_42 = (_zz_when_FpUnit_l186_37 ? _zz__zz_when_FpUnit_l190_42 : _zz__zz_when_FpUnit_l190_42_1);
   assign _zz_when_FpUnit_l186_38 = ($signed(_zz__zz_when_FpUnit_l186_38) + $signed(12'h07f));
   assign when_FpUnit_l186_12 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_38));
-  assign _zz_res_73 = {_zz_res_72,8'hff,23'h0};
-  assign _zz_res_74 = {_zz_res_72,8'hfe,23'h7fffff};
+  assign _zz_res_76 = {_zz_res_75,8'hff,23'h0};
+  assign _zz_res_77 = {_zz_res_75,8'hfe,23'h7fffff};
   always @(*) begin
-    _zz_res_75 = 32'h0;
+    _zz_res_78 = 32'h0;
     if(when_FpUnit_l186_12) begin
-      _zz_res_75 = ((io_rm == 3'b001) ? _zz_res_74 : ((io_rm == 3'b010) ? (_zz_res_72 ? _zz_res_73 : _zz_res_74) : ((io_rm == 3'b011) ? (_zz_res_72 ? _zz_res_74 : _zz_res_73) : _zz_res_73)));
+      _zz_res_78 = ((io_rm == 3'b001) ? _zz_res_77 : ((io_rm == 3'b010) ? (_zz_res_75 ? _zz_res_76 : _zz_res_77) : ((io_rm == 3'b011) ? (_zz_res_75 ? _zz_res_77 : _zz_res_76) : _zz_res_76)));
     end else begin
       if(when_FpUnit_l190_12) begin
-        _zz_res_75 = {_zz_res_72,8'h0,23'h0};
+        _zz_res_78 = {_zz_res_75,8'h0,23'h0};
       end else begin
         if(when_FpUnit_l192_12) begin
-          _zz_res_75 = {_zz_res_72,8'h0,_zz_when_FpUnit_l190_42[22 : 0]};
+          _zz_res_78 = {_zz_res_75,8'h0,_zz_when_FpUnit_l190_42[22 : 0]};
         end else begin
-          _zz_res_75 = {_zz_res_72,_zz__zz_res_75,_zz_when_FpUnit_l190_42[22 : 0]};
+          _zz_res_78 = {_zz_res_75,_zz__zz_res_78,_zz_when_FpUnit_l190_42[22 : 0]};
         end
       end
     end
@@ -31277,13 +31326,13 @@ module FpUnit (
   assign when_FpUnit_l190_12 = (_zz_when_FpUnit_l190_39 && (_zz_when_FpUnit_l190_42 == 24'h0));
   assign when_FpUnit_l192_12 = ((_zz_when_FpUnit_l190_39 && (_zz_when_FpUnit_l190_42 != 24'h0)) && (! _zz_when_FpUnit_l190_42[23]));
   always @(*) begin
-    _zz_res_76 = _zz_res_75;
-    if(when_FpUnit_l536_3) begin
-      _zz_res_76 = {_zz_res_72,8'h0,23'h0};
+    _zz_res_79 = _zz_res_78;
+    if(when_FpUnit_l547_3) begin
+      _zz_res_79 = {_zz_res_75,8'h0,23'h0};
     end
   end
 
-  assign when_FpUnit_l536_3 = (_zz_when_FpUnit_l88_175 == 88'h0);
+  assign when_FpUnit_l547_3 = (_zz_when_FpUnit_l88_177 == 88'h0);
   always @(*) begin
     _zz_when_FpUnit_l95_13 = 5'h0;
     if(when_FpUnit_l88_675) begin
@@ -31385,118 +31434,118 @@ module FpUnit (
   assign when_FpUnit_l88_697 = _zz_when_FpUnit_l88[22];
   assign when_FpUnit_l88_698 = _zz_when_FpUnit_l88[23];
   always @(*) begin
-    _zz_flagUF_135 = 27'h0;
+    _zz_flagUF_137 = 27'h0;
     if(when_FpUnit_l94_13) begin
       if(when_FpUnit_l95_13) begin
-        _zz_flagUF_135 = _zz__zz_flagUF_135;
+        _zz_flagUF_137 = _zz__zz_flagUF_137;
       end else begin
-        _zz_flagUF_135 = _zz__zz_flagUF_135_2;
+        _zz_flagUF_137 = _zz__zz_flagUF_137_2;
       end
     end
   end
 
   always @(*) begin
-    _zz_flagUF_136 = 1'b0;
+    _zz_flagUF_138 = 1'b0;
     if(when_FpUnit_l94_13) begin
       if(when_FpUnit_l95_13) begin
-        _zz_flagUF_136 = (|(_zz_when_FpUnit_l88 & _zz__zz_flagUF_136));
+        _zz_flagUF_138 = (|(_zz_when_FpUnit_l88 & _zz__zz_flagUF_138));
       end else begin
-        _zz_flagUF_136 = 1'b0;
+        _zz_flagUF_138 = 1'b0;
       end
     end
   end
 
-  assign _zz_flagUF_137 = ($signed(_zz__zz_flagUF_137) + $signed(_zz__zz_flagUF_137_2));
+  assign _zz_flagUF_139 = ($signed(_zz__zz_flagUF_139) + $signed(_zz__zz_flagUF_139_2));
   assign when_FpUnit_l94_13 = (_zz_when_FpUnit_l88 != 24'h0);
   assign when_FpUnit_l95_13 = (5'h1a < _zz_when_FpUnit_l95_13);
-  assign _zz_flagUF_138 = (_zz_when_FpUnit_l95_13 - 5'h1a);
-  assign _zz_flagUF_139 = _zz__zz_flagUF_139;
-  assign _zz_flagUF_140 = _zz_flagUF_139;
-  assign _zz_flagUF_141 = (_zz_flagUF_136 || (|(_zz_flagUF_139 & 29'h0)));
-  assign _zz_flagUF_142 = ($signed(_zz__zz_flagUF_142) < $signed(12'h001));
-  assign _zz_when_FpUnit_l147_17 = (_zz_flagUF_142 ? _zz__zz_when_FpUnit_l147_17 : 12'h0);
+  assign _zz_flagUF_140 = (_zz_when_FpUnit_l95_13 - 5'h1a);
+  assign _zz_flagUF_141 = _zz__zz_flagUF_141;
+  assign _zz_flagUF_142 = _zz_flagUF_141;
+  assign _zz_flagUF_143 = (_zz_flagUF_138 || (|(_zz_flagUF_141 & 29'h0)));
+  assign _zz_flagUF_144 = ($signed(_zz__zz_flagUF_144) < $signed(12'h001));
+  assign _zz_when_FpUnit_l147_17 = (_zz_flagUF_144 ? _zz__zz_when_FpUnit_l147_17 : 12'h0);
   assign _zz_when_FpUnit_l150_13 = _zz_when_FpUnit_l147_17;
   assign when_FpUnit_l147_13 = ($signed(_zz_when_FpUnit_l147_17) <= $signed(12'h0));
   always @(*) begin
     if(when_FpUnit_l147_13) begin
-      _zz_flagUF_143 = _zz__zz_flagUF_143;
+      _zz_flagUF_145 = _zz__zz_flagUF_145;
     end else begin
       if(when_FpUnit_l150_13) begin
-        _zz_flagUF_143 = 27'h0;
+        _zz_flagUF_145 = 27'h0;
       end else begin
-        _zz_flagUF_143 = _zz__zz_flagUF_143_1;
+        _zz_flagUF_145 = _zz__zz_flagUF_145_1;
       end
     end
   end
 
   always @(*) begin
     if(when_FpUnit_l147_13) begin
-      _zz_flagUF_144 = _zz_flagUF_141;
+      _zz_flagUF_146 = _zz_flagUF_143;
     end else begin
       if(when_FpUnit_l150_13) begin
-        _zz_flagUF_144 = ((|_zz_flagUF_140) || _zz_flagUF_141);
+        _zz_flagUF_146 = ((|_zz_flagUF_142) || _zz_flagUF_143);
       end else begin
-        _zz_flagUF_144 = ((|(_zz_flagUF_140 & _zz__zz_flagUF_144)) || _zz_flagUF_141);
+        _zz_flagUF_146 = ((|(_zz_flagUF_142 & _zz__zz_flagUF_146)) || _zz_flagUF_143);
       end
     end
   end
 
   assign when_FpUnit_l150_13 = (12'h01b <= _zz_when_FpUnit_l150_13);
-  assign _zz_when_FpUnit_l186_39 = (_zz_flagUF_142 ? 12'hf82 : _zz_flagUF_137);
-  assign _zz_flagUF_145 = _zz_flagUF_143[2];
-  assign _zz_flagUF_146 = _zz_flagUF_143[1];
-  assign _zz_flagUF_147 = (_zz_flagUF_143[0] || _zz_flagUF_144);
-  assign _zz_when_FpUnit_l190_43 = _zz_flagUF_143[26 : 3];
+  assign _zz_when_FpUnit_l186_39 = (_zz_flagUF_144 ? 12'hf82 : _zz_flagUF_139);
+  assign _zz_flagUF_147 = _zz_flagUF_145[2];
+  assign _zz_flagUF_148 = _zz_flagUF_145[1];
+  assign _zz_flagUF_149 = (_zz_flagUF_145[0] || _zz_flagUF_146);
+  assign _zz_when_FpUnit_l190_43 = _zz_flagUF_145[26 : 3];
   assign _zz_when_FpUnit_l190_44 = (_zz__zz_when_FpUnit_l190_44 + _zz__zz_when_FpUnit_l190_44_2);
   assign _zz_when_FpUnit_l186_40 = _zz_when_FpUnit_l190_44[24];
   assign _zz_when_FpUnit_l190_45 = (_zz_when_FpUnit_l186_40 ? _zz__zz_when_FpUnit_l190_45 : _zz__zz_when_FpUnit_l190_45_1);
   assign _zz_when_FpUnit_l186_41 = ($signed(_zz__zz_when_FpUnit_l186_41) + $signed(12'h07f));
-  assign _zz_flagUF_148 = ((_zz_flagUF_145 || _zz_flagUF_146) || _zz_flagUF_147);
+  assign _zz_flagUF_150 = ((_zz_flagUF_147 || _zz_flagUF_148) || _zz_flagUF_149);
   assign when_FpUnit_l186_13 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_41));
-  assign _zz_res_77 = {when_FpUnit_l519,8'hff,23'h0};
-  assign _zz_res_78 = {when_FpUnit_l519,8'hfe,23'h7fffff};
+  assign _zz_res_80 = {when_FpUnit_l530,8'hff,23'h0};
+  assign _zz_res_81 = {when_FpUnit_l530,8'hfe,23'h7fffff};
   always @(*) begin
-    _zz_res_79 = 32'h0;
+    _zz_res_82 = 32'h0;
     if(when_FpUnit_l186_13) begin
-      _zz_res_79 = ((io_rm == 3'b001) ? _zz_res_78 : ((io_rm == 3'b010) ? (when_FpUnit_l519 ? _zz_res_77 : _zz_res_78) : ((io_rm == 3'b011) ? (when_FpUnit_l519 ? _zz_res_78 : _zz_res_77) : _zz_res_77)));
+      _zz_res_82 = ((io_rm == 3'b001) ? _zz_res_81 : ((io_rm == 3'b010) ? (when_FpUnit_l530 ? _zz_res_80 : _zz_res_81) : ((io_rm == 3'b011) ? (when_FpUnit_l530 ? _zz_res_81 : _zz_res_80) : _zz_res_80)));
     end else begin
       if(when_FpUnit_l190_13) begin
-        _zz_res_79 = {when_FpUnit_l519,8'h0,23'h0};
+        _zz_res_82 = {when_FpUnit_l530,8'h0,23'h0};
       end else begin
         if(when_FpUnit_l192_13) begin
-          _zz_res_79 = {when_FpUnit_l519,8'h0,_zz_when_FpUnit_l190_45[22 : 0]};
+          _zz_res_82 = {when_FpUnit_l530,8'h0,_zz_when_FpUnit_l190_45[22 : 0]};
         end else begin
-          _zz_res_79 = {when_FpUnit_l519,_zz__zz_res_79,_zz_when_FpUnit_l190_45[22 : 0]};
+          _zz_res_82 = {when_FpUnit_l530,_zz__zz_res_82,_zz_when_FpUnit_l190_45[22 : 0]};
         end
       end
     end
   end
 
-  assign when_FpUnit_l190_13 = (_zz_flagUF_142 && (_zz_when_FpUnit_l190_45 == 24'h0));
-  assign when_FpUnit_l192_13 = ((_zz_flagUF_142 && (_zz_when_FpUnit_l190_45 != 24'h0)) && (! _zz_when_FpUnit_l190_45[23]));
+  assign when_FpUnit_l190_13 = (_zz_flagUF_144 && (_zz_when_FpUnit_l190_45 == 24'h0));
+  assign when_FpUnit_l192_13 = ((_zz_flagUF_144 && (_zz_when_FpUnit_l190_45 != 24'h0)) && (! _zz_when_FpUnit_l190_45[23]));
   always @(*) begin
-    _zz_res_80 = _zz_res_79;
-    if(when_FpUnit_l342) begin
-      _zz_res_80 = 32'h7fc00000;
+    _zz_res_83 = _zz_res_82;
+    if(when_FpUnit_l346) begin
+      _zz_res_83 = 32'h7fc00000;
     end else begin
-      if(when_FpUnit_l244) begin
-        _zz_res_80 = {when_FpUnit_l519,8'hff,23'h0};
+      if(when_FpUnit_l248) begin
+        _zz_res_83 = {when_FpUnit_l530,8'hff,23'h0};
       end else begin
-        if(when_FpUnit_l308) begin
-          _zz_res_80 = {when_FpUnit_l519,8'h0,23'h0};
+        if(when_FpUnit_l312) begin
+          _zz_res_83 = {when_FpUnit_l530,8'h0,23'h0};
         end
       end
     end
   end
 
-  assign _zz_res_81 = io_a[31];
-  assign _zz_when_FpUnit_l563 = io_a[30 : 23];
+  assign _zz_res_84 = io_a[31];
+  assign _zz_when_FpUnit_l574 = io_a[30 : 23];
   assign _zz_flagNV_3 = io_a[22 : 0];
-  assign when_FpUnit_l563 = ((_zz_when_FpUnit_l563 == 8'h0) && (_zz_flagNV_3 == 23'h0));
-  assign when_FpUnit_l562 = ((_zz_when_FpUnit_l563 == 8'hff) && (_zz_flagNV_3 == 23'h0));
-  assign when_FpUnit_l561 = ((_zz_when_FpUnit_l563 == 8'hff) && (_zz_flagNV_3 != 23'h0));
-  assign _zz_when_FpUnit_l88_176 = ((_zz_when_FpUnit_l563 == 8'h0) && (_zz_flagNV_3 != 23'h0));
-  assign _zz_when_FpUnit_l88_177 = (_zz_when_FpUnit_l88_176 ? _zz__zz_when_FpUnit_l88_177 : {1'b1,_zz_flagNV_3});
+  assign when_FpUnit_l574 = ((_zz_when_FpUnit_l574 == 8'h0) && (_zz_flagNV_3 == 23'h0));
+  assign when_FpUnit_l573 = ((_zz_when_FpUnit_l574 == 8'hff) && (_zz_flagNV_3 == 23'h0));
+  assign when_FpUnit_l572 = ((_zz_when_FpUnit_l574 == 8'hff) && (_zz_flagNV_3 != 23'h0));
+  assign _zz_when_FpUnit_l88_178 = ((_zz_when_FpUnit_l574 == 8'h0) && (_zz_flagNV_3 != 23'h0));
+  assign _zz_when_FpUnit_l88_179 = (_zz_when_FpUnit_l88_178 ? _zz__zz_when_FpUnit_l88_179 : {1'b1,_zz_flagNV_3});
   always @(*) begin
     _zz_when_FpUnit_l95_14 = 5'h0;
     if(when_FpUnit_l88_699) begin
@@ -31573,30 +31622,30 @@ module FpUnit (
     end
   end
 
-  assign when_FpUnit_l88_699 = _zz_when_FpUnit_l88_177[0];
-  assign when_FpUnit_l88_700 = _zz_when_FpUnit_l88_177[1];
-  assign when_FpUnit_l88_701 = _zz_when_FpUnit_l88_177[2];
-  assign when_FpUnit_l88_702 = _zz_when_FpUnit_l88_177[3];
-  assign when_FpUnit_l88_703 = _zz_when_FpUnit_l88_177[4];
-  assign when_FpUnit_l88_704 = _zz_when_FpUnit_l88_177[5];
-  assign when_FpUnit_l88_705 = _zz_when_FpUnit_l88_177[6];
-  assign when_FpUnit_l88_706 = _zz_when_FpUnit_l88_177[7];
-  assign when_FpUnit_l88_707 = _zz_when_FpUnit_l88_177[8];
-  assign when_FpUnit_l88_708 = _zz_when_FpUnit_l88_177[9];
-  assign when_FpUnit_l88_709 = _zz_when_FpUnit_l88_177[10];
-  assign when_FpUnit_l88_710 = _zz_when_FpUnit_l88_177[11];
-  assign when_FpUnit_l88_711 = _zz_when_FpUnit_l88_177[12];
-  assign when_FpUnit_l88_712 = _zz_when_FpUnit_l88_177[13];
-  assign when_FpUnit_l88_713 = _zz_when_FpUnit_l88_177[14];
-  assign when_FpUnit_l88_714 = _zz_when_FpUnit_l88_177[15];
-  assign when_FpUnit_l88_715 = _zz_when_FpUnit_l88_177[16];
-  assign when_FpUnit_l88_716 = _zz_when_FpUnit_l88_177[17];
-  assign when_FpUnit_l88_717 = _zz_when_FpUnit_l88_177[18];
-  assign when_FpUnit_l88_718 = _zz_when_FpUnit_l88_177[19];
-  assign when_FpUnit_l88_719 = _zz_when_FpUnit_l88_177[20];
-  assign when_FpUnit_l88_720 = _zz_when_FpUnit_l88_177[21];
-  assign when_FpUnit_l88_721 = _zz_when_FpUnit_l88_177[22];
-  assign when_FpUnit_l88_722 = _zz_when_FpUnit_l88_177[23];
+  assign when_FpUnit_l88_699 = _zz_when_FpUnit_l88_179[0];
+  assign when_FpUnit_l88_700 = _zz_when_FpUnit_l88_179[1];
+  assign when_FpUnit_l88_701 = _zz_when_FpUnit_l88_179[2];
+  assign when_FpUnit_l88_702 = _zz_when_FpUnit_l88_179[3];
+  assign when_FpUnit_l88_703 = _zz_when_FpUnit_l88_179[4];
+  assign when_FpUnit_l88_704 = _zz_when_FpUnit_l88_179[5];
+  assign when_FpUnit_l88_705 = _zz_when_FpUnit_l88_179[6];
+  assign when_FpUnit_l88_706 = _zz_when_FpUnit_l88_179[7];
+  assign when_FpUnit_l88_707 = _zz_when_FpUnit_l88_179[8];
+  assign when_FpUnit_l88_708 = _zz_when_FpUnit_l88_179[9];
+  assign when_FpUnit_l88_709 = _zz_when_FpUnit_l88_179[10];
+  assign when_FpUnit_l88_710 = _zz_when_FpUnit_l88_179[11];
+  assign when_FpUnit_l88_711 = _zz_when_FpUnit_l88_179[12];
+  assign when_FpUnit_l88_712 = _zz_when_FpUnit_l88_179[13];
+  assign when_FpUnit_l88_713 = _zz_when_FpUnit_l88_179[14];
+  assign when_FpUnit_l88_714 = _zz_when_FpUnit_l88_179[15];
+  assign when_FpUnit_l88_715 = _zz_when_FpUnit_l88_179[16];
+  assign when_FpUnit_l88_716 = _zz_when_FpUnit_l88_179[17];
+  assign when_FpUnit_l88_717 = _zz_when_FpUnit_l88_179[18];
+  assign when_FpUnit_l88_718 = _zz_when_FpUnit_l88_179[19];
+  assign when_FpUnit_l88_719 = _zz_when_FpUnit_l88_179[20];
+  assign when_FpUnit_l88_720 = _zz_when_FpUnit_l88_179[21];
+  assign when_FpUnit_l88_721 = _zz_when_FpUnit_l88_179[22];
+  assign when_FpUnit_l88_722 = _zz_when_FpUnit_l88_179[23];
   always @(*) begin
     _zz_when_FpUnit_l190_46 = 27'h0;
     if(when_FpUnit_l94_14) begin
@@ -31612,7 +31661,7 @@ module FpUnit (
     _zz_when_FpUnit_l190_47 = 1'b0;
     if(when_FpUnit_l94_14) begin
       if(when_FpUnit_l95_14) begin
-        _zz_when_FpUnit_l190_47 = (|(_zz_when_FpUnit_l88_177 & _zz__zz_when_FpUnit_l190_47));
+        _zz_when_FpUnit_l190_47 = (|(_zz_when_FpUnit_l88_179 & _zz__zz_when_FpUnit_l190_47));
       end else begin
         _zz_when_FpUnit_l190_47 = 1'b0;
       end
@@ -31620,7 +31669,7 @@ module FpUnit (
   end
 
   assign _zz_when_FpUnit_l147_18 = ($signed(_zz__zz_when_FpUnit_l147_18) + $signed(_zz__zz_when_FpUnit_l147_18_2));
-  assign when_FpUnit_l94_14 = (_zz_when_FpUnit_l88_177 != 24'h0);
+  assign when_FpUnit_l94_14 = (_zz_when_FpUnit_l88_179 != 24'h0);
   assign when_FpUnit_l95_14 = (5'h1a < _zz_when_FpUnit_l95_14);
   assign _zz_when_FpUnit_l190_48 = (_zz_when_FpUnit_l95_14 - 5'h1a);
   assign _zz_when_FpUnit_l190_49 = _zz__zz_when_FpUnit_l190_49;
@@ -31665,20 +31714,20 @@ module FpUnit (
   assign _zz_when_FpUnit_l190_60 = (_zz_when_FpUnit_l186_43 ? _zz__zz_when_FpUnit_l190_60 : _zz__zz_when_FpUnit_l190_60_1);
   assign _zz_when_FpUnit_l186_44 = ($signed(_zz__zz_when_FpUnit_l186_44) + $signed(12'h07f));
   assign when_FpUnit_l186_14 = ($signed(12'h0ff) <= $signed(_zz_when_FpUnit_l186_44));
-  assign _zz_res_82 = {_zz_res_81,8'hff,23'h0};
-  assign _zz_res_83 = {_zz_res_81,8'hfe,23'h7fffff};
+  assign _zz_res_85 = {_zz_res_84,8'hff,23'h0};
+  assign _zz_res_86 = {_zz_res_84,8'hfe,23'h7fffff};
   always @(*) begin
-    _zz_res_84 = 32'h0;
+    _zz_res_87 = 32'h0;
     if(when_FpUnit_l186_14) begin
-      _zz_res_84 = ((io_rm == 3'b001) ? _zz_res_83 : ((io_rm == 3'b010) ? (_zz_res_81 ? _zz_res_82 : _zz_res_83) : ((io_rm == 3'b011) ? (_zz_res_81 ? _zz_res_83 : _zz_res_82) : _zz_res_82)));
+      _zz_res_87 = ((io_rm == 3'b001) ? _zz_res_86 : ((io_rm == 3'b010) ? (_zz_res_84 ? _zz_res_85 : _zz_res_86) : ((io_rm == 3'b011) ? (_zz_res_84 ? _zz_res_86 : _zz_res_85) : _zz_res_85)));
     end else begin
       if(when_FpUnit_l190_14) begin
-        _zz_res_84 = {_zz_res_81,8'h0,23'h0};
+        _zz_res_87 = {_zz_res_84,8'h0,23'h0};
       end else begin
         if(when_FpUnit_l192_14) begin
-          _zz_res_84 = {_zz_res_81,8'h0,_zz_when_FpUnit_l190_60[22 : 0]};
+          _zz_res_87 = {_zz_res_84,8'h0,_zz_when_FpUnit_l190_60[22 : 0]};
         end else begin
-          _zz_res_84 = {_zz_res_81,_zz__zz_res_84,_zz_when_FpUnit_l190_60[22 : 0]};
+          _zz_res_87 = {_zz_res_84,_zz__zz_res_87,_zz_when_FpUnit_l190_60[22 : 0]};
         end
       end
     end
@@ -31687,15 +31736,15 @@ module FpUnit (
   assign when_FpUnit_l190_14 = (_zz_when_FpUnit_l190_52 && (_zz_when_FpUnit_l190_60 == 24'h0));
   assign when_FpUnit_l192_14 = ((_zz_when_FpUnit_l190_52 && (_zz_when_FpUnit_l190_60 != 24'h0)) && (! _zz_when_FpUnit_l190_60[23]));
   always @(*) begin
-    _zz_res_85 = _zz_res_84;
-    if(when_FpUnit_l561) begin
-      _zz_res_85 = 32'h7fc00000;
+    _zz_res_88 = _zz_res_87;
+    if(when_FpUnit_l572) begin
+      _zz_res_88 = 32'h7fc00000;
     end else begin
-      if(when_FpUnit_l562) begin
-        _zz_res_85 = {_zz_res_81,8'hff,23'h0};
+      if(when_FpUnit_l573) begin
+        _zz_res_88 = {_zz_res_84,8'hff,23'h0};
       end else begin
-        if(when_FpUnit_l563) begin
-          _zz_res_85 = {_zz_res_81,8'h0,23'h0};
+        if(when_FpUnit_l574) begin
+          _zz_res_88 = {_zz_res_84,8'h0,23'h0};
         end
       end
     end
@@ -37936,7 +37985,7 @@ module Decoder (
   assign when_Decoder_l170 = (io_output_csrOp == CsrOp_WRITE);
   always @(*) begin
     if(when_Decoder_l170) begin
-      csrWrite = (io_output_csrImm ? 1'b1 : (rs1Num != 5'h0));
+      csrWrite = 1'b1;
     end else begin
       csrWrite = (rs1Num != 5'h0);
     end
