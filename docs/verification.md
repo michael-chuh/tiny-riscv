@@ -13,7 +13,7 @@ graph LR
 
 ## 当前测试
 
-全部为定向指令流 / 单元测试，`sbt test` 共 164 项。
+全部为定向指令流 / 单元测试，`sbt test` 共 171 项。
 
 ### 指令与流水线（`src/test/scala/rv32c/sim/RiscvCoreTest.scala`）
 
@@ -92,6 +92,8 @@ S 模式用例：
 |--------|--------|----------|
 | `MisalignedAccessTest`（9 项） | RV32/RV64 非对齐 `lw/sw/lh/sh/ld` 站立陷阱；对齐访问不受影响（含 RV64 落在 64 位总线字高半部的 `lw`@4 与 `ld`@0） | `mcause` 4/6、`mtval` 为故障地址、出错的 store 不改动内存 |
 | `Sv39MmuTest`（7 项） | MMU 隔离测试：无效根项时取指/数据侧必须报页错误而不是悬空；Svade 缺 D 位的写报页错误；1 GiB 与 2 MiB 超级页的 PA 拼接；走表地址 = `satp.PPN` + VPN 槽位；flush 撤掉后可重试 | `iFault`/`dFault` 在有限周期内拉高；`iPaddr`/`dPaddr` 等于恒等映射地址 |
+| `FpFlagsTest` / `FpFlagsCoreTest`（5 项） | 精确运算不得报 NX；下溢到 ulp 以下必须报 NX；`csrw fflags, x0` 必须清零；flw 不得产生 flags | 逐项检查结果与 `fflags` |
+| `FpCompareTest`（2 项） | 同指数不同尾数的 `flt/fle`；NaN 的 NV 语义（lt/le 任意 NaN、eq 仅 sNaN） | 比较结果与 `fflags` |
 | `CompressedLoadTest`（1 项） | RV64 `C.LW` / `C.LWSP` 必须符号扩展（与 LW 一致） | 读回 `0xfffffffffedcba98`，零扩展即失败 |
 | `ZicsrTrapTest` FS 冒险用例（1 项） | `csrs mstatus`（置 FS）后紧跟 `csrwi fcsr` 与 FP 运算不得报非法 | 无陷阱，`mcause=0` |
 | `Sv39Test`（6 项） | RV64 M/S 全流程：`mret` 进 S（ecall cause 9）、恒等映射下的翻译访存、未映射页的 load/store/fetch 分别报 13/15/12、页错误经 `medeleg` 委派 | `mcause` 具体值、`medeleg` 接受 bit 12/13/15 |

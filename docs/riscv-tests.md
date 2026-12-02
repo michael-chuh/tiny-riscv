@@ -64,7 +64,7 @@ sbt "Test/runMain rv32c.sim.riscv.RiscvTestRunner --elf third_party/riscv-tests/
 | `rv64ua`（19） | **19 通过** | LR/SC 与 9 种 AMO，含 `.W`/`.D` |
 | `rv64uc`（1） | **1 通过** | 压缩边界用例（`c.lw/c.sw/c.ld/c.sd` 往返、跨页取指） |
 | `rv32ui`（42） | **41 通过 / 1 xfail** | 同为 `ma_data` |
-| `rv64uf`（11） | **3 通过 / 8 失败** | 见下方"已知缺口" |
+| `rv64uf`（11） | **8 通过 / 3 失败** | 见下方"已知缺口"（fcvt / fcvt_w / move） |
 
 扩展套件要在命令行声明，否则 A/C/F 指令会被当成非法指令：
 
@@ -78,10 +78,23 @@ sbt "Test/runMain rv32c.sim.riscv.RiscvTestRunner --dir <isa> --xlen 64 --prefix
 
 1. **RV64 `C.LW` / `C.LWSP` 未符号扩展**（`rv64uc-p-rvc` 的 `c.lw` 往返用例失败）：译码时只设了 `memSize`，漏了 `memSign`，RV64 上返回零扩展值 `0xfedcba99` 而不是 `0xfffffffffedcba99`。已修并加 `CompressedLoadTest`。
 2. **`mstatus.FS` 写入未落地时 FP 指令被误判非法**（`rv64uf` 全部用例在 `csrwi fcsr,0` 处报 cause 2）：FS 合法性在 EX 段用已提交的 mstatus 判定，而"开启 FP"的 `csrs mstatus` 还在流水线里。已在 ID 段加冒险停顿（等待 EX/MEM/WB 中的 mstatus 写入提交），并加定向测试。
+3. **`CSRRW` 写使能错误**（`rv64uf` 的 fflags 无法清零）：译码器只在 `rs1 != x0` 时才写 CSR，而规范要求 CSRRW/CSRRWI 总是写。`csrw fflags, x0` 正是标准的清零写法，被当成不写，NX 于是永远粘住，后续用例逐个失败。
+4. **加法对齐丢位未计入 sticky**（`fadd` case 4）：`addSub` 里 `stickyAlign` 算出来却没并入 `Norm.sticky`，当加数小到被完全移出时 NX 漏报；`3.14159265 + 1e-8` 精确和不可表示却不报 NX。
+5. **有序比较忽略尾数**（`fcmp` case 6）：同符号比较只比指数，`1.25 < 1.5`、`-1.5 < -1.25` 都判成假。
+6. **比较的 NV 语义错误**：`fle/flt` 应对比任意 NaN 置 NV，`feq` 只在 sNaN 时置；原实现前者漏、后者缺。
+7. **写整数寄存器的 FP 指令不累计 fflags**（`fcmp`/`fcvt`）：flags 的写使能绑在 `fpWrite`（写浮点寄存器）上，而比较/转换写的是整数 rd，导致它们的 NV/NX 全部丢失。改为由"该指令是否产生 flags"（`isFpCompute`）驱动。
 
 ### 已知缺口（rv64uf）
 
-8 个失败用例的数值结果基本正确，差异集中在 **fflags**：精确运算被报 `NX`（inexact）。最小复现：`fsub.s 2.5, 1.0` 结果 `1.5` 正确，但 `fflags=0x1`，而规范要求 0。已定位到 `FpUnit` 的舍入/粘滞位路径，属独立问题，尚未修复；在修好之前 `rv64uf` 应视为已知缺口，不要用"放宽 flags 断言"的方式掩盖。
+剩余 3 项，均为独立语义点，尚未修复：
+
+| 用例 | 首个失败点 | 现象 |
+|------|-----------|------|
+| `rv64uf-p-fcvt` | case 3 | 标量转换（`fcvt.s.w` 系列）的边界/标志 |
+| `rv64uf-p-fcvt_w` | case 14 | 浮点转整数的溢出/NX 边界（饱和到 INT_MAX 等） |
+| `rv64uf-p-move` | case 6 | `csrrwi frm` 之后 `frsr` 的 frm/fflags 组合值不符 |
+
+这三项在修好前应按已知缺口对待，不要用放宽断言的方式掩盖。
 
 ## 内存模型与限制
 
